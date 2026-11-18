@@ -88,7 +88,7 @@ AI エージェントから呼ぶ前提で作られた、月間検索数のデ�
   データ元として、トップページは Google Ads のデータ・DataForSEO・SerpApi を挙げています [8]。
   規約・プライバシーポリシー・フッターのどこにも運営元の会社名と所在地は無く、連絡先はメールアドレスだけです [11][19]。
   調べた語は、利用者と結び付けない形で公開のキーワードページに載ることがあります [19]
-- **前提条件**: REST は `GET https://api.seodata.dev/v1/keyword?q=語&country=jp` です。MCP は `https://mcp.seodata.dev/mcp`（Streamable HTTP）で、認証は なし・API キー・OAuth 2.1 の 3 通りです。
+- **前提条件**: REST は `GET https://api.seodata.dev/v1/keyword?q=語&country=jp` です。MCP は `https://mcp.seodata.dev/mcp`（Streamable HTTP）で、認証はなし・API キー・OAuth 2.1 の 3 通りです。
   Claude Code では `claude mcp add --transport http seodata https://mcp.seodata.dev/mcp` で登録します [9][10]。データの商用利用は規約で認められています [11]
 - **検証した内容**: 公式の料金ページ・`llms.txt`・MCP の案内・規約を確認したうえで、2026-11-10 にアカウントなし・API キーなしで実行しました。
 

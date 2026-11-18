@@ -140,7 +140,7 @@ MIT ライセンスで公開されているアクセス解析で、自分のサ�
   | `GET /api/websites/{id}/stats` | 送信の約 3 秒後に `pageviews 3`・`visitors 1`・`visits 1`。パス別は `metrics?type=path`（v2 の `type=url` は 400） |
   | `DELETE /api/websites/{id}` | `{"ok":true}`。同じ id の GET は 404 ではなく 200 で `null` を返す |
 
-  `next start` は既定で全インターフェースに束縛するので、手元で試すときは `-H 127.0.0.1` を付けます。初期パスワードは公開前に変える前提です
+  `next start` は既定で全インターフェースで待ち受けるので、手元で試すときは `-H 127.0.0.1` を付けます。初期パスワードは公開前に変える前提です
 
 ### Umami Cloud
 
@@ -210,7 +210,7 @@ Cloudflare Web Analytics のサイト登録からビーコンの設置、集計�
 
 ### 無料で使えるアクセス解析はどれですか？
 
-Cloudflare Web Analytics と Google Analytics 4 の標準プロパティは、期限の無い無料で使えます [1][7]。Umami はセルフホストならソフトウェアが無料で（サーバー代は自分持ち）、Cloud にも USD 0 の Hobby があります [13][18]。
+Cloudflare Web Analytics と Google Analytics 4 の標準プロパティは、期限なく無料で使えます [1][7]。Umami はセルフホストならソフトウェアが無料で（サーバー代は自分持ち）、Cloud にも USD 0 の Hobby があります [13][18]。
 Plausible と Fathom には無料プランが無く、トライアルだけです [19][22]。
 
 ### 無料プランで API からデータを取り出せますか？

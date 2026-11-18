@@ -75,7 +75,7 @@ Uptime Kuma（自前サーバー）: 1
   Uptime Kuma は自前サーバーなのでどちらにも上限がありません。
   「前提条件」列は、公式の自動化手段が API と Terraform まであるか、CLI もあるか、公式には無いかで分かれます。
   「主な制約」列は、通知先（特に Slack と Webhook）が無料枠に含まれるかで分かれます
-- 検証の手順: UptimeRobot（API v3）・Checkly（公式 CLI）・Uptime Kuma（ローカルの Node.js で起動し、内部 API）に 2026-09-03 に行いました。
+- 検証の手順: UptimeRobot（API v3）・Checkly（公式 CLI）・Uptime Kuma（ローカルの Node.js で起動し、内部 API）で 2026-09-03 に行いました。
   作成から削除までを公式の自動化手段だけで行い、人間が触ったのはアカウント登録と API キーの発行だけです。
   監視対象はすべてこのサイト（`https://kurabebako.com/`）で、その配信構成は[静的サイトの無料ホスティング比較](/posts/static-site-hosting-free-tier/)で扱っています。
   結果は「各対象の詳細」の「検証した内容」に書いています
