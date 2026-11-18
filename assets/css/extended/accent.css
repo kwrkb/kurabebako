@@ -26,3 +26,21 @@
   border-left: 4px solid var(--accent);
   line-height: 1.35;
 }
+
+/* 各対象の詳細の見出しの右端に置く「比較表へ ↑」（layouts/_markup/render-heading.html が付ける）。
+   見出しの一部として目立つと対象名と紛れるので、本文より小さい通常の太さにして右へ寄せる。
+   狭い画面で長い対象名と並ぶときは、対象名の下へ回り込む */
+.post-content .back-to-table {
+  float: right;
+  margin-left: 0.8rem;
+  font-size: 0.8rem;
+  font-weight: normal;
+  line-height: 2.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* 文字は HTML に書かず、ここで描く（render-heading.html の注記。構造化データの本文に混ぜないため） */
+.post-content .back-to-table::after {
+  content: "比較表へ ↑";
+}

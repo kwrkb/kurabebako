@@ -1,0 +1,30 @@
+{{- /* 見出しの描画を上書きする。出力は Hugo 既定の見出しと同じで、違いは 1 点だけ:
+       比較記事（posts）の h3 のうち、本文から `](#その見出しの id)` で指されているもの（＝結論の早見表と比較表の
+       「対象」セルのリンク先。「各対象の詳細」の見出しがこれに当たる）の直前に、比較表へ戻る小さなリンクを置く。
+       表 → 詳細のアンカーはあったが逆が無く、長い詳細を読んだ後に表へ戻るにはスクロールが要った
+       （2026-10-18 の Y5、11-18 のレビューで 6 組とも再指摘）。
+       節の名前ではなく「リンクで指されているか」で決めるので、「よくある質問」の h3 や作例には付かない。
+
+       リンクを見出しの中に入れないのは、Hugo の目次（.TableOfContents）が見出しの中身をそのまま項目の文字にするため
+       （中に入れると目次の各項目に「比較表へ ↑」が付いた）。見出しの前に置いて右へ float させ、見出しの行の右端に出す。
+       リンクの文字は CSS の ::after で描いて要素の中は空にする。中に文字を書くと、テーマが構造化データ（JSON-LD）の
+       articleBody に入れる .Plain に対象の数だけ混ざる。読み上げは aria-label で名前を持たせる。
+       見た目は assets/css/extended/accent.css の .back-to-table */ -}}
+{{- $back := false -}}
+{{- if and (eq .Level 3) (eq .Page.Section "posts") -}}
+  {{- if strings.Contains .Page.RawContent (printf "](#%s)" .Anchor) -}}
+    {{- $back = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if $back }}<a class="back-to-table" href="#比較表" aria-label="比較表へ戻る"></a>{{ end -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+  {{- range $k, $v := .Attributes }}
+    {{- if ne $k "id" }}
+      {{- printf " %s=%q" $k (string $v) | safeHTMLAttr }}
+    {{- end }}
+  {{- end -}}
+>
+  {{- .Text -}}
+</h{{ .Level }}>
+{{/* 見出しの後の改行は残す。テーマの anchored_headings.html は「1 行の中の <hN id=…>…</hN>」を正規表現で探して
+     # のアンカーを差し込むので、改行を落とすと前後の見出しが 1 行につながり、アンカーの行き先が別の見出しになる */}}
