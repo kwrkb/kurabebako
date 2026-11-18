@@ -187,3 +187,66 @@
     content: none;
   }
 }
+
+/* 「検証した内容」の中の表（手順 / 呼び出し / 結果 の 2〜3 列）も、600px 以下では 1 行 = 1 枚のカードにする。
+   箇条書きの字下げの後に残る幅は 375px で約 315px しかなく、3 列に分けると 1 列 100px 前後
+   （1 行 7 字）になって、読みたい「結果」の列が縦に細長く伸びていた。長い `code` を折り返す前（code.css）は、
+   列が `code` の長さまで広がって表の枠の中で横スクロールになっていた（2026-11-18 のレビューで 375px に 19 表）。
+   列名は短いので値の上の行に出し、値は表の幅いっぱいで読めるようにする。
+   列名は render-table.html が td に付けた data-label を使う（比較表のカードと同じ仕組み）。
+   :has(> thead > tr > th:nth-child(2)) はテーマの
+   .md-content table:not(.highlighttable, .highlight table, .gist .highlight) td（詳細度 0,3,2）の padding と罫線に勝つための条件も兼ねる */
+@media (max-width: 600px) {
+  .post-content li > table:has(> thead > tr > th:nth-child(2)),
+  .post-content li > table:has(> thead > tr > th:nth-child(2)) tbody,
+  .post-content li > table:has(> thead > tr > th:nth-child(2)) tr {
+    display: block;
+    width: auto;
+    overflow: visible;
+  }
+
+  .post-content li > table:has(> thead > tr > th:nth-child(2)) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .post-content li > table:has(> thead > tr > th:nth-child(2)) tbody > tr {
+    margin-bottom: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .post-content li > table:has(> thead > tr > th:nth-child(2)) td:nth-child(n) {
+    display: block;
+    min-width: 0;
+    padding: 0.35rem 0.7rem;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: none;
+  }
+
+  .post-content li > table:has(> thead > tr > th:nth-child(2)) td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* 先頭のセル（手順の名前）はカードの見出しにする。列名は出さない */
+  .post-content li > table:has(> thead > tr > th:nth-child(2)) td:first-child {
+    border-top: 0;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--accent) 10%, var(--theme));
+  }
+
+  .post-content li > table:has(> thead > tr > th:nth-child(2)) td:first-child::before {
+    content: none;
+  }
+}

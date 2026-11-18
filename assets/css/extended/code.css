@@ -6,3 +6,14 @@
 .post-content ol pre {
   margin-inline-start: 0;
 }
+
+/* 「検証した内容」の中の表（手順 / 呼び出し / 結果）は、セルに API のパスやヘッダー名を `code` で書く。
+   表の中は tables.css で word-break: normal に戻しているので、空白を含まない長いトークン
+   （domain-registrar の `/accounts/{id}/registrar/domain-search?q=…` は約 85 字）が折れず、
+   列がその長さまで広がって結果の列が枠の外へ押し出され、表の枠の中で横スクロールになっていた
+   （2026-11-18 のレビューで 6 組とも指摘。ページ全体ははみ出さないので test:layout では見つからない）。
+   7 列の比較表以外の表の中の `code` だけ、どこでも折り返してよいことにする。
+   比較表は列幅を tables.css で決めているので外す。本文の段落の `code` もここでは触らない */
+.post-content table:not(:has(> thead > tr > th:nth-child(7))) td code {
+  overflow-wrap: anywhere;
+}
