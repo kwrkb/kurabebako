@@ -65,3 +65,27 @@
     gap: 0.1rem;
   }
 }
+
+/* 要点カードの直後の箇条書き（料金体系 / 制約 / 前提条件 / 検証した内容 の 4 項目）。
+   「検証した内容」が 6〜12 行の表やコードを抱えるので、表の後の段落がどの項目に属するか、
+   次の項目がどこから始まるかが見えにくかった（2026-10-18・11-18 のレビュー。vps の検証は約 60 行）。
+   項目の間に罫線と余白を置き、先頭の太字ラベルをアクセントカラーにして、項目の頭を拾えるようにする。
+   比較記事の「各対象の詳細」では fit の直後に必ずこの箇条書きが来る（21 本・105 か所で確認）ので、
+   .fit + ul で節を絞る。結論の箇条書き（同じく太字で始まる）には掛からない。
+   項目どうしに空行がある記事は li の中が p で包まれるので、両方の形に当てる */
+.post-content .fit + ul > li {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.post-content .fit + ul > li:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.post-content .fit + ul > li > strong:first-child,
+.post-content .fit + ul > li > p:first-child > strong:first-child {
+  color: var(--accent);
+}
