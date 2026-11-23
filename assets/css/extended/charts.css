@@ -54,6 +54,16 @@
   text-align: center;
 }
 
+/* 数値図の長い注記は、本文と同じ左端から読ませる。テーマの `.md-content figure > figcaption`（16px・太字）のほうが
+   上の指定より詳細度が高く、大きさと太さが効いていなかったので、勝つ詳細度で 3 つとも明示する。
+   フロー図の短い図題（.figure-svg）は中央揃えのまま変えない */
+.post-content .bars figcaption {
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
 .figure-svg {
   margin: 1.5rem 0;
 }
