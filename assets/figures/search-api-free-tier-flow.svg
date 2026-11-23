@@ -60,6 +60,6 @@
     <text x="580" y="436" font-weight="600">Brave Search API</text>
     <text x="580" y="458" font-size="12">無料のクレジットが毎月付く。カードの登録が必須</text>
     <text x="380" y="551" font-weight="600">Google の検索結果をまとまった回数取るなら、月額の SearchApi か前払いの Serper</text>
-    <text x="380" y="571" font-size="12">どちらも無料枠は一回きりで、月次では戻らない</text>
+    <text x="380" y="571" font-size="12">どちらも、無料枠が毎月戻るという記載は公式にない</text>
   </g>
 </svg>
