@@ -1,7 +1,7 @@
 +++
 title = '国内 VPS 5 社の最小プラン比較: 時間課金と API の有無で選ぶ'
 date = '2026-09-02T23:07:57+09:00'
-lastmod = '2026-11-03'
+lastmod = '2026-11-24'
 draft = false
 summary = '国内 VPS 5 サービスの最小プランを、料金・課金単位・お試し・最低利用期間・API の有無で比較。AI やスクリプトから作成〜削除まで自動化するなら ConoHa VPS 3.0、最安で API があるのは WebARENA Indigo。ConoHa は Terraform で実際に作成・計測・削除した結果を載せる。'
 categories = ['hosting']
@@ -43,7 +43,7 @@ ConoHa VPS は新規申込みの受付を一時停止しています（停止日
 
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ConoHa VPS (Ver.3.0)](#conoha-vps-ver30) | 512MB（1 vCPU・SSD 30GB）は 1.3 円/時、月上限 751 円。1GB（2 vCPU・SSD 100GB）は 1.9 円/時、月上限 1,065 円。36 か月前払いの「まとめトク」なら 512MB 326 円/月（更新時も同額） | なし | 1 時間単位の課金で月上限あり。まとめトクは途中解約不可。初期費用なし。2026-10-24 13:40 から新規申込みの受付を一時停止（再開は未定） | ConoHa アカウントと支払い手段。公開 API（OpenStack 準拠）、Terraform provider、MCP サーバーが公式。Ubuntu 22.04 / 24.04 / 26.04、Debian 12 / 13 ほか | {{< verified run >}} | [1][2][3][4][5][6][23] |
+| [ConoHa VPS (Ver.3.0)](#conoha-vps-ver30) | 512MB（1 vCPU・SSD 30GB）は 1.3 円/時、月上限 751 円。1GB（2 vCPU・SSD 100GB）は 1.9 円/時、月上限 1,065 円。36 か月前払いの「まとめトク」なら 512MB 326 円/月（更新時も同額） | なし | 1 時間単位の課金で月上限あり。まとめトクは途中解約不可。初期費用なし。2026-11-14 16:55 から新規申込みの受付を一時停止（再開は未定） | ConoHa アカウントと支払い手段。公開 API（OpenStack 準拠）、Terraform provider、MCP サーバーが公式。Ubuntu 22.04 / 24.04 / 26.04、Debian 12 / 13 ほか | {{< verified run >}} | [1][2][3][4][5][6][23] |
 | [さくらのVPS](#さくらのvps) | 512MB（1 vCPU・SSD 25GB）は石狩 643 円/月、東京 698 円/月。1GB（2 vCPU・SSD 50GB）は石狩 880 円/月、東京 990 円/月 | クレジットカード払いで 2 週間無料。同時 2 台まで | 月額・年額のみ。最低利用期間 3 か月。お試し期間中に解約しないと自動で本契約。API は電源操作・状態取得などで、サーバー作成・削除は不可。Ubuntu 24.04 は 1GB 以上のプランのみ | さくらインターネット会員 ID と支払い手段。IPv4・IPv6 各 1 個。リージョンは東京・大阪・石狩 | {{< verified spec >}} | [7][8][9][10][11] |
 | [KAGOYA CLOUD VPS](#kagoya-cloud-vps) | 1GB は日額 20 円、月上限 550 円、年額 6,072 円 | なし（アカウント登録は無料） | 日額（月上限あり）または年額。公式マニュアルに API の項目がない。スナップショットと無停止スケールアップあり | KAGOYA アカウントと支払い手段。OS テンプレート 12 種（Ubuntu 24.04 / 26.04 を含む） | {{< verified spec >}} | [12][13][14] |
 | [Xserver VPS](#xserver-vps) | 2GB（3 vCPU・NVMe 50GB）は 1 か月契約 1,980 円、36 か月契約 1,265 円/月（いずれも更新時も同額） | 「無料VPS」（2GB / 4GB、NVMe 30GB、30Mbps）。毎日コントロールパネルから手動で契約更新が必要で、更新の自動化は不正行為。新規受付は停止中 | 月額のみで契約期間分を一括前払い。有料プランは 2026-10-16 14:00 に新規受付を再開（無料VPS は停止中）。XServer API はレンタルサーバー向けで、VPS の作成・削除は対象外 | Xserver アカウント。無料VPS もクレジットカード登録が必要。Ubuntu 22.04 / 24.04 / 26.04、Debian 12 / 13 ほか | {{< verified spec >}} | [15][16][17][18][27] |
@@ -92,8 +92,8 @@ Xserver VPS 2GB（参考）: 1980
 
 - **料金体系**: 2GB プランは 3.7 円/時（上限 2,033 円）です。1〜36 か月の前払い「まとめトク」は最大 56% 引きになりますが、途中解約はできません。
   契約更新時も初回と同じ単価です [1]
-- **制約**: 2026-10-24 13:40 から緊急メンテナンスのため新規申込みの受付を一時停止しており、終了日時は未定です。
-  既存の契約への影響は公式のお知らせに記載がありません [23]。
+- **制約**: 新規申込みの受付は、2026-10-24 13:40 に止まり、2026-11-13 16:00 に再開した後、2026-11-14 16:55 から緊急メンテナンスのため再び一時停止しています。終了日時は未定です [23][28][29]。
+  契約中のサービスへの影響は、11-14 のお知らせに記載がありません [29]。
   プランに含まれる SSD（512MB で 30GB、1GB 以上で 100GB）がブートボリュームになります [1]。
   OS テンプレートは Ubuntu 22.04 / 24.04 / 26.04、Debian 12 / 13、AlmaLinux、Rocky Linux、Arch Linux、FreeBSD など。Ubuntu は 1GB 以上のプランだけで、512MB では選べません。
   Docker、GitLab、Dokku、Jenkins などのアプリケーションテンプレートも 30 種以上あります [6]
@@ -316,8 +316,10 @@ ConoHa の 512MB で選べる Linux は Debian、AlmaLinux、Rocky Linux など�
 20. [WebARENA Indigo 機能一覧（Linux）](https://web.arena.ne.jp/indigo/spec/) — 2026-11-03 確認
 21. [WebARENA Indigo インスタンス上限値](https://web.arena.ne.jp/indigo/spec/instance.html) — 2026-11-03 確認
 22. [WebARENA Indigo API](https://indigo.arena.ne.jp/userapi/) — 2026-11-03 確認
-23. [ConoHa VPS お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ](https://vps.conoha.jp/news/?ap=2015054919) — 2026-11-03 確認
+23. [ConoHa VPS お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ](https://vps.conoha.jp/news/?ap=2015054919) — 2026-11-24 確認
 24. [OpenClaw Docs — Install](https://docs.openclaw.ai/install) — 2026-11-03 確認
 25. [OpenClaw Docs — Gateway](https://docs.openclaw.ai/gateway) — 2026-11-03 確認
 26. [OpenClaw Docs — Environment variables](https://docs.openclaw.ai/gateway/configuration/environment-variables) — 2026-11-03 確認
 27. [XServer VPS お知らせ — 『XServer VPS』ビジネスプランの新規受付再開と「メモリ無料増設」機能の新規提供終了のお知らせ](https://vps.xserver.ne.jp/support/news_detail.php?view_id=19678) — 2026-11-03 確認
+28. [ConoHa お知らせ — セキュリティ点検・予防措置の実施と、新規お申し込み受付再開のお知らせ](https://www.conoha.jp/news/?ap=2015055009) — 2026-11-24 確認
+29. [ConoHa お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ（2026-11-14）](https://www.conoha.jp/news/?ap=2015055013) — 2026-11-24 確認

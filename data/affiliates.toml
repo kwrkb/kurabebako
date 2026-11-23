@@ -31,7 +31,7 @@
 # 2026-11-13 16:00 に受付再開（公式のお知らせ https://www.conoha.jp/news/?ap=2015055009 ）、2026-11-14 16:55 から再び全サービスの
 # 新規申込みの受付を一時停止（終了日時は未定。https://www.conoha.jp/news/?ap=2015055013 と WING の申込みページの停止の案内を 2026-11-15 に確認）。
 # WING は 11-14 の午後に paused を外し、11-15 に戻した（記事 shared-hosting-japan も同じ日に直した）。VPS / AI Canvas は paused のままで、
-# 文面の日付（10-24）と記事（vps-japan-minimum-plan / comfyui-local-cloud）は 11-13 の再開と 11-14 の再停止を反映していない。
+# 文面の日付とお知らせの URL、記事（vps-japan-minimum-plan / comfyui-local-cloud）は 2026-11-24 に 11-14 の再停止へ揃えた（お知らせ 4 件を同日に取り直した）。
 # 次に再開を確認したら、記事と一緒に paused / paused_url を消す（comfyui-local-cloud は {{< pr >}} も戻す）。
 # A8.net の管理画面では 2026-11-14 に、WING の案件が「提携中」（終了日は未定）であることを確認した
 
@@ -40,8 +40,8 @@ name = 'ConoHa VPS'
 url = 'https://px.a8.net/svt/ejp?a8mat=4BC9F6+52S51E+50+4Z0M6A'
 pixel = 'https://www14.a8.net/0.gif?a8mat=4BC9F6+52S51E+50+4Z0M6A'
 program = 'A8.net s00000000018030（素材 068 自由テキスト）'
-paused = '2026-10-24 13:40 から新規申込みの受付を一時停止しています（再開は未定）'
-paused_url = 'https://vps.conoha.jp/news/?ap=2015054919'
+paused = '2026-11-14 16:55 から新規申込みの受付を一時停止しています（再開は未定）'
+paused_url = 'https://www.conoha.jp/news/?ap=2015055013'
 
 [conoha-wing]
 name = 'ConoHa WING'
@@ -139,8 +139,8 @@ text = 'ブラウザだけでできる 本格的なAI画像生成 【ConoHa AI C
 program = 'A8.net s00000000018047（テキスト素材。文言はそのまま使う。計測画像は www17。自由テキスト素材かは未確認）'
 # 受付停止の経緯は上の ConoHa VPS / WING のコメント。comfyui-local-cloud はこの案件が唯一のリンクなので、
 # 停止中は記事の {{< pr >}} も外してある（リンクが無いのに PR 表記があるとビルドが止まる）。再開時に戻す
-paused = '2026-10-24 13:40 から新規申込みの受付を一時停止しています（再開は未定）'
-paused_url = 'https://ai.conoha.jp/canvas/news/?ap=2015054922'
+paused = '2026-11-14 16:55 から新規申込みの受付を一時停止しています（再開は未定）'
+paused_url = 'https://www.conoha.jp/news/?ap=2015055013'
 
 # ---- UptimeRobot（2026-10-12 承認。Reditus 計測）----
 # ダッシュボードの Affiliate から Reditus（app.getreditus.com）の申請フォームに飛ばされ、承認後に ?red= 付きのトップ URL が配られた。
