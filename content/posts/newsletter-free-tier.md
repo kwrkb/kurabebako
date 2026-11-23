@@ -1,7 +1,7 @@
 +++
 title = '海外のニュースレター配信サービス 5 つの無料枠比較: カード登録なしで API から配信できるのはどれか'
 date = '2026-09-15T00:04:33+09:00'
-lastmod = '2026-10-23'
+lastmod = '2026-11-24'
 draft = false
 summary = '海外のニュースレター配信サービス Buttondown・Kit・MailerLite・beehiiv・Brevo を、無料プランを主役に、無料枠の単位が購読者数か配信通数か、カード登録なしで始められるか、無料プランで API から配信まで届くかで比較。Free で API の全機能が使え、購読者の登録から配信・解除・削除まで API だけで閉じたのは Buttondown で、AI や CI に配信を任せるなら Buttondown が条件を満たす。無料で持てる購読者数を最大にするなら Kit。国内の事業者を円建ての有料プランで比べた記事は別にある。'
 categories = ['developer-tools']
@@ -44,7 +44,7 @@ tags = ['newsletter', 'buttondown', 'kit', 'mailerlite', 'beehiiv', 'brevo']
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Buttondown](#buttondown) | Free（USD 0）。有料は購読者 100 超で購読者数に応じた従量。タグ・セグメントは +USD 9/月、自動化は +USD 29/月 などのアドオン制 | **購読者 100 まで**。配信通数の上限は無いが、料金は「全購読者への配信が 1 日 1 回まで」を前提に組まれている | API は全体で 600 回/分、購読者の作成は 100 回/日（超過はそれぞれ 429 / 400）。新規アカウントは**送信前に審査**（通常 1〜3 営業日。審査中は下書き可、送信・購読者の収集・公開アーカイブの閲覧は不可）。フッターの「Powered by Buttondown」の除去は有料アドオン | アカウントのみ。登録画面に「No credit card required」。API キーは Free を含む全プランで発行でき、キーごとに `email_access` / `sending_access` を分けられる。API から送るには初回に `X-Buttondown-Live-Dangerously: true` ヘッダーが要る | {{< verified run >}} | [1][2][3][4][5][6] |
-| [Kit（旧 ConvertKit）](#kit旧-convertkit) | Newsletter Plan（USD 0）。有料は Creator USD 33/月（年払い時。月払いは 39。購読者 1,000）、Pro USD 66/月から | **購読者 10,000 まで**。配信通数は無制限。フォームとランディングページは無制限、自動化 1 本とシーケンス 1 本 | API キーは 120 回/60 秒（OAuth アプリは 600）。購読者は API で解除できるが削除はできない。フッターの「Built with Kit」の除去は Creator 以上で、運営者住所を設定しないと Kit 社の住所が入る | アカウントのみ。料金ページに「No credit card required」。API キーは全プランで発行でき、ヘッダー `X-Kit-Api-Key` で渡す。送信前の審査は公式ページに記載なし | {{< verified run >}} | [9][10][11][12][13] |
+| [Kit（旧 ConvertKit）](#kit旧-convertkit) | Newsletter Plan（USD 0）。有料は Creator USD 33/月（年払い時。月払いは 39。購読者 1,000）、Pro USD 66/月から | **購読者 10,000 まで**。配信通数は無制限。フォームとランディングページは無制限。自動化とシーケンスは公式内で記載が割れる | API キーは 120 回/60 秒（OAuth アプリは 600）。購読者は API で解除できるが削除はできない。フッターの「Built with Kit」の除去は Creator 以上で、運営者住所を設定しないと Kit 社の住所が入る | アカウントのみ。料金ページに「No credit card required」。API キーは全プランで発行でき、ヘッダー `X-Kit-Api-Key` で渡す。送信前の審査は公式ページに記載なし | {{< verified run >}} | [9][10][11][12][13] |
 | [MailerLite](#mailerlite) | Free（USD 0）。有料は Comfort USD 12/月（月間通数は購読者枠の 10 倍）、Power USD 25/月（通数無制限）から | **購読者 250 まで、月 2,500 通**。自動化 3、フォーム 3、ランディングページ 1、サイト 1、ユーザー 2 | Free の API は制限付きで**送信を含まない**（「Email sending via the API and MCP server is available on paid plans」）。API は全体 120 回/分、インポート系 5 回/分。購読者が 250 を超えると API 経由の追加も止まる | アカウントのみ。料金ページに「No credit card required」。登録後 14 日間はプレミアム機能のトライアル。API は Bearer トークン | {{< verified spec >}} | [14][15][16][17] |
 | [beehiiv](#beehiiv) | Free（USD 0）。有料は Lite USD 49/月、Pro USD 95/月から（年払い時。月払いは 59 / 109。購読者上限は Lite 100,000、Pro 250,000） | **購読者 2,500 まで**。配信通数は無制限 | API は **Send API を除いて**利用可。Send API と Create post は Pro 以上。Free は 30 回/分（API キー単位）。独自ドメイン（Web・送信元とも）は Lite 以上 | アカウントのみ（メール認証と電話番号認証）。料金ページに「no credit card required」。**API キーの発行に Stripe Identity での本人確認**と Admin 権限が要る | {{< verified spec >}} | [18][19][20][21][22][23][29] |
 | [Brevo（Marketing Platform）](#brevomarketing-platform) | Free（USD 0）。有料は Starter 月額 1,140 円から（ロゴ除去は Starter だとアドオン） | **日 300 通**（毎日リセット、繰り越しなし）。連絡先は 100,000 件まで保存でき、自動化に入れる連絡先は 2,000 まで。ユーザー 1 | 送信の解禁に Brevo 側の**アカウント承認**が挟まる。300 通を超えるキャンペーンは残りを翌日以降に再送。Free では「Sent with Brevo」を外せない | アカウントのみ。料金ページに「No credit card required」。API キーを `api-key` ヘッダーで渡し、`POST /v3/emailCampaigns` でキャンペーンを作る | {{< verified spec >}} | [24][25][26][27] |
@@ -126,7 +126,9 @@ Kit Newsletter Plan: 10000
 向かない: 撤収のときに購読者を API で削除したい。無料のままフッターの表記を外したい
 {{< /fit >}}
 
-- **料金体系**: 料金は表の「料金」列のとおりです [9][10]
+- **料金体系**: 料金は表の「料金」列のとおりです [9][10]。
+  無料プランの自動化とシーケンスは、公式内で記載が揃っていません。料金ページの比較表は「Visual automation builder」と「Automated email sequences」をどちらも「Free: No」とし [9]、
+  ヘルプは Newsletter Plan に「1 basic visual automation with 1 email sequence」が含まれると書いています [10]。Free のアカウントの画面では確かめていません
 - **制約**: 応答にレート制限のヘッダーは付きません（下の検証）。
   検証で届いたメールのフッターには、「Built with Kit」と購読解除リンクに加えて、運営者住所として Kit 社の住所（Seattle）が入りました。
   Kit は運営者住所を設定しない場合に自社の住所で代替する仕様で、自分の住所を出したくない個人にはこの既定が利点になり、事業者は差し替えが要ります [9]
@@ -266,8 +268,8 @@ beehiiv は API キーの発行前に Stripe Identity での本人確認が要�
 6. [Buttondown Docs — Rate limits](https://docs.buttondown.com/api-rate-limits) — 2026-09-13 確認
 7. [Buttondown Docs — Drafting emails via the API](https://docs.buttondown.com/drafting-emails-via-the-api) — 2026-09-13 確認
 8. [Buttondown Docs — Deleting an email](https://docs.buttondown.com/api-emails-delete) — 2026-09-13 確認
-9. [Kit Pricing](https://kit.com/pricing) — 2026-10-14 確認
-10. [Kit Help — The Kit Newsletter Plan](https://help.kit.com/en/articles/9053602-the-kit-newsletter-plan) — 2026-10-23 確認
+9. [Kit Pricing](https://kit.com/pricing) — 2026-11-24 確認
+10. [Kit Help — The Kit Newsletter Plan](https://help.kit.com/en/articles/9053602-the-kit-newsletter-plan) — 2026-11-24 確認
 11. [Kit Help — Kit API overview](https://help.kit.com/en/articles/9902901-kit-api-overview) — 2026-09-13 確認
 12. [Kit Developers — Authentication](https://developers.kit.com/api-reference/authentication) — 2026-09-13 確認
 13. [Kit Developers — Create a broadcast](https://developers.kit.com/api-reference/broadcasts/create-a-broadcast) — 2026-09-13 確認
