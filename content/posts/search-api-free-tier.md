@@ -43,7 +43,7 @@ URL を渡してページの中身を取得する API は、[スクレイピン�
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Tavily](#tavily) | Researcher（USD 0）。有料は Project USD 30/月（4,000 クレジット）から。従量は USD 0.008/クレジット | **月 1,000 クレジット**（毎月） | 検索 1 回は basic で 1、advanced で 2 クレジット。無料プランは 100 リクエスト/分 | アカウントのみ。docs に「No credit card required」 | {{< verified run >}} | [1][2][3] |
-| [SerpApi](#serpapi) | Free Plan（USD 0）。有料は Starter USD 25/月（1,000 検索）から | **月 250 検索**（毎月） | 1 時間あたり 50 検索。数えるのは成功した検索だけで、キャッシュと失敗は数えない | アカウントのみ。カードの要否は料金ページに記載なし。キーは URL のクエリで渡す | {{< verified run >}} | [5][6] |
+| [SerpApi](#serpapi) | Free Plan（USD 0）。有料は Starter USD 25/月（1,000 検索）から | **月 250 検索**（毎月） | 1 時間あたり 50 検索。数えるのは成功した検索だけで、キャッシュと失敗は数えない | アカウントのみ。料金ページにカードの記載はなく、カード未登録のアカウントで実行できた。キーは URL のクエリで渡す | {{< verified run >}} | [5][6] |
 | [Exa](#exa) | 従量のみ。検索 1,000 回あたり Lite USD 4 / Auto USD 7 / Deep USD 12（10 結果まで） | **毎月 USD 10 分**のクレジットと、登録時の USD 10 分 | 11 件目以降の結果は 1,000 回あたり USD 1 を加算。無料プランは毎秒 10 検索 | アカウントのみ。料金ページに「No payment method required」 | {{< verified spec >}} | [7] |
 | [Brave Search API](#brave-search-api) | 前払いのクレジット制で、月額プランなし。Search は 1,000 リクエストあたり USD 5 | **毎月 USD 5 分**のクレジット（自動で適用） | Search は毎秒 50 クエリ。ページ上部の案内は「最大 USD 20 分」で、プランの記載と食い違う | アカウントと**カードの登録**（不正利用の防止のためと FAQ に記載） | {{< verified spec >}} | [8] |
 | [SearchApi](#searchapi) | Developer USD 40/月（10,000 検索）から | 登録時の **100 リクエスト**（月次で戻る記載なし） | 1 時間に使えるのはプランの枠の 20% まで。課金は 200 の応答だけ | アカウントのみ。料金ページに「No credit card required」 | {{< verified spec >}} | [9] |
@@ -79,7 +79,7 @@ SerpApi Starter: 25
 - 選び方の軸: 「無料枠」列は、**毎月戻る**と公式に書かれているもの（Tavily・SerpApi・Exa・Brave）と、**月次で戻る記載が無い**もの（SearchApi・Serper）に分かれます。
   後者が一回きりなのかは、公式のページからは決まりません。
   「前提条件」列は、カードの扱いで分かれます。無料の範囲でもカードの登録が要ると書いているのは Brave で、Tavily・Exa・SearchApi・Serper は不要と明記しています。
-  SerpApi は料金ページにカードの記載が無く、要否を確かめられていません。
+  SerpApi は料金ページにカードの記載がありません。ただ、実行に使った Free Plan のアカウントはカードを登録しておらず、その状態で検索を実行できました。
   「主な制約」列は、検索 1 回の数え方が社ごとに違います。Tavily は検索の深さで消費が変わり、SerpApi はキャッシュされた検索を数えず、Exa は結果の件数で金額が増えます。
   「料金」列は、月額で回数を買う型（Tavily・SerpApi・SearchApi）、前払いでクレジットを買う型（Serper・Brave）、従量だけの型（Exa）の 3 つです
 - 検証の手順: Tavily と SerpApi の 2 つに 2026-11-15 に行い、Exa・Brave Search API・SearchApi・Serper は公式ページの確認にとどめています。
@@ -135,7 +135,7 @@ Google をはじめとする検索エンジンの結果ページを取得し、�
   どちらが実際の上限かは、負荷の試験を行っていないため確かめていません [5][6]
 - **前提条件**: API キーは URL のクエリ `api_key` で渡す作りです。URL をログに残すとキーも残ります。
   アカウントの情報を返す API は無料で、月の枠には数えられません。応答にはキーとメールアドレスも含まれます [6]
-- **検証した内容**: 公式の料金ページと Account API のページを確認したうえで、2026-11-15 に Free Plan のアカウントで「比較の前提」の 4 手順を実行しました。
+- **検証した内容**: 公式の料金ページと Account API のページを確認したうえで、2026-11-15 に、カードを登録していない Free Plan のアカウントで「比較の前提」の 4 手順を実行しました。
   - キーなしの `GET /account.json` は 401 で、本文は `{"error":"Invalid API key. Your API key should be here: https://serpapi.com/manage-api-key"}` でした
   - `GET /account.json` は 200 で、`plan_name` は `Free Plan`、`searches_per_month` は 250 でした
   - `GET /search.json`（`engine=google`）は 200 で、`organic_results` は 9 件でした。既定の 1 ページ目の件数で、10 件ちょうどではありません
@@ -232,7 +232,7 @@ SearchApi の 100 リクエストと Serper の 2,500 クエリには、月次�
 ### クレジットカードの登録は要りますか？
 
 Tavily・Exa・SearchApi・Serper は、公式のページにカードや支払い方法の登録が要らないと書いています [1][7][9][10]。
-Brave Search API は無料の範囲でもカードの登録を求めます [8]。SerpApi の料金ページには、カードの要否の記載がありません [5]。
+Brave Search API は無料の範囲でもカードの登録を求めます [8]。SerpApi の料金ページには、カードの要否の記載がありません [5]。実行に使った Free Plan のアカウントはカードを登録しておらず、その状態で検索を実行できました。
 
 ### Tavily の料金はいくらですか？
 
