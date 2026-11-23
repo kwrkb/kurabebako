@@ -1,9 +1,9 @@
 +++
 title = '検索 API 6 つの無料枠比較: 毎月戻るか、カードは要るか'
 date = '2026-11-15T23:15:00+09:00'
-lastmod = '2026-11-23'
+lastmod = '2026-11-24'
 draft = true
-summary = 'Tavily・SerpApi・Exa・Brave Search API・SearchApi・Serper を、検索 API の無料枠が毎月戻るか、カード登録なしで動かせるか、1,000 回検索したときの金額で比較。Tavily の料金は検索の深さで 1 回の消費が変わり、SerpApi は直後に送った同じ検索を数えないことを実行で確かめた。'
+summary = 'Tavily・SerpApi・Exa・Brave Search API・SearchApi・Serper を、検索 API の無料枠が毎月戻るか、カード登録なしで動かせるか、1,000 回検索したときの金額で比較。Tavily は検索の深さ、Exa は検索の種類と結果の件数で 1 回の消費が変わり、SerpApi は直後に送った同じ検索を数えないことを実行で確かめた。'
 categories = ['developer-tools']
 tags = ['search-api', 'tavily', 'serpapi', 'exa', 'brave-search', 'searchapi', 'serper']
 # OGP 用の画像。本文と一覧には出さない（hidden）。生成は desk の images/
@@ -44,7 +44,7 @@ URL を渡してページの中身を取得する API は、[スクレイピン�
 | --- | --- | --- | --- | --- | --- | --- |
 | [Tavily](#tavily) | Researcher（USD 0）。有料は Project USD 30/月（4,000 クレジット）から。従量は USD 0.008/クレジット | **月 1,000 クレジット**（毎月） | 検索 1 回は basic で 1、advanced で 2 クレジット。無料プランは 100 リクエスト/分 | アカウントのみ。docs に「No credit card required」 | {{< verified run >}} | [1][2][3] |
 | [SerpApi](#serpapi) | Free Plan（USD 0）。有料は Starter USD 25/月（1,000 検索）から | **月 250 検索**（毎月） | 1 時間あたり 50 検索。数えるのは成功した検索だけで、キャッシュと失敗は数えない | アカウントのみ。料金ページにカードの記載はなく、カード未登録のアカウントで実行できた。キーは URL のクエリで渡す | {{< verified run >}} | [5][6] |
-| [Exa](#exa) | 従量のみ。検索 1,000 回あたり Lite USD 4 / Auto USD 7 / Deep USD 12（10 結果まで） | **毎月 USD 10 分**のクレジットと、登録時の USD 10 分 | 11 件目以降の結果は 1,000 回あたり USD 1 を加算。無料プランは毎秒 10 検索 | アカウントのみ。料金ページに「No payment method required」 | {{< verified spec >}} | [7] |
+| [Exa](#exa) | 従量のみ。検索 1,000 回あたり Lite USD 4 / Auto USD 7 / Deep USD 12（10 結果まで） | **毎月 USD 10 分**のクレジット（月初に USD 10 へ戻る）。onboarding の完了で一度だけ USD 10 分 | 11 件目以降の結果は 1,000 回あたり USD 1 を加算。無料プランは毎秒 10 検索 | アカウントのみ。料金ページに「No payment method required」 | {{< verified run >}} | [7][12] |
 | [Brave Search API](#brave-search-api) | 前払いのクレジット制で、月額プランなし。Search は 1,000 リクエストあたり USD 5 | **毎月 USD 5 分**のクレジット（自動で適用） | Search は毎秒 50 クエリ。ページ上部の案内は「最大 USD 20 分」で、プランの記載と食い違う | アカウントと**カードの登録**（不正利用の防止のためと FAQ に記載） | {{< verified spec >}} | [8] |
 | [SearchApi](#searchapi) | Developer USD 40/月（10,000 検索）から | 登録時の **100 リクエスト**（月次で戻る記載なし） | 1 時間に使えるのはプランの枠の 20% まで。課金は 200 の応答だけ | アカウントのみ。料金ページに「No credit card required」 | {{< verified spec >}} | [9] |
 | [Serper](#serper) | 前払い。Starter USD 50 で 50,000 クレジット（6 か月有効、税別）から。月額プランなし | **2,500 クエリ**（月次で戻る記載も、期限の記載もなし） | Starter は毎秒 50 クエリ。成功した応答ごとにクレジットを引き、残高 0 で受付を止める | アカウントのみ。トップページに「No credit card required」 | {{< verified spec >}} | [10] |
@@ -82,8 +82,9 @@ SerpApi Starter: 25
   SerpApi は料金ページにカードの記載がありません。ただ、実行に使った Free Plan のアカウントはカードを登録しておらず、その状態で検索を実行できました。
   「主な制約」列は、検索 1 回の数え方が社ごとに違います。Tavily は検索の深さで消費が変わり、SerpApi はキャッシュされた検索を数えず、Exa は結果の件数で金額が増えます。
   「料金」列は、月額で回数を買う型（Tavily・SerpApi・SearchApi）、前払いでクレジットを買う型（Serper・Brave）、従量だけの型（Exa）の 3 つです
-- 検証の手順: Tavily と SerpApi の 2 つに 2026-11-15 に行い、Exa・Brave Search API・SearchApi・Serper は公式ページの確認にとどめています。
+- 検証の手順: Tavily と SerpApi は 2026-11-15 に、Exa は 2026-11-24 に行い、Brave Search API・SearchApi・Serper は公式ページの確認にとどめています。
   手順は (1) キーなしで呼んだときの応答を記録する (2) API キーを非対話で使い、残りの枠を記録する (3) 同じクエリで検索し、1 回あたりの消費を記録する (4) 残りの枠を再確認する、の 4 つです。
+  Exa は、残りの金額を返す API が通常のキーでは使えないため、(2) と (4) の代わりに、応答に含まれる 1 回ごとの金額を記録しました。
   検索の条件は 10 結果・要約と本文の取得なしに固定し、クエリはこのサイトの分野の英語 1 つだけを使いました。上限に当てる負荷の試験は行っていません
 - API キーを AI エージェントに渡す手段は、[シークレット管理 CLI 6 つの比較](/posts/secret-management-cli/)で比べています。
   この記事の検証でも、そこで扱った `op run` で API キーを注入しています
@@ -146,17 +147,25 @@ Google をはじめとする検索エンジンの結果ページを取得し、�
 ### Exa
 
 独自の索引を持つ検索 API で、月額プランを置かず、検索の種類ごとの従量だけで課金します。
-無料のクレジットが毎月付き、支払い方法の登録なしで始められます。
+この記事の対象では、検索の種類と結果の件数で 1 回の金額が変わることを、応答に含まれる金額で確かめた対象です。
 
-{{< fit spec >}}
+{{< fit run >}}
 向く: 月額プランを持たず、使った分だけ払いたい。検索の速さと深さを用途ごとに選びたい
 向かない: 1 回の検索で多くの件数を返させたい（件数が増えると金額が加わる）
 {{< /fit >}}
 
-- **料金体系**: 検索とは別に、ページの本文の取得と AI による要約にも、ページ数に応じた単価があります [7]
-- **制約**: 表の「主な制約」列に載せたとおりです [7]
-- **前提条件**: 無料プランでも、MCP サーバーとすべてのエンドポイントが使えると料金ページに書かれています [7]
-- **検証した内容**: 公式の料金ページを 2026-11-15 に確認しました。アカウントを作っていないため、実行はしていません
+- **料金体系**: 検索とは別に、ページの本文の取得と AI による要約にも、ページ数に応じた単価があります [7]。
+  無料のクレジットは翌月に繰り越されず、毎月の付与を受けるのは、ユーザーが最初に作ったチームだけです。残高が尽きると、リクエストは 402 を返します [12]
+- **制約**: 検索の種類が deep の系統のときは、レート制限が毎秒 5 クエリに下がります [12]
+- **前提条件**: 無料プランでも、MCP サーバーとすべてのエンドポイントが使えると料金ページに書かれています [7]。
+  API キーごとの使用額を返す API は、チームごとの有効化と専用のキーが要り、検索に使う通常のキーでは呼べません [15]
+- **検証した内容**: 公式の料金ページと docs（課金・検索の API リファレンス・エラーコード）を確認したうえで、2026-11-24 に、支払い方法を登録していない無料のアカウントで実行しました。
+  - 登録から API キーの発行まで、支払い方法は求められませんでした。登録直後のダッシュボードの残高の表示は USD 10.00 でした
+  - キーなしの `POST /search` は 401 ではなく 402 で、本文の `tag` は `X402_PAYMENT_REQUIRED` でした。キーを使わずにリクエストごとに支払う方式の案内が返ります [14]
+  - `type` を `lite`、`numResults` を 10 にした検索は 200 で、応答の `costDollars.total` は 0.004 でした
+  - 同じクエリを `type: auto` にすると 0.007、さらに `numResults` を 11 にすると 0.008 でした。どれも、料金ページの 1,000 回あたりの単価を 1 回に直した値と一致します [7][13]
+  - `contents` を指定しない応答では、結果の各件は `id`・`title`・`url`・`publishedDate` だけで、本文や抜粋は含まれませんでした
+  - 検索の後の残高の表示は確かめていません
 
 ### Brave Search API
 
@@ -253,8 +262,12 @@ SearchApi と Serper の無料枠には毎月戻るという記載が無いの�
 4. [Tavily Docs — API Reference: Usage](https://docs.tavily.com/documentation/api-reference/endpoint/usage) — 2026-11-15 確認
 5. [SerpApi Plans and Pricing](https://serpapi.com/pricing) — 2026-11-15 確認
 6. [SerpApi — Account API](https://serpapi.com/account-api) — 2026-11-15 確認
-7. [Exa API Pricing](https://exa.ai/pricing) — 2026-11-15 確認
+7. [Exa API Pricing](https://exa.ai/pricing) — 2026-11-24 確認
 8. [Brave Search API](https://brave.com/search/api/) — 2026-11-15 確認
 9. [SearchApi Pricing](https://www.searchapi.io/pricing) — 2026-11-15 確認
 10. [Serper](https://serper.dev/) — 2026-11-15 確認
 11. [SerpApi — Google Search Engine Results API](https://serpapi.com/search-api) — 2026-11-23 確認
+12. [Exa Docs — Billing and Rate Limits](https://exa.ai/docs/admin/billing) — 2026-11-24 確認
+13. [Exa Docs — Search](https://exa.ai/docs/reference/search) — 2026-11-24 確認
+14. [Exa Docs — Error Codes](https://exa.ai/docs/admin/error-codes) — 2026-11-24 確認
+15. [Exa Docs — Get API key usage](https://exa.ai/docs/reference/team-management/get-api-key-usage) — 2026-11-24 確認
