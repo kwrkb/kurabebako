@@ -1,8 +1,8 @@
 +++
 title = '検索 API 6 つの無料枠比較: 毎月戻るか、カードは要るか'
-date = '2026-11-15T23:15:00+09:00'
+date = '2026-11-26T22:28:00+09:00'
 lastmod = '2026-11-26'
-draft = true
+draft = false
 summary = 'Tavily・SerpApi・Exa・Brave Search API・SearchApi・Serper を、検索 API の無料枠が毎月戻るか、カード登録なしで動かせるか、1,000 回検索したときの金額で比較。Tavily は検索の深さ、Exa は検索の種類と結果の件数で 1 回の消費が変わり、SerpApi は直後に送った同じ検索を数えないことを実行で確かめた。'
 categories = ['developer-tools']
 tags = ['search-api', 'tavily', 'serpapi', 'exa', 'brave-search', 'searchapi', 'serper']
