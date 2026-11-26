@@ -62,7 +62,7 @@
     <text x="580" y="46" font-weight="600">ConoHa VPS (Ver.3.0)</text>
     <text x="580" y="68" font-size="12">時間課金。公式 API・Terraform・MCP</text>
     <text x="580" y="176" font-weight="600">メモリ 1GB 以上のプラン</text>
-    <text x="580" y="198" font-size="12">実行で確かめたのは ConoHa VPS の 1GB。512MB は Ubuntu 不可</text>
+    <text x="580" y="198" font-size="12">実行は ConoHa の 1GB。512MB は Ubuntu 不可</text>
     <text x="580" y="306" font-weight="600">WebARENA Indigo 1GB（月上限 449 円）</text>
     <text x="580" y="328" font-size="12">IPv4 が要らなければ 768MB（319 円）</text>
     <text x="580" y="436" font-weight="600">KAGOYA CLOUD VPS</text>
@@ -70,6 +70,6 @@
     <text x="580" y="566" font-weight="600">さくらのVPS（クレジットカード払い）</text>
     <text x="580" y="588" font-size="12">期限内に解約しないと本契約・最低 3 ヶ月</text>
     <text x="380" y="681" font-weight="600">スペック優先なら Xserver VPS 2GB〜（月額前払い）、リージョンを選ぶならさくらのVPS</text>
-    <text x="380" y="701" font-size="12">Xserver 2GB は 2026-09-02 時点で新規受付停止。さくらは東京・大阪・石狩から選べる</text>
+    <text x="380" y="701" font-size="12">Xserver の有料プランは受付中（無料VPS は停止中）。さくらは東京・大阪・石狩から選べる</text>
   </g>
 </svg>

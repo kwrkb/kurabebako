@@ -20,7 +20,7 @@ tags = ['vps', 'conoha', 'sakura-internet', 'kagoya', 'xserver', 'webarena']
 
 国内の VPS 5 サービスの最小プランを、「AI やスクリプトから作って消せるか」を軸に比べました。
 
-- **API や Terraform から作成〜削除まで自動化したい** → ConoHa VPS (Ver.3.0)。サーバー作成まで含む公式 API と Terraform provider を出していて、しかも時間課金なのはここだけです
+- **API や Terraform から作成〜削除まで自動化したい** → ConoHa VPS (Ver.3.0)。サーバー作成まで含む公式 API と Terraform provider の両方があり、時間課金でもあるのは 5 社でここだけです
 - **常時動かして月額を抑えたい** → WebARENA Indigo。1GB クラスの月上限が 5 社で最も低く、REST API もあります
 - **API は要らず、日単位で使いたい** → KAGOYA CLOUD VPS。日額課金に月上限が付いた料金体系です
 
@@ -33,7 +33,8 @@ tags = ['vps', 'conoha', 'sakura-internet', 'kagoya', 'xserver', 'webarena']
 | 上位寄りのスペックから始める | [Xserver VPS](#xserver-vps) | 「料金」列（最小プランが大きい） |
 
 ConoHa VPS は新規申込みの受付を一時停止しています（停止日と再開の見込みは「主な制約」列）。
-停止中に作成〜削除まで自動化するなら、同じ時間課金で REST API のある WebARENA Indigo が代わりの候補です。
+停止中に作成〜削除まで自動化するなら、同じ時間課金で REST API のある [WebARENA Indigo](#webarena-indigo) が代わりの候補です。
+早見表のほかの 4 社は、比較表の時点で有料プランの新規申込みを受け付けています。
 
 {{< cta "conoha-vps" >}}
 
@@ -249,6 +250,7 @@ API がないため、自動化よりはコントロールパネルで手動運�
 
 下は、この記事の対象のうち提携している 3 社の公式サイトへのリンクです。順位は上の結論と同じで、
 WebARENA Indigo と Xserver VPS は提携が無いためここには載せていません。
+1 位の ConoHa VPS は受付停止中のため、ボタンの代わりに注意書きを出しています。順位は受付の状況では入れ替えておらず、いま申し込めるのは 2 位と 3 位です。
 
 {{< ranking >}}
 conoha-vps: サーバー作成まで含む公式 API と Terraform provider があり、1 時間単位の課金で作って消せる唯一の対象です。この記事で実際に作成〜計測〜削除まで通しました
