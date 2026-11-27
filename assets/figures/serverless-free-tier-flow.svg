@@ -51,7 +51,7 @@
     <text x="580" y="306" font-weight="600">AWS Lambda</text>
     <text x="580" y="328" font-size="12">月 100 万リクエスト・40 万 GB 秒。無料プランは 6 か月で閉鎖</text>
     <text x="580" y="436" font-weight="600">Vercel Functions（Hobby）</text>
-    <text x="580" y="458" font-size="12">広告の掲載やアフィリエイトが主目的のサイトは不可</text>
+    <text x="580" y="458" font-size="12">商用に当たる範囲は公式ページに定義なし</text>
     <text x="380" y="551" font-weight="600">すでに Netlify にサイトがあり、関数を少し足すだけなら Netlify Functions</text>
     <text x="380" y="571" font-size="12">月 300 クレジットを本番デプロイ（1 回 15）・帯域・リクエストと共有。使い切ると全プロジェクトが停止</text>
   </g>

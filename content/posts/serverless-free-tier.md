@@ -1,7 +1,7 @@
 +++
 title = 'サーバーレス実行環境の無料枠比較: 1 回の呼び出しで何ができるか'
 date = '2026-09-20T20:12:53+09:00'
-lastmod = '2026-11-03'
+lastmod = '2026-11-28'
 draft = false
 summary = 'Cloudflare Workers・Deno Deploy・Vercel Functions・Netlify Functions・AWS Lambda を、無料枠の単位（回数か CPU 時間かクレジットか）、1 回の呼び出しに許される CPU・待ち時間・メモリ、カードと商用利用の条件で比較。同じ負荷を当てると、Workers の無料プランは CPU を絞る代わりに 300 秒の待ちが通り、Deno Deploy は 24 秒の計算が通る代わりに約 100 秒で応答が切られた。'
 categories = ['hosting']
@@ -41,7 +41,7 @@ tags = ['serverless', 'cloudflare', 'deno-deploy', 'vercel', 'netlify', 'aws-lam
 | --- | --- | --- | --- | --- | --- | --- |
 | [Cloudflare Workers](#cloudflare-workers) | Free は USD 0。Workers Paid は最低 USD 5/月（1,000 万リクエストと CPU 3,000 万 ms 込み） | **1 日 10 万リクエスト**（UTC 0 時にリセット）。CPU 時間の月間の枠は無い | CPU 10 ms/呼び出し（待ち時間は数えない）。メモリ 128 MB、サブリクエスト 50。実行時間は上限なし | Cloudflare アカウント。作成手順に支払い情報の入力は無い。API トークンの権限は Workers Scripts Write | {{< verified run >}} | [1][2][3][4][5] |
 | [Deno Deploy](#deno-deploy) | Free は USD 0。Pro USD 20/月、Builder USD 200/月 | **月 100 万リクエスト・Active CPU 10 時間**。Memory time 150 GiB 時、転送 20 GiB、アプリ 10 | 呼び出しごとの CPU 上限とタイムアウトは公式に記載なし。高 CPU 負荷とスクレイパーは利用規定で禁止 | GitHub か Google のアカウントで登録。カード要否は公式に記載なし。トークンは権限を選べない | {{< verified run >}} | [6][7][8][9] |
-| [Vercel Functions](#vercel-functions) | Hobby は USD 0。Pro USD 20/月（同額のクレジット込みで、超過は従量） | **月 100 万呼び出し・Active CPU 4 時間**。Provisioned Memory 360 GB 時、転送 100 GB | **Hobby は非商用の個人利用のみ**（広告の掲載、アフィリエイトが主目的のサイトは商用）。最大 300 秒、2 GB / 1 vCPU | アカウントのみ。カードは Pro に上げるときに入力する。上限を超えた機能は多くが 30 日待ち | {{< verified spec >}} | [10][11][12][13] |
+| [Vercel Functions](#vercel-functions) | Hobby は USD 0。Pro USD 20/月（同額のクレジット込みで、超過は従量） | **月 100 万呼び出し・Active CPU 4 時間**。Provisioned Memory 360 GB 時、転送 100 GB | **Hobby は非商用の個人利用のみ**（何が商用に当たるかの定義は公式ページに無い）。最大 300 秒、2 GB / 1 vCPU | アカウントのみ。カードは Pro に上げるときに入力する。上限を超えた機能は多くが 30 日待ち | {{< verified spec >}} | [10][11][12][13][24] |
 | [Netlify Functions](#netlify-functions) | Free は USD 0。Personal USD 9/月（1,000 クレジット）、Pro USD 20/月（3,000 クレジット） | **月 300 クレジット**（追加購入不可）。本番デプロイ 15/回、コンピュート 10/GB 時、帯域 20/GB | 使い切ると全プロジェクトが停止する。同期 60 秒、バックグラウンド 15 分。メモリ 1,024 MB（Free は変更不可） | アカウントのみ。Free のカード要否は公式に記載なし。2025-09-04 以降の新規アカウントはクレジット制 | {{< verified spec >}} | [14][15][16][17] |
 | [AWS Lambda](#aws-lambda) | 最低料金なしの従量。x86 USD 0.0000166667/GB 秒、Arm USD 0.0000133334/GB 秒、USD 0.20/100 万リクエスト | **月 100 万リクエスト・40 万 GB 秒**（期限なし） | タイムアウト最大 900 秒、メモリ 128〜10,240 MB、本文 6 MB（同期）。無料プランのアカウントは 6 か月で閉鎖 | AWS アカウント。新規の多くは登録時に支払い方法の入力が不要（本人確認で求められる場合あり）。新規アカウントは同時実行とメモリの枠が低い | {{< verified spec >}} | [18][19][20][21][22][23] |
 
@@ -65,7 +65,7 @@ AWS Lambda: 900
 - 検証の手順: Cloudflare Workers に 2026-09-19 と 2026-09-20、Deno Deploy に 2026-09-19 に行い、Vercel・Netlify・Lambda は公式ページの確認にとどめています。
   どちらも CLI にはログインせず、API のトークンと curl だけで、(1) トークンを非対話で使う (2) API でコードをデプロイする (3) 公開された URL を呼び出す (4) 同じコードで上限に当てる（CPU を使う反復、待つだけの呼び出し、50 回を超えるサブリクエスト、メモリの確保）(5) API で消す、の 5 段階を流しました。
   結果は「各対象の詳細」の「検証した内容」に書いています
-- Vercel を実行区分にしていないのは、このサイトが広告リンクを載せているためです。「主な制約」列のとおり Hobby は非商用に限られるので、このサイトの検証としてデプロイを残すことはしていません
+- Vercel を実行区分にしていないのは、このサイトが広告リンクを載せているためです。「主な制約」列のとおり Hobby は非商用に限られ、広告リンクのあるサイトが商用に当たるかを公式ページから判断できないので、このサイトの検証としてデプロイを残すことはしていません
 - API のトークンを AI エージェントに渡す手段は、[シークレット管理 CLI 6 つの比較](/posts/secret-management-cli/)で比べています。この記事の検証でも、そこで扱った `op run` でトークンを注入しています
 
 ## 各対象の詳細
@@ -143,7 +143,7 @@ Deno の開発元が運用する実行環境で、TypeScript をそのままデ�
 ### Vercel Functions
 
 フロントエンドのホスティングに付く関数の実行環境で、Hobby でも 1 回の実行時間とメモリに大きめの上限があります。
-ただ、Hobby は非商用の個人利用に限られるので、広告を載せるサイトでは選べません。
+ただ、Hobby は非商用の個人利用に限られ、広告を載せるサイトで使えるかは公式ページから判断できません。
 
 {{< fit spec >}}
 向く: 非商用の個人プロジェクトで、長めの実行時間と大きめのメモリが要る
@@ -152,9 +152,11 @@ Deno の開発元が運用する実行環境で、TypeScript をそのままデ�
 
 - **料金体系**: Pro のクレジットを超えた分は、100 万呼び出しあたり USD 0.60、Active CPU 1 時間あたり USD 0.128 から、Provisioned Memory 1 GB 時あたり USD 0.0106 からの従量です [12]
 - **制約**: 実行時間は既定と最大が同じ値で、Pro は 800 秒まで延ばせます。メモリは固定で、リクエストとレスポンスの本文は 4.5 MB までです。時間内に終わらないと 504 `FUNCTION_INVOCATION_TIMEOUT` が返ります [11]。
-  商用利用にあたる例には、広告の掲載とアフィリエイトリンクが主目的のサイトのほか、訪問者への支払いの要求、商品やサービスの販売の宣伝があります。寄付の依頼は商用利用にあたらないと注記されています [12]
+  利用規約は、Hobby を「personal or non-commercial use」に限っています [24]。
+  Fair Use ガイドラインには以前、商用利用にあたる例（広告の掲載、アフィリエイトリンクが主目的のサイト、訪問者への支払いの要求など）が載っていましたが、
+  2026-11-28 時点のページには商用利用の定義も例もありません [12]
 - **前提条件**: 表の「前提条件」列に載せたとおりです [13]
-- **検証した内容**: 公式の料金ページと docs を確認しました。「比較の前提」のとおり、このサイトは Hobby の条件に合わないため実行していません
+- **検証した内容**: 公式の料金ページと docs を確認しました。「比較の前提」のとおり、このサイトが Hobby の条件に合うかを判断できないため実行していません
 
 ### Netlify Functions
 
@@ -204,7 +206,7 @@ AWS の関数実行サービスで、1 回の実行時間とメモリの上限�
   ただし機械学習のような高 CPU 負荷とスクレイパーは、利用規定で禁じられています。ページの取得を外に任せるなら、[スクレイピング API の無料枠比較](/posts/scraping-api-free-tier/)が対象になります
 - 長い処理や大きなメモリが要る。AWS アカウントを作ってよい → AWS Lambda。決め手は「主な制約」列です。
   無料プランのアカウントには期限があるので、続けて使うなら有料プランへの切り替えが前提になります
-- 非商用の個人プロジェクトで、長めの実行時間と大きめのメモリが要る → Vercel Functions の Hobby。決め手は「主な制約」列です。広告の掲載やアフィリエイトが主目的のサイトでは使えません
+- 非商用の個人プロジェクトで、長めの実行時間と大きめのメモリが要る → Vercel Functions の Hobby。決め手は「主な制約」列です。広告やアフィリエイトリンクを載せるサイトで使えるかは、公式ページからは判断できません
 - すでに Netlify にサイトがあり、関数を少し足すだけ → Netlify Functions。決め手は「無料枠」列です。本番デプロイもクレジットを使うので、関数より先にデプロイの回数が枠を決めます
 - Lambda の上限を超える長い処理や、常に動いているプロセスが要るなら、サーバーレスではなくサーバーを借りる形になります。[国内 VPS の最小プラン比較](/posts/vps-japan-minimum-plan/)が対象です
 
@@ -217,9 +219,9 @@ Vercel はカードの入力が Pro へ上げる手順の中にあります [13]
 
 ### 無料プランで、広告やアフィリエイトを載せたサイトに使えますか？
 
-Vercel の Hobby は非商用の個人利用に限られ、広告の掲載やアフィリエイトリンクが主目的のサイトは商用利用にあたります [12]。
+Vercel の Hobby は利用規約で個人利用か非商用に限られます [24]。何が商用にあたるかの定義は、2026-11-28 時点の公式ページには載っていません [12]。
 Deno Deploy の利用規定は、会社のサイトや EC サイトを許容例に挙げています [9]。
-この記事で Vercel を実行区分にしていないのも、このサイトが広告リンクを載せているためです。
+この記事で Vercel を実行区分にしていないのも、このサイトが広告リンクを載せていて、条件に合うかを判断できないためです。
 
 ### 1 回の呼び出しは何秒まで動かせますか？
 
@@ -244,8 +246,8 @@ Vercel の Hobby は多くの機能が 30 日たつまで使えなくなり [13]
 9. [Deno Docs — Deploy acceptable use policy](https://docs.deno.com/deploy/acceptable_use_policy/) — 2026-11-03 確認
 10. [Vercel — Pricing](https://vercel.com/pricing) — 2026-11-03 確認
 11. [Vercel Docs — Vercel Functions Limits](https://vercel.com/docs/functions/limitations) — 2026-11-03 確認
-12. [Vercel Docs — Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) — 2026-11-03 確認
-13. [Vercel Docs — Hobby Plan](https://vercel.com/docs/plans/hobby) — 2026-11-03 確認
+12. [Vercel Docs — Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) — 2026-11-28 確認
+13. [Vercel Docs — Hobby Plan](https://vercel.com/docs/plans/hobby) — 2026-11-28 確認
 14. [Netlify — Pricing](https://www.netlify.com/pricing/) — 2026-11-03 確認
 15. [Netlify Docs — Credit-based pricing plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) — 2026-11-03 確認
 16. [Netlify Docs — How credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) — 2026-11-03 確認
@@ -256,3 +258,4 @@ Vercel の Hobby は多くの機能が 30 日たつまで使えなくなり [13]
 21. [AWS — Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs/) — 2026-11-03 確認
 22. [AWS Billing User Guide — Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) — 2026-11-03 確認
 23. [AWS Price List — AWSLambda（us-east-1）](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-east-1/index.json) — 2026-11-03 確認
+24. [Vercel — Terms of Service](https://vercel.com/legal/terms) — 2026-11-28 確認
