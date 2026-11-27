@@ -1,7 +1,7 @@
 +++
 title = '静的サイトの無料ホスティング 5 社比較: 広告を載せるならどれか'
 date = '2026-09-02T19:43:49+09:00'
-lastmod = '2026-11-15'
+lastmod = '2026-11-27'
 draft = false
 summary = 'Hugo などで生成した静的サイトを無料で公開できる5 サービスを、料金・無料枠・上限・商用利用の可否・前提条件で比較。アフィリエイトや広告を載せる予定があるなら Cloudflare Workers Static Assets が条件を満たす。'
 categories = ['hosting']
@@ -45,7 +45,7 @@ Hugo などで生成した静的サイトを無料で公開できる 5 サービ
 | [Cloudflare Pages](#cloudflare-pages) | 無料。有料プラン（Pro・Business・Enterprise）は上限が増える | 静的ファイルへのリクエストは無料・無制限。ビルドは月 500 回 | 20,000 ファイル、1 ファイル 25 MiB、100 プロジェクト、同時ビルド 1、ビルド 20 分で打ち切り。無料のサイトでのクレジットカード情報の収集・処理は不可 | Cloudflare アカウント。独自ドメインは Cloudflare 外の DNS でも可 | {{< verified spec >}} | [6][7][8][19] |
 | [GitHub Pages](#github-pages) | 無料（GitHub Free）。非公開リポジトリから公開するには GitHub Pro 以上 | サイト容量 1 GB、転送量 月 100 GB（ソフト上限） | ビルド 1 時間に 10 回（ソフト上限、独自の Actions なら対象外）、デプロイ 10 分で打ち切り。オンラインビジネス・EC・商用 SaaS など商取引が主目的のサイトは不可 | GitHub アカウント。GitHub Free では公開リポジトリのみ | {{< verified run >}} | [9][10] |
 | [Netlify Free](#netlify-free) | 無料。有料は Personal 月 9 USD から | 月 300 クレジット（本番デプロイ 1 回 15、転送 1 GB 20、リクエスト 1 万件 2） | クレジットを使い切ると全サイトが停止し「Site not available」になる。追加購入不可 | Netlify アカウント。500 プロジェクトまで、チームオーナー 1 名 | {{< verified spec >}} | [11][12][18] |
-| [Vercel Hobby](#vercel-hobby) | 無料。有料は Pro 月 20 USD（デプロイ席 1 つ込み）から | 転送量 月 100 GB まで（Fair Use の目安） | 非商用・個人利用のみ。広告掲載やアフィリエイト主目的のサイトは商用扱い。1 日 100 デプロイ、200 プロジェクト、1 プロジェクト 50 ドメイン | Vercel アカウント。組織所有の Git リポジトリは接続不可 | {{< verified spec >}} | [13][14][15][16] |
+| [Vercel Hobby](#vercel-hobby) | 無料。有料は Pro 月 20 USD（デプロイ席 1 つ込み）から | 転送量 月 100 GB まで（Fair Use の目安） | 非商用・個人利用のみ（何が商用に当たるかの定義は公式ページに無い）。1 日 100 デプロイ、200 プロジェクト、1 プロジェクト 50 ドメイン | Vercel アカウント。組織所有の Git リポジトリは接続不可 | {{< verified spec >}} | [13][14][15][16][23] |
 
 ## 比較の前提
 
@@ -61,8 +61,8 @@ Hugo などで生成した静的サイトを無料で公開できる 5 サービ
   root 権限は要らないが WordPress やメールも使いたい場合は、[国内の共用レンタルサーバー比較](/posts/shared-hosting-japan/)が対象になります
 - 検証区分の意味: {{< verified run >}} = AI が実際に動かして確認した / {{< verified spec >}} = 公式ドキュメントで確認したのみ
 - 料金表記の注意: 料金は USD 表記の公式価格をそのまま載せ、税と為替は考慮していません
-- 選び方の軸: 「主な制約」列は、用途の制限で分かれます。Vercel Hobby は広告・アフィリエイトを含む商用利用を禁止し、GitHub Pages は商取引が主目的のサイトを認めていません。
-  比較記事に広告を置く程度が該当するかは、規約文からは判断できません。Cloudflare の 2 つは、料金・上限ページにも利用規約にも、用途を非商用に限る記載がありません [19][20][21]。
+- 選び方の軸: 「主な制約」列は、用途の制限で分かれます。Vercel Hobby は利用規約で個人利用か非商用に限られ [23]、GitHub Pages は商取引が主目的のサイトを認めていません。
+  広告やアフィリエイトリンクを置くサイトがこれらに当たるかは、規約文からは判断できません。Cloudflare の 2 つは、料金・上限ページにも利用規約にも、用途を非商用に限る記載がありません [19][20][21]。
   Cloudflare の規約が制限しているのは、カード情報の扱いと、動画や大きなファイルの配信です。
   「無料枠」列は、上限に達したときの扱いで分かれます。Netlify Free はクレジットを使い切ると全サイトが止まり、Cloudflare の 2 つは静的ファイルへのリクエストに上限がありません。
   「前提条件」列は、独自ドメインの DNS を Cloudflare に置けるかと、リポジトリを公開できるかで分かれます
@@ -118,12 +118,13 @@ Cloudflare 外の DNS で管理しているドメインも使える点が、Work
 {{< /fit >}}
 
 - **料金体系**: Pages Functions を使う場合だけ Workers の実行回数として課金され、Free では Workers と 1 日 10 万回の枠を共有します [7]
-- **制約**: ファイル数は有料プランで 100,000 です。カスタムドメインは 1 プロジェクト 100 個までです [6]
+- **制約**: ファイル数は有料プランで 100,000 で、使うにはプロジェクトの環境変数 `PAGES_WRANGLER_MAJOR_VERSION=4` の設定が要ります。カスタムドメインは 1 プロジェクト 100 個までです。
+  デプロイは 30 日を過ぎると削除されますが、直近 100 件（本番とプレビューの合算）と現在の本番は残ります。削除されたデプロイは、固有のプレビュー URL が止まり、ロールバック先にできません [6]
 - **前提条件**: Cloudflare が公開する Workers との機能比較表では、
   Pages が対応し Workers が非対応なのはこの「Cloudflare 外ゾーンの独自ドメイン」1 項目だけです。Early Hints・ブランチデプロイ制御・
   ファイルベースルーティング・Pages Plugins は Workers では非対応で回避策あり、Cron Triggers・Gradual Deployments・
   Logpush などは Workers のみ対応と示されています [8]
-- **検証した内容**: 仕様区分です。上記の公式ページ [6][7][8] を 2026-11-03 に確認しました。
+- **検証した内容**: 仕様区分です。上記の公式ページ [6][7][8] を 2026-11-03 に確認し、[6] は 2026-11-27 に取り直しました。
   このサイトでは Workers を採用しているため、Pages への実デプロイは行っていません
 
 ### GitHub Pages
@@ -170,7 +171,7 @@ Cloudflare 外の DNS で管理しているドメインも使える点が、Work
 ### Vercel Hobby
 
 無料枠の数字は GitHub Pages と同水準ですが、非商用に限定される点が最も大きな制約です。
-広告やアフィリエイトを載せるサイトは、Hobby では商用利用に当たります。
+広告やアフィリエイトを載せるサイトが商用に当たるかは、現行の公式ページからは判断できません。
 
 {{< fit spec >}}
 向く: 非商用の個人サイトを、個人のリポジトリから無料で出したい
@@ -181,11 +182,11 @@ Cloudflare 外の DNS で管理しているドメインも使える点が、Work
   Pro の月額には、デプロイできる席のほかに月 20 USD 分の利用クレジットが含まれます。
   追加席は 1 名 20 USD です [16]
 - **制約**: 転送量の目安は、Fair Use ガイドラインの Fast Data Transfer の値です [14]。CLI からのアップロードは
-  ソース 100 MB までです [15]。商用利用に当たるのは、決済の受付、商品・サービスの
-  販売広告、制作や運用で報酬を得ること、アフィリエイトリンクが主目的のサイト、AdSense などの
-  広告掲載です [14]
+  ソース 100 MB までです [15]。利用規約は、Hobby を「personal or non-commercial use」に限っています [23]。
+  Fair Use ガイドラインには以前、商用利用の例（決済の受付、アフィリエイトリンクが主目的のサイト、AdSense などの広告掲載）が載っていましたが、
+  2026-11-27 時点のページには商用利用の定義も例もありません [14]
 - **前提条件**: 接続できないのは、Hobby チームから Git 組織（Organization）が所有するリポジトリです [15]
-- **検証した内容**: 仕様区分です。上記の公式ページ [13][14][15][16] を 2026-11-03 に確認しました。
+- **検証した内容**: 仕様区分です。上記の公式ページ [13][14][15][16] を 2026-11-03 に確認し、[13][14] と利用規約 [23] は 2026-11-27 に取り直しました。
   Vercel アカウントを持たないため実デプロイは行っていません
 
 ## 用途別の選び方
@@ -211,7 +212,7 @@ GitHub Pages で公開したページに、死活監視とアクセス解析を�
 
 ### 広告やアフィリエイトを載せたサイトを無料で公開できますか？
 
-Vercel Hobby は非商用・個人利用に限られ、AdSense などの広告掲載やアフィリエイトリンクが主目的のサイトは商用利用に当たります [14]。GitHub Pages は、商取引の促進を主目的とするサイトには使えませんが、寄付ボタンやクラウドファンディングのリンクは認められています [9][22]。
+Vercel Hobby は利用規約で個人利用か非商用に限られます [23]。何が商用に当たるかの定義は、2026-11-27 時点の公式ページには載っていません [14]。GitHub Pages は、商取引の促進を主目的とするサイトには使えませんが、寄付ボタンやクラウドファンディングのリンクは認められています [9][22]。
 Cloudflare Workers Static Assets と Cloudflare Pages は、料金・上限ページにも利用規約にも、用途を非商用に限る記載がありませんが、無料のサイトでクレジットカード情報を収集・処理することは禁じられています [1][6][19][21]。
 
 ### 無料枠を超えるとどうなりますか？
@@ -238,15 +239,15 @@ Cron Triggers・Gradual Deployments・Logpush などは、Workers だけが対�
 3. [Cloudflare Workers — Limits](https://developers.cloudflare.com/workers/platform/limits/) — 2026-11-03 確認
 4. [Cloudflare Workers — Builds: Limits and pricing](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/) — 2026-11-03 確認
 5. [Cloudflare Workers — Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) — 2026-11-03 確認
-6. [Cloudflare Pages — Limits](https://developers.cloudflare.com/pages/platform/limits/) — 2026-11-03 確認
+6. [Cloudflare Pages — Limits](https://developers.cloudflare.com/pages/platform/limits/) — 2026-11-27 確認
 7. [Cloudflare Pages — Functions: Pricing](https://developers.cloudflare.com/pages/functions/pricing/) — 2026-11-03 確認
 8. [Cloudflare Workers — Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/) — 2026-11-03 確認
 9. [GitHub Docs — GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) — 2026-11-15 確認
 10. [GitHub Docs — About GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) — 2026-11-03 確認
 11. [Netlify Docs — Credit-based pricing plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) — 2026-11-03 確認
 12. [Netlify Docs — How credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) — 2026-11-03 確認
-13. [Vercel Docs — Hobby Plan](https://vercel.com/docs/plans/hobby) — 2026-11-03 確認
-14. [Vercel Docs — Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) — 2026-11-03 確認
+13. [Vercel Docs — Hobby Plan](https://vercel.com/docs/plans/hobby) — 2026-11-27 確認
+14. [Vercel Docs — Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) — 2026-11-27 確認
 15. [Vercel Docs — Limits](https://vercel.com/docs/limits) — 2026-11-03 確認
 16. [Vercel Docs — Pro Plan](https://vercel.com/docs/plans/pro-plan) — 2026-11-03 確認
 17. [Cloudflare Workers — Builds: Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) — 2026-11-03 確認
@@ -255,3 +256,4 @@ Cron Triggers・Gradual Deployments・Logpush などは、Workers だけが対�
 20. [Cloudflare — Service-Specific Terms: Application Services](https://www.cloudflare.com/service-specific-terms-application-services/) — 2026-11-15 確認
 21. [Cloudflare — Service-Specific Terms: Developer Platform](https://www.cloudflare.com/service-specific-terms-developer-platform/) — 2026-11-15 確認
 22. [GitHub Docs — GitHub Terms for Additional Products and Features](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) — 2026-11-15 確認
+23. [Vercel — Terms of Service](https://vercel.com/legal/terms) — 2026-11-27 確認
