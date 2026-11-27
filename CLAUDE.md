@@ -67,7 +67,7 @@ main へ push
 | 型検査の回帰テスト | `npm run test:checks`（`layouts/_partials/` の検査（`extend_post_content.html` / `example_checks.html` / `source_checks.html` / `front_matter.html` / `site_checks.html`）か shortcode を触ったら必ず回す） |
 | 内部参照の検査 | `npm run test:links`（`npm run build` の後に。生成物の同一 origin の a / link / img / script / source と `#id` の先があるか。あわせて、noindex が記事が 1 本だけのタグ・カテゴリ以外に付いていないか・それ以外のページが sitemap にあるか） |
 | 表示の崩れの検査 | `npm run test:layout`（`npm run build` の後に。全記事を 4 つの幅でヘッドレスの Chrome / Edge に開き、横はみ出しを見る。`layouts/` と CSS を触ったら必ず回す） |
-| 公開の副作用が無い検査を全部 | `npm run check`（上の 4 つとビルドを順に。人が `git push origin main` で出す前に回す。`git config core.hooksPath tests/hooks` で pre-push フックにもできる） |
+| 公開の副作用が無い検査を全部 | `npm run check`（上の 4 つとビルドを順に。人が `git push origin main` で出す前に回す。`git config core.hooksPath tests/hooks` で pre-push フックにもできる。フックは、push する差分がルート直下の文書と `.claude/` `.agents/` だけなら検査を飛ばす） |
 | Workers配信の再現 | `npm run preview` |
 | デプロイ | `npm run deploy` |
 | モジュール更新 | `npm run mod:update` |

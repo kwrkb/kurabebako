@@ -84,6 +84,16 @@ function isDisplayPath(file) {
   return DISPLAY_PREFIXES.some((p) => file.startsWith(p)) || DISPLAY_FILES.includes(file);
 }
 
+// ビルドの出力にも検査にも入らないパス。pre-push フック（tests/hooks/pre-push）は、push する差分がこれだけなら npm run check を飛ばす
+// （2026-11-27。CLAUDE.md だけの push でも全記事の表示の検査まで回り、数分待っていた）。
+// 許可する側を列挙する: ルート直下の文書（*.md と LICENSE）と、AI の設定（.claude/ .agents/）だけ。
+// tests/ package.json archetypes/ .gitattributes などここに無いものは、従来どおり検査を回す
+const CHECK_FREE_PREFIXES = [".claude/", ".agents/"];
+function isCheckFreePath(file) {
+  if (CHECK_FREE_PREFIXES.some((p) => file.startsWith(p))) return true;
+  return !file.includes("/") && (file.endsWith(".md") || file === "LICENSE");
+}
+
 // `git diff --unified=0` の出力から、本文の追加・削除行（先頭が + / -）だけを返す。
 // ヘッダー（diff --git / index / --- a/ / +++ b/ / new file mode …）は hunk の印 @@ より前にあるので、行の位置で除く。
 // 以前は /^[+-](?![+-])/ でヘッダーを除いていたため、Markdown の箇条書きを足した・変えた行（`+- …` / `-- …`）が
@@ -176,4 +186,4 @@ function indexingProblems(pages, sitemapXml, site = "") {
   return problems;
 }
 
-module.exports = { frontMatter, isPublishedText, parseBlock, parseAffiliates, isDisplayPath, diffBodyLines, manifestError, brokenInternalRefs, indexingProblems };
+module.exports = { frontMatter, isPublishedText, parseBlock, parseAffiliates, isDisplayPath, isCheckFreePath, diffBodyLines, manifestError, brokenInternalRefs, indexingProblems };

@@ -10,7 +10,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { frontMatter, isPublishedText, parseBlock, parseAffiliates, isDisplayPath, diffBodyLines, manifestError, brokenInternalRefs, indexingProblems } = require("./gate-lib.js");
+const { frontMatter, isPublishedText, parseBlock, parseAffiliates, isDisplayPath, isCheckFreePath, diffBodyLines, manifestError, brokenInternalRefs, indexingProblems } = require("./gate-lib.js");
 
 const FM = (body) => `+++\n${body}\n+++\n`;
 const published = FM("title = 'A'\ndraft = false\nsummary = 'S'");
@@ -73,6 +73,15 @@ test("isDisplayPath: レイアウト・CSS・テーマ・ビルド経路は表�
   }
   for (const f of ["content/posts/a.md", "data/affiliates.toml", "tests/push-site.js", "package.json", "CLAUDE.md", "archetypes/posts.md"]) {
     assert.equal(isDisplayPath(f), false, f);
+  }
+});
+
+test("isCheckFreePath: ルート直下の文書と AI の設定だけが検査なしで push できる。出力・検査に入るものと、引用符つきの名前は検査に回す", () => {
+  for (const f of ["CLAUDE.md", "README.md", "VISION.md", "LICENSE", ".claude/settings.json", ".claude/commands/neta.md", ".agents/skills/kurabebako-workflow/SKILL.md"]) {
+    assert.equal(isCheckFreePath(f), true, f);
+  }
+  for (const f of ["content/posts/a.md", "content/privacy.md", "data/affiliates.toml", "layouts/404.html", "assets/figures/a-flow.svg", "archetypes/posts.md", "tests/gate-lib.js", "tests/fixtures/valid.md", "tests/hooks/pre-push", "package.json", "package-lock.json", "hugo.toml", "build.sh", ".gitattributes", ".gitignore", "\"\\343\\203\\241\\343\\203\\242.md\"", ""]) {
+    assert.equal(isCheckFreePath(f), false, f);
   }
 });
 

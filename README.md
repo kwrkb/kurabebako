@@ -117,7 +117,7 @@ CRLF になると `build.sh` は bash が行末の `\r` を構文エラーにし
 | `npm run test:checks` | 記事の型検査の回帰テスト（壊した記事を一時的に置いてビルドし、止まることを確かめる） |
 | `npm run test:gate` | push ゲートの判定関数の単体テスト（Git にも本番にも触らない） |
 | `npm run test:links` | ビルド済みの `public/` の内部参照（a / link / img / script / source と `#id`）の先があるか |
-| `npm run check` | 上のテストとビルド・表示の崩れの検査を順に全部。人が `git push origin main` で出す前に回す（`git config core.hooksPath tests/hooks` で pre-push フックにできる） |
+| `npm run check` | 上のテストとビルド・表示の崩れの検査を順に全部。人が `git push origin main` で出す前に回す（`git config core.hooksPath tests/hooks` で pre-push フックにできる。差分がルート直下の文書と `.claude/` `.agents/` だけなら飛ばす） |
 | `npm run preview` | `wrangler dev` で Workers 配信を再現（`node build.js` が自動実行される） |
 | `npm run deploy` | `wrangler deploy` で本番反映（`node build.js` が自動実行される） |
 | `npm run mod:update` | テーマ等の Hugo Modules を更新 |
