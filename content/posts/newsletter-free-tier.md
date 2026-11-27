@@ -1,7 +1,7 @@
 +++
 title = '海外のニュースレター配信サービス 5 つの無料枠比較: カード登録なしで API から配信できるのはどれか'
 date = '2026-09-15T00:04:33+09:00'
-lastmod = '2026-11-24'
+lastmod = '2026-11-27'
 draft = false
 summary = '海外のニュースレター配信サービス Buttondown・Kit・MailerLite・beehiiv・Brevo を、無料プランを主役に、無料枠の単位が購読者数か配信通数か、カード登録なしで始められるか、無料プランで API から配信まで届くかで比較。Free で API の全機能が使え、購読者の登録から配信・解除・削除まで API だけで閉じたのは Buttondown で、AI や CI に配信を任せるなら Buttondown が条件を満たす。無料で持てる購読者数を最大にするなら Kit。国内の事業者を円建ての有料プランで比べた記事は別にある。'
 categories = ['developer-tools']
@@ -72,7 +72,8 @@ Kit Newsletter Plan: 10000
   「主な制約」列は、「API がある」と「API で送れる」が一致しない点が分かれ目です。5 つとも API を持ちますが、無料プランで送信まで API から行えるのは Buttondown・Kit・Brevo の 3 つで、
   MailerLite は Free だと API 送信が塞がれ、beehiiv は Send API が Pro 以上です。
   「前提条件」列と「主な制約」列は、送信までに人間のゲートがあるかでも分かれます。beehiiv は API キーの発行前に Stripe Identity での本人確認、Buttondown は送信前の審査、Brevo は送信前のアカウント承認です。
-  Kit と MailerLite は登録だけで API キーを発行できます。AI に任せる場合、ゲートの前までは AI が進められ、ゲート自体は利用者が越えることになります
+  Kit と MailerLite は登録だけで API キーを発行できます。AI に任せる場合、ゲートの前までは AI が進められ、ゲート自体は利用者が越えることになります。
+  API キーではなく公式の MCP サーバーから操作する場合は、入口のプランが API キーと違う対象があります。Kit と beehiiv は有料プランの欄に MCP が載り、MailerLite は Free にも制限付きで載っています（各対象の詳細）
 - 検証の手順: Buttondown と Kit に 2026-09-13 に行いました。MailerLite・beehiiv・Brevo は公式ページの確認にとどめています。
   手順は (A) API キーを非対話で使い、アカウント情報とレート制限のヘッダーを記録する (B) 下書きを作成 → 取得 → 編集 → 削除の順に一巡する (C) 本人管理の宛先 1 件を購読者として登録 → 配信 → 受信箱への到達を確認 → 購読解除 → 作ったものを撤収する、の 3 段階です。
   Kit は新規登録で Creator プランの 14 日トライアル（カード未登録）に入るので、3 段階はその間に行いました。
@@ -133,7 +134,8 @@ Kit Newsletter Plan: 10000
   検証で届いたメールのフッターには、「Built with Kit」と購読解除リンクに加えて、運営者住所として Kit 社の住所（Seattle）が入りました。
   Kit は運営者住所を設定しない場合に自社の住所で代替する仕様で、自分の住所を出したくない個人にはこの既定が利点になり、事業者は差し替えが要ります [9]
 - **前提条件**: API キーについて、ヘルプに「V3 and V4 API keys are not restricted」とあります [11]。
-  `POST /v4/broadcasts` は `send_at` を null にすると下書き、時刻を入れると予約または即時の送信です [13]
+  `POST /v4/broadcasts` は `send_at` を null にすると下書き、時刻を入れると予約または即時の送信です [13]。
+  公式の MCP サーバー（Kit MCP）は、料金ページの比較表で Free が「No」、Creator と Pro が「Yes」です [9]。API キーは全プランで発行できる一方、MCP の入口は Creator からになります
 - **検証した内容**: 公式の料金ページとヘルプ・API リファレンスを確認したうえで、2026-09-13 に Creator の 14 日トライアル中のアカウント（カード未登録）で「比較の前提」の 3 段階を実行しました。
   宛先は本人管理のアドレス 1 件です。
   トライアルの期限（2026-09-27）が過ぎても、このアカウントは自動では Free に切り替わりませんでした。API の `plan_type` は `creator` のまま残り、
@@ -162,7 +164,8 @@ API は Free でも使えますが、送信は含まれません。
 {{< /fit >}}
 
 - **料金体系**: 料金は表の「料金」列のとおりです [14][15]
-- **制約**: 料金表の「MailerLite API」行は Free が Limited で、表に引いた文の続きは「On Free, API and MCP access is limited and doesn't include sending.」です [14]
+- **制約**: 料金表の「MailerLite API」行は Free が Limited で、表に引いた文の続きは「On Free, API and MCP access is limited and doesn't include sending.」です [14]。
+  2026-11-27 時点の料金ページでは、Free のプラン欄にも「MCP for Claude, ChatGPT, and more」が載り、比較表の「MCP Server」行は Free が Limited です [14]
 - **前提条件**: API にはキャンペーンの作成・予約・削除のエンドポイントがあります。送信元は認証済みのアドレスに限られます [17]
 - **検証した内容**: 公式の料金ページ・ヘルプ・API ドキュメントを確認しました。アカウントの作成が利用者の操作になるため、実行は次回の更新に回しています。
   実行に上げる場合は、下書きの一巡と、Free で API 送信を試みたときの拒否コードを記録します
@@ -180,7 +183,8 @@ API は Free でも使えますが、送信は含まれません。
 - **料金体系**: 有料プランの購読者の上限は段階制です [18][19]
 - **制約**: 料金ページの API の項目は「API Access (excluding Send API)」で、Send API と Create post は「Available on beehiiv Pro and Enterprise plans」です [18][21]。
   独自ドメインはヘルプの対象欄が「All Paid Plans」で、Web のドメインと送信元のドメインの両方が有料プランからです [29]。
-  料金ページでは Free の「What's included」にだけ「Custom Domains」が載り、同じページの比較表（Free は「—」）と食い違います [18]
+  料金ページでは Free の「What's included」にだけ「Custom Domains」が載り、同じページの比較表（Free は「—」）と食い違います [18]。
+  2026-11-27 時点の料金ページでは、「beehiiv MCP」は Lite の「Everything in Free plan, plus」の欄に載っていて、Free の欄には載っていません [18]
 - **前提条件**: 料金ページの文言は「free, forever, with no credit card required」です [18]。
   API キーの発行の条件は「you must first complete your account verification through Stripe Identity Verification」と書かれています [20]
 - **検証した内容**: 公式の料金ページ・ヘルプ・開発者ドキュメントを確認しました。本人確認が利用者の操作になるため、実行は次回の更新に回しています。
@@ -268,7 +272,7 @@ beehiiv は API キーの発行前に Stripe Identity での本人確認が要�
 6. [Buttondown Docs — Rate limits](https://docs.buttondown.com/api-rate-limits) — 2026-09-13 確認
 7. [Buttondown Docs — Drafting emails via the API](https://docs.buttondown.com/drafting-emails-via-the-api) — 2026-09-13 確認
 8. [Buttondown Docs — Deleting an email](https://docs.buttondown.com/api-emails-delete) — 2026-09-13 確認
-9. [Kit Pricing](https://kit.com/pricing) — 2026-11-24 確認
+9. [Kit Pricing](https://kit.com/pricing) — 2026-11-27 確認
 10. [Kit Help — The Kit Newsletter Plan](https://help.kit.com/en/articles/9053602-the-kit-newsletter-plan) — 2026-11-24 確認
 11. [Kit Help — Kit API overview](https://help.kit.com/en/articles/9902901-kit-api-overview) — 2026-09-13 確認
 12. [Kit Developers — Authentication](https://developers.kit.com/api-reference/authentication) — 2026-09-13 確認
