@@ -9,7 +9,7 @@
 | --- | --- |
 | ビルド〜デプロイの全体像 | `CLAUDE.md` の「アーキテクチャ」 |
 | ビルドツールの版 | `build.sh` 冒頭の `HUGO_VERSION`（唯一の定義箇所） |
-| 配信の挙動（404・末尾スラッシュ・ドメイン） | `wrangler.jsonc` の `assets` と `workers_dev` |
+| 配信の挙動（404・末尾スラッシュ・ドメイン） | `wrangler.jsonc` の `assets` と `workers_dev`。平文 http から https への 301 だけはリポジトリの外で、Cloudflare の SSL/TLS → Edge Certificates の「Always Use HTTPS」（2026-09-07 に有効化。それまでは http が 200 を返し、Search Console に別 URL として出ていた） |
 | サイト設定・テーマ読み込み | `hugo.toml` |
 | アクセス解析のタグ | GA4 は `hugo.toml` の `services.googleAnalytics`、説明は `content/privacy.md`。Cloudflare Web Analytics は配信側で自動挿入 |
 | GA4・Search Console（GSC）の API 観測 | 2026-09-19 から取得可能。手順は desk の `metrics/README.md`、実装は `metrics/fetch/fetch.py`。GA4 の PV・セッション・ユーザー数と、GSC のクリック・表示回数・CTR・掲載順位を CSV に保存する |
