@@ -238,6 +238,7 @@ beehiiv: 無料で持てる購読者数が Kit に次いで多い対象です。
 登録確認や通知のような 1 通ずつの送信は、[トランザクションメール送信 API 5 つの無料枠比較](/posts/email-api-free-tier/)の範囲です。
 国内の事業者が円建て・日本語の画面で始める一斉配信（Benchmark Email 日本語版・める配くん・WiLL Mail など）は、
 [国内のメール配信システム 4 つの比較](/posts/bulk-email-japan/)で扱っています。
+Buttondown で 1 回だけ配信した案内メールのリンクの先を、送り直さずに差し替えた作例は、[勉強会の資料が引っ越しても、案内メールのリンクをそのまま使えるようにする](/examples/newsletter-materials-link/)にあります。
 
 ## よくある質問
 
