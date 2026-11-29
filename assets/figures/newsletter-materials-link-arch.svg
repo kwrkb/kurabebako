@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="14" fill="currentColor">
+  <defs>
+    <marker id="arrow-nml" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <!-- 左列: 案内メール → 短縮リンク -->
+    <rect x="20" y="60" width="270" height="64" rx="8"/>
+    <rect x="20" y="200" width="270" height="64" rx="8" stroke-width="2.5"/>
+    <line x1="155" y1="124" x2="155" y2="198" marker-end="url(#arrow-nml)"/>
+    <!-- 右: GitHub Pages の枠と、資料 2 枚 -->
+    <rect x="450" y="30" width="290" height="300" rx="8" stroke-dasharray="2 4" opacity="0.8"/>
+    <rect x="470" y="80" width="250" height="64" rx="8" opacity="0.9"/>
+    <rect x="470" y="236" width="250" height="64" rx="8" stroke-width="2.5"/>
+    <!-- 短縮リンク → 予習シート（切り替え前。破線） -->
+    <polyline points="290,218 370,218 370,112 468,112" stroke-dasharray="6 5" marker-end="url(#arrow-nml)"/>
+    <!-- 短縮リンク → 解答つき資料（切り替え後。実線） -->
+    <polyline points="290,246 370,246 370,268 468,268" stroke-width="2.5" marker-end="url(#arrow-nml)"/>
+    <!-- 下: だれが何をするか -->
+    <rect x="20" y="370" width="720" height="70" rx="8" stroke-dasharray="6 4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="155" y="86">案内メール（Buttondown）</text>
+    <text x="155" y="108" font-size="12" opacity="0.8">配信は 1 回だけ。本文に短縮リンク</text>
+    <text x="155" y="226" font-weight="600">短縮リンク（Short.io）</text>
+    <text x="155" y="248" font-size="12" opacity="0.8">URL はそのまま、転送先だけ替える</text>
+    <text x="595" y="56" font-size="13" opacity="0.85">GitHub Pages（資料の置き場所）</text>
+    <text x="595" y="106">予習シート</text>
+    <text x="595" y="128" font-size="12" opacity="0.8">…/prep/</text>
+    <text x="595" y="262" font-weight="600">解答つき資料</text>
+    <text x="595" y="284" font-size="12" opacity="0.8">…/answers/</text>
+    <text x="380" y="398" font-size="13">Claude が公式 API で行う: Pages の有効化 / 短縮リンクの作成と転送先の差し替え / メールの下書き</text>
+    <text x="380" y="422" font-size="13">人が行う: 配信の実行と、届いたメールのリンクを開くこと</text>
+  </g>
+  <g font-size="12" opacity="0.85">
+    <text x="165" y="166">受信者がリンクを開く</text>
+    <text x="378" y="100">切り替え前</text>
+    <text x="378" y="290">切り替え後</text>
+  </g>
+</svg>
