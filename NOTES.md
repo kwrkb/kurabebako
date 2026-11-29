@@ -14,12 +14,14 @@
 | アクセス解析のタグ | GA4 は `hugo.toml` の `services.googleAnalytics`、説明は `content/privacy.md`。Cloudflare Web Analytics は配信側で自動挿入 |
 | GA4・Search Console（GSC）の API 観測 | 2026-09-19 から取得可能。手順は desk の `metrics/README.md`、実装は `metrics/fetch/fetch.py`。GA4 の PV・セッション・ユーザー数と、GSC のクリック・表示回数・CTR・掲載順位を CSV に保存する |
 | 比較表の出典番号の折り返し | `layouts/_markup/render-table.html`（セルの `][` の間に `<wbr>` を挿入） |
-| 記事の骨組み | `archetypes/posts.md`（`hugo new content posts/<slug>.md` が使う） |
+| 記事の骨組み | 比較記事は `archetypes/posts.md`（`hugo new content posts/<slug>.md` が使う）、作例は `archetypes/examples.md`（`hugo new content examples/<slug>.md`） |
+| テストの一覧と回し方 | `CLAUDE.md` の「コマンド」の表。実装は `tests/`、回すときの注意は下の「検査を回すときの注意」 |
 | アフィリエイト案件の台帳 | `data/affiliates.toml`（id → 表示名・URL） |
 | PR 表記・リンクボタン・ランキング | `layouts/_shortcodes/{pr,cta,ranking}.html`、見た目は `assets/css/extended/affiliate.css` |
-| 棒グラフ・SVG 図 | `layouts/_shortcodes/{bars,svg}.html`、見た目は `assets/css/extended/charts.css`。SVG 本体は `assets/figures/` |
+| 棒グラフ・SVG 図 | `layouts/_shortcodes/{bars,svg}.html`、見た目は `assets/css/extended/charts.css`。SVG 本体は `assets/figures/`（比較記事の分岐図は `<slug>-flow.svg`、作例の構成図は `<slug>-arch.svg`） |
 | OGP 画像 | `static/images/og/<slug>.jpg`（記事の `cover.image`、hidden）。生成は desk の `images/gen.sh` |
-| 記事の規約違反をビルドで止める仕組み | `layouts/_partials/extend_post_content.html`（本文描画後の検査）、`site_checks.html`（トップ描画時のサイト全体の検査）と各 shortcode の `errorf` |
+| 作例の本文に載せる画像（受信画面などの証拠） | `static/images/examples/<slug>/`。元のスクリーンショットと切り出しの記録は desk の `research/<slug>/` |
+| 記事の規約違反をビルドで止める仕組み | `layouts/_partials/extend_post_content.html`（本文描画後の検査。作例は同じ partial から `example_checks.html` に分かれる）、`site_checks.html`（トップ描画時のサイト全体の検査）と各 shortcode の `errorf` |
 | なぜその構成なのか | `LESSONS.md`、各設定ファイルのコメント |
 
 ## テーマの実体の場所
@@ -62,6 +64,10 @@ H2 が型の 6 節と同じ順で並ぶこと、「比較表」節の最初の�
 表に `verified run` が 1 つ以上あること。「出典」節の各行が `— YYYY-MM-DD 確認` で終わり、
 `lastmod` がその最新日より古くないこと（ISO の日付文字列は辞書順で比べられる）。`.RawContent` は CRLF の記事もあるので `\r` を落としてから正規表現を掛ける。
 
+`content/examples/` の単ページ（作例）には比較記事の検査を掛けず、同じ partial が `example_checks.html` を呼ぶ。
+見出しの構成が別（9 節）で、体験や主観の表現を止めないため。HTML コメントが残っている記事を止めるのは共通で、
+判定は `.RawContent` に `<!--` があるかどうかだけなので、コード例や説明として書いた `<!--` でも止まる（HTML のコメントに触れるときは言葉で言い換える）。
+
 検査の動作確認は、`draft = true` で違反を 1 つ入れた記事を `content/posts/` に置き `hugo -D` を実行する
 （`--quiet` を付けると ERROR 行ごと消えるので付けない）。`date` が現在時刻より後だと記事自体が
 ビルド対象から外れて検査も走らないので、過去の日時にする。確認したら記事を消す。
@@ -78,11 +84,22 @@ H2 が型の 6 節と同じ順で並ぶこと、「比較表」節の最初の�
 shortcode を連続する行に書くと、Markdown 側で1つの段落として扱われ `<p>` の中に
 `<div>` が入る。前後を空行で区切ると解消する。
 
+## 検査を回すときの注意
+
+- `npm run test:checks`（`npm run check` にも含まれる）は、壊した記事を `content/posts/` と `content/examples/` に一時的に置いてビルドを繰り返す。
+  同じ時間に `npm run dev`（`hugo server`）を動かしていると、その記事を拾って「Hugo Server: Error」（500）になる。
+  検査が終われば一時ファイルは消えて戻るので、表示の確認は検査の後にする
+- draft の記事は本番と同じビルドに出ないので、`npm run check` では検査されない。公開前に見るときは draft を含めた出力を別の場所に作って渡す:
+  `hugo --buildDrafts --destination .cache/draft-check` → `node tests/link-check.js .cache/draft-check` → `npm run test:layout -- .cache/draft-check`
+  （型の検査はこのビルド自体で走る）
+- `tests/layout-check.js` の横はみ出しの検査は `posts` と `examples` の両方を回るが、`--shots <slug>` の撮影は `/posts/<slug>/` だけが対象で、作例は撮れない。
+  作例の見た目は `npm run dev` をブラウザで開いて確かめる（幅 375px と明・暗の配色）
+
 ## 空のまま置いているディレクトリ
 
 `i18n/` `themes/`
 
-`static/` には採用済み OGP 画像（`static/images/og/`）がある。
+`static/` には favicon 一式（直下の 5 ファイル）、採用済み OGP 画像（`static/images/og/`）、作例の本文の画像（`static/images/examples/`）がある。
 
 git は空ディレクトリを追跡しないため、clone 直後には存在しない。
 Hugo は無いディレクトリを無視するのでビルドには影響しない。
