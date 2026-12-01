@@ -35,6 +35,7 @@ tags = ['vps', 'conoha', 'sakura-internet', 'kagoya', 'xserver', 'webarena']
 ConoHa VPS は新規申込みの受付を一時停止しています（停止日と再開の見込みは「主な制約」列）。
 停止中に作成〜削除まで自動化するなら、同じ時間課金で REST API のある [WebARENA Indigo](#webarena-indigo) が代わりの候補です。
 早見表のほかの 4 社は、比較表の時点で有料プランの新規申込みを受け付けています。
+このうち提携している 2 社の公式サイトへのリンクは、[用途別の選び方](#用途別の選び方)の末尾にまとめています。
 
 {{< cta "conoha-vps" >}}
 
