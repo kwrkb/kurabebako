@@ -1,11 +1,17 @@
 +++
 title = 'n8n・Zapier・Make・IFTTT の無料枠比較: AI が MCP でワークフローを作れるか'
-date = '2026-12-02T23:41:02+09:00'
-lastmod = '2026-12-02'
-draft = true
+date = '2026-12-03T00:02:00+09:00'
+lastmod = '2026-12-03'
+draft = false
 summary = 'n8n（セルフホストと Cloud）・Zapier・Make・IFTTT を、AI が MCP でワークフローを作れるか動かすだけか、無料でどこまで回せるか、何をすると有料になるかで比較。n8n はセルフホストの Community edition で作成から実行までを、Zapier は MCP から Next Gen Zap の作成・公開・Webhook での起動までを実行で確かめた。'
 categories = ['developer-tools']
 tags = ['workflow-automation', 'n8n', 'zapier', 'make', 'ifttt']
+# OGP 用の画像。本文と一覧には出さない（hidden）。生成は desk の images/
+[cover]
+  image = '/images/og/workflow-automation-free-tier.jpg'
+  alt = 'ワークフロー自動化の無料枠比較'
+  hidden = true
+  hiddenInList = true
 +++
 
 ## 結論
@@ -27,14 +33,14 @@ tags = ['workflow-automation', 'n8n', 'zapier', 'make', 'ifttt']
 
 ## 比較表
 
-2026-12-02 時点の公式情報に基づきます。出典は末尾の番号に対応しています。
+2026-12-02 時点の公式情報に基づきます（Zapier の料金ページは 2026-12-03 に取り直しました）。出典は末尾の番号に対応しています。
 料金は個人が申し込める最小の有料プランで揃え、通貨は各社の料金ページの表記（USD・EUR）のままです。対象名を押すと、その対象の詳細に移ります。
 
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [n8n（セルフホスト）](#n8nセルフホスト) | Community edition は USD 0（ライセンスキーなしで動く）。サーバーの費用は別 | **期限なしで無料**。実行数の上限の記載なし | MCP で作成・実行とも可。チームのプロジェクト・SSO・Git 連携・ワークフローの共有は含まれない | 自分でサーバーを用意する（npm での導入は Node.js が要る）。ライセンスは自分の業務・個人利用の範囲 | {{< verified run >}} | [2][3][4][7] |
 | [n8n Cloud](#n8n-cloud) | Starter EUR 20/月（2,500 実行）、Pro EUR 50/月（10,000 実行）。どちらも年払いの月額 | 無料プランなし。試用は **1,000 実行**まで | Instance-level MCP は全プラン。公開 API は試用で使えない。試用は同時 5 実行・1 回 180 秒まで | アカウントのみ。Starter と Pro の試用は「No credit card required」 | {{< verified spec >}} | [1][5] |
-| [Zapier](#zapier) | Free USD 0。有料は Professional が USD 19.99/月から | **月 100 タスク** | Free は 2 ステップまでで、Webhooks とフィルターは Professional から。ポーリングは 15 分。MCP は全プラン | アカウントのみ。新規アカウントは Professional の試用に入り、カードは不要と FAQ に記載 | {{< verified run >}} | [8][9][12] |
+| [Zapier](#zapier) | Free USD 0。有料は Professional USD 19.99/月（年払い）・29.99/月（月払い）。750 タスクの段 | **月 100 タスク** | Free は 2 ステップまでで、Webhooks とフィルターは Professional から。ポーリングは 15 分。MCP は全プラン | アカウントのみ。新規アカウントは Professional の試用に入り、カードは不要と FAQ に記載 | {{< verified run >}} | [8][9][12] |
 | [Make](#make) | Free USD 0。有料は Core USD 9/月（年払い）・10.59/月（月払い）。10,000 credits の段 | **月 1,000 credits** | Free は有効なシナリオ 2 本・間隔 15 分・1 回 5 分まで。MCP は実行だけで、作成・変更と API は有料 | アカウント。MCP で動かせるのは、有効か、オンデマンドのシナリオ | {{< verified spec >}} | [16][17] |
 | [IFTTT](#ifttt) | Free USD 0。有料は Starter が年払い USD 25.08（月あたり 2.09、5,000 credits）から | **月 1,000 credits** | Free のポーリングは 1 時間ごと。1 回の消費は Applet の構成で変わる。MCP で作ると下書きなしで本番になる | アカウント。機能とサービスは全プラン共通で、差は credits・速さ・アカウント数 | {{< verified spec >}} | [19][20][21] |
 
@@ -252,7 +258,7 @@ Webhooks・Filters & Paths・Formatter・プレミアムアプリは Professiona
 5. [n8n Docs — n8n API reference](https://docs.n8n.io/connect/n8n-api/api-reference) — 2026-12-02 確認
 6. [n8n Docs — n8n API: Workflows](https://docs.n8n.io/connect/n8n-api/build-and-run/workflows) — 2026-12-02 確認
 7. [n8n Docs — Install with npm](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm) — 2026-12-02 確認
-8. [Zapier Plans & Pricing](https://zapier.com/pricing) — 2026-12-02 確認
+8. [Zapier Plans & Pricing](https://zapier.com/pricing) — 2026-12-03 確認
 9. [Zapier — Task rates](https://zapier.com/pricing/rates) — 2026-12-02 確認
 10. [Zapier Help — How is task usage measured in Zapier?](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier) — 2026-12-02 確認
 11. [Zapier Docs — Get started with Next Gen Zaps](https://docs.zapier.com/zaps/get-started-with-zaps) — 2026-12-02 確認

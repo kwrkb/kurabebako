@@ -263,6 +263,7 @@ sakura-vps: 5 社で唯一 2 週間の無料お試しがあり、東京・大阪
 自前のサーバーに立てる Uptime Kuma も、その記事で実際に起動して確認しています。
 Terraform や API に渡す認証情報を AI にどう持たせるかは、[シークレット管理 CLI 6 つの比較](/posts/secret-management-cli/)で、機械向けトークンと `run` 相当の注入を実際に動かして比べています。
 時間課金の VPS を検証の実行環境に使った例は[無料で使える VPN 4 つの比較](/posts/vpn-free-tier/)にあり、ConoHa VPS の Ubuntu で Windscribe の CLI を接続から切断まで動かしています。
+サーバーに置いて動かすソフトウェアの例に、ワークフロー自動化の n8n があります。[n8n・Zapier・Make・IFTTT の無料枠比較](/posts/workflow-automation-free-tier/)で、セルフホストの n8n を起動し、AI からワークフローを作って実行できることを確かめています。
 
 ## よくある質問
 
