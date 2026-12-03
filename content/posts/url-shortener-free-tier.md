@@ -1,7 +1,7 @@
 +++
 title = '短縮リンクサービスの無料枠比較: 無料枠は何の単位で数え、消したら戻るか'
 date = '2026-10-15T21:03:00+09:00'
-lastmod = '2026-11-03'
+lastmod = '2026-12-03'
 draft = false
 summary = '短縮リンク（URL 短縮）サービスの無料枠を、Short.io・Dub・Bitly・Rebrandly で比較。無料枠の単位は、同時に持てる本数（Short.io）と月の新規作成数（ほか 3 社）で分かれ、消したリンクの枠が戻るのは Short.io だけ。独自ドメインは Bitly の無料プランに無く、Bitly の無料リンクは広告つきの中間ページを挟む。Short.io と Dub は API で作成から削除までを実行して確認した。'
 categories = ['developer-tools']
@@ -42,7 +42,7 @@ tags = ['url-shortener', 'short-io', 'dub', 'bitly', 'rebrandly']
 | --- | --- | --- | --- | --- | --- | --- |
 | [Short.io](#shortio) | Free は USD 0。Hobby USD 5/月（7 日トライアル） | **同時に 1,000 本**、独自ドメイン 5、計測 5 万クリック/月、API からの作成も 1,000 本 | 無料ドメインは `s.gy` のサブドメイン 3 つまでで、電話番号の検証前は作れても開けない。API は 50 回/秒 | アカウントのみ。カード不要。無料ドメインを使うなら SMS で電話番号の検証。API キーはドメイン単位の制限と期限を付けられ、読み取り専用は無い | {{< verified run >}} | [1][2][3][19] |
 | [Dub](#dub) | Free は USD 0。Pro USD 30/月（年払いは 10% 引き） | **新規 25 本/月**、計測 1,000 イベント/月、独自ドメイン 3、分析の保持 30 日 | 消しても月の枠は戻らない。超えると翌期まで作れない。統計 API は Pro 以上。既定ドメイン `dub.sh` はブラウザや ISP に遮断されることがある | アカウントのみ。カードの要否は料金ページに記載なし。商用も可（公正利用の方針あり）。API キーは全権限・読み取り専用・資源ごとの制限から選べる | {{< verified run >}} | [6][7][8][10][20] |
-| [Bitly](#bitly) | Free は USD 0（広告つき）。Core USD 10/月（年払いのみ） | **新規 5 本/月**、QR コード 2/月、API 1,000 回/月、カスタム末尾 3/月 | 無料のリンクは広告と転送先のプレビューを挟む。独自ドメインは Free・Core とも無し。転送先の変更は Free 不可。カスタム末尾や編集済みのリンクは削除不可 | アカウントのみ。カードの要否は記載なし。削除は管理者権限 | {{< verified spec >}} | [12][13][14][15] |
+| [Bitly](#bitly) | Free は USD 0（広告つき）。Core USD 10/月（年払いのみ） | **新規 5 本/月**、QR コード 2/月、API 1,000 回/月、カスタム末尾 3/月 | 無料のリンクは広告と転送先のプレビューを挟む。独自ドメインは Free・Core とも無し。転送先の変更は Free 不可。カスタム末尾や編集済みのリンクは削除不可 | アカウントのみ。カード不要。削除は管理者権限 | {{< verified spec >}} | [12][13][14][15] |
 | [Rebrandly](#rebrandly) | Free は USD 0。Essentials USD 16/月（年払いは月あたり USD 11） | **新規 10 本/月**、QR コード 10/月、独自ドメイン 1 ＋ 無料ドメイン `rebrand.ly`、詳細分析 100 クリック/月、API 100 回/分 | 消しても月の枠は戻らない（作成時に数える）。転送先の変更は Free 不可。リンク集と QR コードに透かし | アカウントのみ。カードの要否は記載なし | {{< verified spec >}} | [17][18] |
 
 {{< bars unit="個" caption="無料プランで載せられる独自ドメインの数。Rebrandly はこのほかに無料ドメイン rebrand.ly が 1 つ付く。Bitly は Free にも Core にも独自ドメインが無い" >}}
@@ -209,23 +209,23 @@ Bitly の無料プランは転送の前に広告つきの中間ページを挟�
 
 ## 出典
 
-1. [Short.io — Pricing](https://short.io/pricing) — 2026-11-03 確認
-2. [Short.io Docs — How can I add a free s.gy subdomain?](https://docs.short.io/articles/managing-your-account-and-domains/manage-your-domain/how-can-i-add-a-free-short.gy-subdomain) — 2026-11-03 確認
-3. [Short.io Docs — How to activate a free s.gy subdomain](https://docs.short.io/articles/managing-your-account-and-domains/manage-your-domain/how-to-activate-a-free-short.gy-subdomain) — 2026-11-03 確認
-4. [Short.io Developers — Create a new link](https://developers.short.io/reference/post_links) — 2026-11-03 確認
-5. [Short.io Developers — Link statistics](https://developers.short.io/reference/getlinklinkid) — 2026-11-03 確認
-6. [Dub — Pricing (Dub Links)](https://dub.co/pricing/links) — 2026-11-03 確認
-7. [Dub Help — Dub Analytics Limits](https://dub.co/help/article/dub-analytics-limits) — 2026-11-03 確認
-8. [Dub Help — Why are my dub.sh links not working?](https://dub.co/help/article/dub-links-not-working) — 2026-11-03 確認
-9. [Dub Help — What are default Dub domains?](https://dub.co/help/article/default-dub-domains) — 2026-11-03 確認
-10. [Dub Docs — Retrieve analytics](https://dub.co/docs/api-reference/endpoint/retrieve-analytics) — 2026-11-03 確認
-11. [Dub Docs — Create a link](https://dub.co/docs/api-reference/endpoint/create-a-link) — 2026-11-03 確認
-12. [Bitly — Pricing](https://bitly.com/pages/pricing) — 2026-11-03 確認
-13. [Bitly Support — Why are there ads on my links?](https://support.bitly.com/hc/en-us/articles/32874287800333-Why-are-there-ads-on-my-links) — 2026-11-03 確認
-14. [Bitly Support — What are my monthly limits?](https://support.bitly.com/hc/en-us/articles/11243274022413-What-are-my-monthly-limits) — 2026-11-03 確認
-15. [Bitly Support — Can I hide, delete, or archive a link in Bitly?](https://support.bitly.com/hc/en-us/articles/230903368-Can-I-hide-delete-or-archive-a-link-in-Bitly-) — 2026-11-03 確認
-16. [Bitly Developer — Rate Limits](https://dev.bitly.com/docs/getting-started/rate-limits/) — 2026-11-03 確認
-17. [Rebrandly — Pricing](https://www.rebrandly.com/pricing) — 2026-11-03 確認
-18. [Rebrandly Support — How is monthly usage calculated?](https://support.rebrandly.com/en/articles/752965-how-is-monthly-usage-calculated) — 2026-11-03 確認
-19. [Short.io Docs — How to use the Short.io API](https://docs.short.io/articles/api-reference/Technical%20questions/how-to-use-the-short.io-api) — 2026-11-03 確認
-20. [Dub Docs — API Authentication](https://dub.co/docs/api-reference/authentication) — 2026-11-03 確認
+1. [Short.io — Pricing](https://short.io/pricing) — 2026-12-03 確認
+2. [Short.io Docs — How can I add a free s.gy subdomain?](https://docs.short.io/articles/managing-your-account-and-domains/manage-your-domain/how-can-i-add-a-free-short.gy-subdomain) — 2026-12-03 確認
+3. [Short.io Docs — How to activate a free s.gy subdomain](https://docs.short.io/articles/managing-your-account-and-domains/manage-your-domain/how-to-activate-a-free-short.gy-subdomain) — 2026-12-03 確認
+4. [Short.io Developers — Create a new link](https://developers.short.io/reference/post_links) — 2026-12-03 確認
+5. [Short.io Developers — Link statistics](https://developers.short.io/reference/getlinklinkid) — 2026-12-03 確認
+6. [Dub — Pricing (Dub Links)](https://dub.co/pricing/links) — 2026-12-03 確認
+7. [Dub Help — Dub Analytics Limits](https://dub.co/help/article/dub-analytics-limits) — 2026-12-03 確認
+8. [Dub Help — Why are my dub.sh links not working?](https://dub.co/help/article/dub-links-not-working) — 2026-12-03 確認
+9. [Dub Help — What are default Dub domains?](https://dub.co/help/article/default-dub-domains) — 2026-12-03 確認
+10. [Dub Docs — Retrieve analytics](https://dub.co/docs/api-reference/analytics/retrieve) — 2026-12-03 確認
+11. [Dub Docs — Create a link](https://dub.co/docs/api-reference/links/create) — 2026-12-03 確認
+12. [Bitly — Pricing](https://bitly.com/pages/pricing) — 2026-12-03 確認
+13. [Bitly Support — Why are there ads on my links?](https://support.bitly.com/hc/en-us/articles/32874287800333-Why-are-there-ads-on-my-links) — 2026-12-03 確認
+14. [Bitly Support — What are my monthly limits?](https://support.bitly.com/hc/en-us/articles/11243274022413-What-are-my-monthly-limits) — 2026-12-03 確認
+15. [Bitly Support — How do I delete a Bitly Link?](https://support.bitly.com/hc/en-us/articles/230903368-How-do-I-delete-a-Bitly-Link) — 2026-12-03 確認
+16. [Bitly Developer — Rate Limits](https://dev.bitly.com/docs/getting-started/rate-limits/) — 2026-12-03 確認
+17. [Rebrandly — Pricing](https://www.rebrandly.com/pricing) — 2026-12-03 確認
+18. [Rebrandly Support — How is monthly usage calculated?](https://support.rebrandly.com/en/articles/752965-how-is-monthly-usage-calculated) — 2026-12-03 確認
+19. [Short.io Docs — How to use the Short.io API](https://docs.short.io/articles/api-reference/Technical%20questions/how-to-use-the-short.io-api) — 2026-12-03 確認
+20. [Dub Docs — API Authentication](https://dub.co/docs/api-reference/authentication) — 2026-12-03 確認

@@ -1,7 +1,7 @@
 +++
 title = 'アクセス解析の無料枠比較: 何か月見られ、API で取り出せるか'
 date = '2026-09-18T22:01:00+09:00'
-lastmod = '2026-11-03'
+lastmod = '2026-12-03'
 draft = false
 summary = 'Cloudflare Web Analytics・Google Analytics 4・Umami・Plausible・Fathom を、無料枠が恒常かトライアルか、無料で何か月さかのぼれるか、無料で API から数字を取り出せるかで比較。無料のまま API でサイトの作成から集計の取得・削除まで閉じたのは Cloudflare Web Analytics と Umami のセルフホスト。Umami Cloud の無料プランは API が使えず、Plausible と Fathom は無料枠が無い。'
 categories = ['monitoring']
@@ -230,28 +230,28 @@ Cloudflare Web Analytics は、Cookie も localStorage も使わないと明記�
 
 ## 出典
 
-1. [Cloudflare Docs — Web Analytics](https://developers.cloudflare.com/web-analytics/) — 2026-11-03 確認
-2. [Cloudflare Docs — Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/) — 2026-11-03 確認
-3. [Cloudflare — Web Analytics](https://www.cloudflare.com/web-analytics/) — 2026-11-03 確認
-4. [Cloudflare API — Create a Web Analytics site](https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/create/) — 2026-11-03 確認
-5. [Cloudflare API — Delete a Web Analytics site](https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/delete/) — 2026-11-03 確認
-6. [Cloudflare Docs — GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) — 2026-11-03 確認
-7. [Google Marketing Platform — Analytics](https://marketingplatform.google.com/about/analytics/) — 2026-11-03 確認
-8. [Analytics Help — Data retention](https://support.google.com/analytics/answer/7667196?hl=en) — 2026-11-03 確認
-9. [Analytics Help — Collection and configuration limits](https://support.google.com/analytics/answer/9267744?hl=en) — 2026-11-03 確認
-10. [Google Analytics Data API — Limits and quotas](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas) — 2026-11-03 確認
-11. [Analytics Help — Cookie usage on websites](https://support.google.com/analytics/answer/11397207?hl=en) — 2026-11-03 確認
-12. [Google Marketing Platform — Analytics 360](https://marketingplatform.google.com/about/analytics-360/) — 2026-11-03 確認
-13. [Umami Pricing](https://umami.is/pricing) — 2026-11-03 確認
-14. [Umami Docs — Install](https://docs.umami.is/docs/install) — 2026-11-03 確認
-15. [Umami Docs — API authentication](https://docs.umami.is/docs/api/authentication) — 2026-11-03 確認
-16. [Umami API Reference — Create a website](https://docs.umami.is/docs/api-reference/create-website) — 2026-11-03 確認
-17. [Umami API Reference — Delete a website](https://docs.umami.is/docs/api-reference/delete-website) — 2026-11-03 確認
-18. [GitHub — umami-software/umami](https://github.com/umami-software/umami) — 2026-11-03 確認
-19. [Plausible — Pricing](https://plausible.io/#pricing) — 2026-11-03 確認
-20. [Plausible Docs — Free trial](https://plausible.io/docs/trial) — 2026-11-03 確認
-21. [Plausible Docs — Stats API](https://plausible.io/docs/stats-api) — 2026-11-03 確認
-22. [Fathom Analytics — Pricing](https://usefathom.com/pricing) — 2026-11-03 確認
-23. [Fathom Analytics — API](https://usefathom.com/api) — 2026-11-03 確認
-24. [Fathom Analytics API — Rate limits and concurrency](https://usefathom.com/api/v1/rate-limits) — 2026-11-03 確認
-25. [GoatCounter](https://www.goatcounter.com/) — 2026-11-03 確認
+1. [Cloudflare Docs — Web Analytics](https://developers.cloudflare.com/web-analytics/) — 2026-12-03 確認
+2. [Cloudflare Docs — Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/) — 2026-12-03 確認
+3. [Cloudflare — Web Analytics](https://www.cloudflare.com/web-analytics/) — 2026-12-03 確認
+4. [Cloudflare API — Create a Web Analytics site](https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/create/) — 2026-12-03 確認
+5. [Cloudflare API — Delete a Web Analytics site](https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/delete/) — 2026-12-03 確認
+6. [Cloudflare Docs — GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) — 2026-12-03 確認
+7. [Google Marketing Platform — Analytics](https://marketingplatform.google.com/about/analytics/) — 2026-12-03 確認
+8. [Analytics Help — Data retention](https://support.google.com/analytics/answer/7667196?hl=en) — 2026-12-03 確認
+9. [Analytics Help — Collection and configuration limits](https://support.google.com/analytics/answer/9267744?hl=en) — 2026-12-03 確認
+10. [Google Analytics Data API — Limits and quotas](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas) — 2026-12-03 確認
+11. [Analytics Help — Cookie usage on websites](https://support.google.com/analytics/answer/11397207?hl=en) — 2026-12-03 確認
+12. [Google Marketing Platform — Analytics 360](https://marketingplatform.google.com/about/analytics-360/) — 2026-12-03 確認
+13. [Umami Pricing](https://umami.is/pricing) — 2026-12-03 確認
+14. [Umami Docs — Install](https://docs.umami.is/docs/install) — 2026-12-03 確認
+15. [Umami Docs — API authentication](https://docs.umami.is/docs/api/authentication) — 2026-12-03 確認
+16. [Umami API Reference — Create a website](https://docs.umami.is/docs/api-reference/create-website) — 2026-12-03 確認
+17. [Umami API Reference — Delete a website](https://docs.umami.is/docs/api-reference/delete-website) — 2026-12-03 確認
+18. [GitHub — umami-software/umami](https://github.com/umami-software/umami) — 2026-12-03 確認
+19. [Plausible — Pricing](https://plausible.io/#pricing) — 2026-12-03 確認
+20. [Plausible Docs — Free trial](https://plausible.io/docs/trial) — 2026-12-03 確認
+21. [Plausible Docs — Stats API](https://plausible.io/docs/stats-api) — 2026-12-03 確認
+22. [Fathom Analytics — Pricing](https://usefathom.com/pricing) — 2026-12-03 確認
+23. [Fathom Analytics — API](https://usefathom.com/api/v1) — 2026-12-03 確認
+24. [Fathom Analytics API — Rate limits and concurrency](https://usefathom.com/api/v1/rate-limits) — 2026-12-03 確認
+25. [GoatCounter](https://www.goatcounter.com/) — 2026-12-03 確認

@@ -2,7 +2,7 @@
 title = 'AI にホームページを公開して、止まったら知らせてもらう'
 date = '2026-10-29T01:20:00+09:00'
 # 最終確認日。出典の確認日・現物が動くことを最後に確かめた日と揃える（ヘッダーに出る）
-lastmod = '2026-11-03'
+lastmod = '2026-12-03'
 draft = false
 summary = 'GitHub Pages・UptimeRobot・Cloudflare Web Analytics の無料枠を組み合わせ、1 ページのホームページを公開して、止まったらメールで知らせ、訪問を数える仕組みを Claude に作らせた作例。登録はすべて公式 API で行い、実際に一度止めて通知が届くまでを記録した。'
 # tags / categories は URL に載るため英語（小文字・ハイフン区切り）で書く。
@@ -185,14 +185,14 @@ GitHub Pages は `Cache-Control: max-age=600` で配信していて、直前に�
 
 ## 出典
 
-1. [GitHub Docs — About GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) — 2026-11-03 確認
-2. [GitHub Docs — GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) — 2026-11-03 確認
-3. [GitHub Terms for Additional Products and Features — Pages](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#pages) — 2026-11-03 確認
-4. [GitHub REST API — Pages](https://docs.github.com/en/rest/pages/pages) — 2026-11-03 確認
-5. [UptimeRobot Pricing](https://uptimerobot.com/pricing/) — 2026-11-03 確認
-6. [UptimeRobot Help — Who should use UptimeRobot's free plan](https://help.uptimerobot.com/en/articles/11604710-who-should-use-uptimerobot-s-free-plan) — 2026-11-03 確認
-7. [UptimeRobot API](https://uptimerobot.com/api/) — 2026-11-03 確認
-8. [Cloudflare Docs — Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/) — 2026-11-03 確認
-9. [Cloudflare API — Create a Web Analytics site](https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/create/) — 2026-11-03 確認
-10. [Cloudflare Docs — GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) — 2026-11-03 確認
-11. [Cloudflare — Web Analytics](https://www.cloudflare.com/web-analytics/) — 2026-11-03 確認
+1. [GitHub Docs — What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) — 2026-12-03 確認
+2. [GitHub Docs — GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) — 2026-12-03 確認
+3. [GitHub Terms for Additional Products and Features — Pages](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#pages) — 2026-12-03 確認
+4. [GitHub REST API — Pages](https://docs.github.com/en/rest/pages/pages) — 2026-12-03 確認
+5. [UptimeRobot Pricing](https://uptimerobot.com/pricing/) — 2026-12-03 確認
+6. [UptimeRobot Help — Who should use UptimeRobot's free plan](https://help.uptimerobot.com/en/articles/11604710-who-should-use-uptimerobot-s-free-plan) — 2026-12-03 確認
+7. [UptimeRobot API](https://uptimerobot.com/api/) — 2026-12-03 確認
+8. [Cloudflare Docs — Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/) — 2026-12-03 確認
+9. [Cloudflare API — Create a Web Analytics site](https://developers.cloudflare.com/api/resources/rum/subresources/site_info/methods/create/) — 2026-12-03 確認
+10. [Cloudflare Docs — GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) — 2026-12-03 確認
+11. [Cloudflare — Web Analytics](https://www.cloudflare.com/web-analytics/) — 2026-12-03 確認

@@ -1,7 +1,7 @@
 +++
 title = 'ComfyUI をローカルとクラウド 3 社で比較: AI に任せられた範囲と、自分でする準備'
 date = '2026-10-07T18:05:00+09:00'
-lastmod = '2026-11-24'
+lastmod = '2026-12-03'
 draft = false
 summary = 'ComfyUI を動かす場所として、手元の PC に入れるローカル版と、ComfyUI を用意したクラウド 3 つ（国内の ConoHa AI Canvas、海外の ThinkDiffusion と RunDiffusion）を、最初に自分ですること、AI に任せられた範囲、起動中の課金と保存が消える条件、外部のツールから接続できるかで比較。ローカル版は GPU 付きの PC で、AI が環境の構築から生成・中断・停止までローカル API で一巡した。クラウド 3 つは公式ページの確認で、ConoHa AI Canvas は申込時に支払い情報が要り外部接続の手順が無く、ThinkDiffusion Hobby は月会費なしの時間課金で放置すると保存が消え、RunDiffusion の API Mode は有料の上位プランだけで稼働分の単価は非公開。'
 categories = ['ai-tools']
@@ -100,7 +100,7 @@ ConoHa AI Canvas は新規申込みの受付を一時停止しています（停
 {{< /fit >}}
 
 - **料金体系**: ソフトは GPL-3.0 で無料です [1]。本体とは別に、外部の有料サービスを呼ぶ「API ノード」があり、今回は起動オプションで無効にしました [3]
-- **制約**: 開発元は README で、Windows 向けに NVIDIA・AMD・Intel の GPU 別と CPU のみの portable 版を配っています [1]。CPU のみの実行は今回確認していません。
+- **制約**: 開発元はインストール手順で、Windows 向けに NVIDIA・AMD・Intel の GPU 別の portable 版を配り、どれも CPU だけでも動くと書いています [26]。CPU のみの実行は今回確認していません。
   起動オプションの名前は版で違い、実行した v0.38.0 には有料の API ノードを切る `--disable-api-nodes` があり、現行の README が載せる `--offline` はありません [1][3]。
   導入で時間がかかったのはダウンロードです。モデル（約 6.9 GB）は 1 本の取得が遅く、8 分割で取り直して照合まで約 13 分半、
   依存パッケージも大きいものを先に取得してから残りを入れました。AI が進めても、この待ち時間は消えません
@@ -215,7 +215,7 @@ ConoHa AI Canvas は新規申込みの受付を一時停止しています（停
 
 ### GPU の無い PC でも ComfyUI は動きますか？
 
-開発元は CPU のみの portable 版を配っており、起動オプションにも CPU で処理する指定があります [1][3]。
+開発元は、Windows 向けの portable 版がどれも CPU だけでも動くと書いており、起動オプションにも CPU で処理する指定があります [26][3]。
 ただしこの記事の実行は GPU 付きの構成で、CPU のみでの成功や所要時間は確認していません。
 
 ### ConoHa AI Canvas に無料トライアルはありますか？
@@ -238,28 +238,29 @@ RunDiffusion で自分のファイルを置くには Creators Club が要りま�
 
 ## 出典
 
-1. [ComfyUI — README（GitHub）](https://github.com/Comfy-Org/ComfyUI) — 2026-11-03 確認
-2. [ComfyUI Server Routes（HTTP and WebSocket API）](https://docs.comfy.org/development/comfyui-server/comms_routes) — 2026-11-03 確認
-3. [ComfyUI v0.38.0 — comfy/cli_args.py](https://github.com/Comfy-Org/ComfyUI/blob/v0.38.0/comfy/cli_args.py) — 2026-11-03 確認
-4. [Stability AI — SD-XL 1.0-base Model Card](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) — 2026-11-03 確認
-5. [ConoHa AI Canvas 料金](https://ai.conoha.jp/canvas/pricing/) — 2026-11-03 確認
-6. [ConoHa AI Canvas サービス仕様](https://ai.conoha.jp/canvas/specification/) — 2026-11-03 確認
-7. [ConoHa サポート — AI Canvas を契約する](https://support.conoha.jp/ac/add-aicanvas/) — 2026-11-03 確認
-8. [ConoHa サポート — AI Canvas よくある質問（契約 / 料金）](https://support.conoha.jp/ai-canvas/faq/faq-contract/) — 2026-11-03 確認
-9. [ConoHa サポート — AI Canvas よくある質問（WebUI）](https://support.conoha.jp/ai-canvas/faq/faq-webui/) — 2026-11-03 確認
-10. [ConoHa サポート — AI Canvas よくある質問（AI Canvas について）](https://support.conoha.jp/ai-canvas/faq/faq-service/) — 2026-11-03 確認
-11. [ConoHa サポート — WebUI を起動・終了する](https://support.conoha.jp/ac/webui-boot/) — 2026-11-03 確認
-12. [ConoHa サポート — WebUI の自動終了時間を設定する](https://support.conoha.jp/ac/autotermination/) — 2026-11-03 確認
-13. [ConoHa サポート — WebUI（ComfyUI）を使う](https://support.conoha.jp/ac/webui-comfyui/) — 2026-11-03 確認
-14. [ThinkDiffusion Pricing](https://www.thinkdiffusion.com/pricing) — 2026-11-03 確認
-15. [ThinkDiffusion Help Docs — File Management](https://docs.thinkdiffusion.com/thinkdiffusion-walkthrough/file-management) — 2026-11-03 確認
-16. [ThinkDiffusion Help Docs — Admin & Billing](https://docs.thinkdiffusion.com/thinkdiffusion-walkthrough/admin-and-billing) — 2026-11-03 確認
-17. [ThinkDiffusion Help Docs — How to view and test Automatic1111 API](https://docs.thinkdiffusion.com/ai-art-video-models-and-apps/automatic1111-in-the-cloud/how-to-view-and-test-automatic1111-api) — 2026-11-03 確認
-18. [ThinkDiffusion Sign Up](https://www.thinkdiffusion.com/signup) — 2026-11-03 確認
-19. [RunDiffusion Pricing](https://www.rundiffusion.com/pricing) — 2026-11-03 確認
-20. [RunDiffusion FAQ](https://www.rundiffusion.com/faq) — 2026-11-03 確認
-21. [RunDiffusion Open-Source Application API Guide](https://www.rundiffusion.com/open-source-application-api-guide) — 2026-11-03 確認
-22. [RunDiffusion Getting Started](https://www.rundiffusion.com/getting-started) — 2026-11-03 確認
-23. [ConoHa AI Canvas お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ](https://ai.conoha.jp/canvas/news/?ap=2015054922) — 2026-11-24 確認
-24. [ConoHa お知らせ — セキュリティ点検・予防措置の実施と、新規お申し込み受付再開のお知らせ](https://www.conoha.jp/news/?ap=2015055009) — 2026-11-24 確認
-25. [ConoHa お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ（2026-11-14）](https://www.conoha.jp/news/?ap=2015055013) — 2026-11-24 確認
+1. [ComfyUI — README（GitHub）](https://github.com/Comfy-Org/ComfyUI) — 2026-12-03 確認
+2. [ComfyUI Server Routes（HTTP and WebSocket API）](https://docs.comfy.org/development/comfyui-server/comms_routes) — 2026-12-03 確認
+3. [ComfyUI v0.38.0 — comfy/cli_args.py](https://github.com/Comfy-Org/ComfyUI/blob/v0.38.0/comfy/cli_args.py) — 2026-12-03 確認
+4. [Stability AI — SD-XL 1.0-base Model Card](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) — 2026-12-03 確認
+5. [ConoHa AI Canvas 料金](https://ai.conoha.jp/canvas/pricing/) — 2026-12-03 確認
+6. [ConoHa AI Canvas サービス仕様](https://ai.conoha.jp/canvas/specification/) — 2026-12-03 確認
+7. [ConoHa サポート — AI Canvas を契約する](https://support.conoha.jp/ac/add-aicanvas/) — 2026-12-03 確認
+8. [ConoHa サポート — AI Canvas よくある質問（契約 / 料金）](https://support.conoha.jp/ai-canvas/faq/faq-contract/) — 2026-12-03 確認
+9. [ConoHa サポート — AI Canvas よくある質問（WebUI）](https://support.conoha.jp/ai-canvas/faq/faq-webui/) — 2026-12-03 確認
+10. [ConoHa サポート — AI Canvas よくある質問（AI Canvas について）](https://support.conoha.jp/ai-canvas/faq/faq-service/) — 2026-12-03 確認
+11. [ConoHa サポート — WebUI を起動・終了する](https://support.conoha.jp/ac/webui-boot/) — 2026-12-03 確認
+12. [ConoHa サポート — WebUI の自動終了時間を設定する](https://support.conoha.jp/ac/autotermination/) — 2026-12-03 確認
+13. [ConoHa サポート — WebUI（ComfyUI）を使う](https://support.conoha.jp/ac/webui-comfyui/) — 2026-12-03 確認
+14. [ThinkDiffusion Pricing](https://www.thinkdiffusion.com/pricing) — 2026-12-03 確認
+15. [ThinkDiffusion Help Docs — File Management](https://docs.thinkdiffusion.com/thinkdiffusion-walkthrough/file-management) — 2026-12-03 確認
+16. [ThinkDiffusion Help Docs — Admin & Billing](https://docs.thinkdiffusion.com/thinkdiffusion-walkthrough/admin-and-billing) — 2026-12-03 確認
+17. [ThinkDiffusion Help Docs — How to view and test Automatic1111 API](https://docs.thinkdiffusion.com/ai-art-video-models-and-apps/automatic1111-in-the-cloud/how-to-view-and-test-automatic1111-api) — 2026-12-03 確認
+18. [ThinkDiffusion Sign Up](https://www.thinkdiffusion.com/signup) — 2026-12-03 確認
+19. [RunDiffusion Pricing](https://www.rundiffusion.com/pricing) — 2026-12-03 確認
+20. [RunDiffusion FAQ](https://www.rundiffusion.com/faq) — 2026-12-03 確認
+21. [RunDiffusion Open-Source Application API Guide](https://www.rundiffusion.com/open-source-application-api-guide) — 2026-12-03 確認
+22. [RunDiffusion Getting Started](https://www.rundiffusion.com/getting-started-on-rundiffusion) — 2026-12-03 確認
+23. [ConoHa AI Canvas お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ](https://ai.conoha.jp/canvas/news/?ap=2015054922) — 2026-12-03 確認
+24. [ConoHa お知らせ — セキュリティ点検・予防措置の実施と、新規お申し込み受付再開のお知らせ](https://www.conoha.jp/news/?ap=2015055009) — 2026-12-03 確認
+25. [ConoHa お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ（2026-11-14）](https://www.conoha.jp/news/?ap=2015055013) — 2026-12-03 確認
+26. [ComfyUI — docs/installation.md（GitHub）](https://github.com/Comfy-Org/ComfyUI/blob/master/docs/installation.md) — 2026-12-03 確認

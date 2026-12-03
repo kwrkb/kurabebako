@@ -1,7 +1,7 @@
 +++
 title = 'エラー監視の無料枠 5 つを比較: 月の例外数・保持期間・Sentry SDK 互換で選ぶ'
 date = '2026-10-18T00:23:18+09:00'
-lastmod = '2026-11-03'
+lastmod = '2026-12-03'
 draft = false
 summary = 'エラー監視（エラートラッキング）の無料枠を、Better Stack Errors・Rollbar・Sentry・Honeybadger・GlitchTip で比較。無料で受けられる例外の数は Better Stack が桁違いで、Rollbar・Sentry・Honeybadger が同じ量で並ぶ。無料で人数無制限と明記しているのは Rollbar。Sentry SDK のまま送り先を替えられるのは Better Stack と GlitchTip。Better Stack と Rollbar は API で送信まで実行して確認した。'
 categories = ['monitoring']
@@ -43,7 +43,7 @@ tags = ['error-tracking', 'better-stack', 'rollbar', 'sentry', 'honeybadger', 'g
 
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Better Stack Errors](#better-stack-errors) | Free は USD 0。超過は例外 1 件 USD 0.00005 の従量 | **例外 10 万件/月**、保持 90 日。ほかにログ 3 GB/月（保持 3 日）、監視 10 | 料金ページは Free を「個人プロジェクト向け」と表示し、商用利用の可否は明記なし。受信したエラーを読む API は無い | アカウントのみ。カードの要否は記載なし。Sentry SDK 互換。API はチーム単位のトークン | {{< verified run >}} | [1][2][3][4] |
+| [Better Stack Errors](#better-stack-errors) | Free は USD 0。超過は例外 1 件 USD 0.00005 の従量 | **例外 10 万件/月**、保持 90 日。ほかにログ 3 GB/月（保持 3 日）、監視 10 | 料金ページは Free を「個人プロジェクト向け」と表示し、商用利用の可否は明記なし | アカウントのみ。カードの要否は記載なし。Sentry SDK 互換。API はチーム単位か全チーム共通のトークン | {{< verified run >}} | [1][2][3][4] |
 | [Rollbar](#rollbar) | Free は USD 0。Essentials USD 9/月（年払いは月 7.50、1 万件） | **5,000 件/月**、保持 30 日、**ユーザー無制限**、セッションリプレイ 1,000/月 | 上限に達すると、既定では翌期まで新しいイベントを処理しない。Sentry SDK 互換ではない（自社 SDK か REST API） | アカウントのみ。カード不要。読み取り用のトークンは自分で追加する | {{< verified run >}} | [5][6][7] |
 | [Sentry](#sentry) | Developer は USD 0。Team USD 29/月（年払いは月 26、5 万件） | **5,000 件/月**、保持 30 日、**1 ユーザー**。ほかにログ 5 GB、スパン 500 万、リプレイ 50 | 無料は 1 人まで。料金ページは API と外部連携を Team の追加機能として載せる | アカウントのみ。新規は 14 日の Business トライアルで始まり、終了後に Developer へ移る | {{< verified spec >}} | [8][9] |
 | [Honeybadger](#honeybadger) | Developer は USD 0。Team USD 26/月（年 USD 286、5 万件） | **5,000 件/月**、保持 15 日、**1 ユーザー**。ほかに死活監視 1、ステータスページ 1 | 上限の 125% で月末まで処理を止める。トライアルの終了までにプランを選ばないと監視が止まる | アカウントのみ。新規は 30 日のトライアル（カード不要）で始まる | {{< verified spec >}} | [10] |
@@ -93,13 +93,13 @@ Sentry SDK の送り先として動くので、Sentry から移るときにア�
 
 {{< fit run >}}
 向く: 無料で受けられる量を優先し、Sentry SDK のまま送り先だけ替えたい
-向かない: 受信したエラーを API で読み出して、自分の仕組みで集計したい
+向かない: 商用のサービスで、利用の可否が明記された無料プランを選びたい
 {{< /fit >}}
 
 - **料金体系**: 無料枠を超えた例外は件数に応じた従量で課金されます。同じアカウントの Free には、ログ・トレース・Web イベントの小さな枠と、死活監視・ステータスページも含まれます [1]
-- **制約**: Errors API で扱えるのは受け口（application）・そのグループ・リリースの 3 種類で、受信したエラーそのものを読む API はありません [4]。
-  料金ページの FAQ はデータの保存先の既定を EU リージョンと書きますが、この検証で作った受け口の保存先は米国西部でした。保存先は作成時に指定でき、省略するとチームの既定になります [1][2]
-- **前提条件**: API にはチーム単位の Telemetry API トークンを使います。受け口の作成から DSN の組み立てまで、画面を開かずに進められます [3][4]
+- **制約**: Errors API では、受け口（application）・そのグループ・リリースに加えて、受信したエラーをまとまり（error pattern）の単位で一覧・取得できます [4]。
+  料金ページの FAQ はデータの保存先の既定を EU リージョンと書きますが、この検証で作った受け口の保存先は米国西部でした。保存先は作成時に指定でき、省略すると組織の既定になります [1][2]
+- **前提条件**: API には、チーム単位の Telemetry API トークンか、全チームに効く Global API トークンを使います。受け口の作成から DSN の組み立てまで、画面を開かずに進められます [3][4]
 - **検証した内容**: 2026-10-17 に、Free のチームの Telemetry API トークンで実行しました。受信の確認は 2026-10-18 にダッシュボードで行い、その後に受け口を消しています。
 
   | 手順 | 呼び出し | 結果 |
@@ -197,7 +197,7 @@ Sentry SDK と互換のあるオープンソースのエラー監視で、自分
 {{< svg src="error-tracking-free-tier-flow.svg" alt="用途別の判断フロー。データを自分のサーバーに置きたいなら GlitchTip のセルフホスト、無料で受けられる量を優先し Sentry SDK のまま送り先を替えたいなら Better Stack Errors の Free、無料のまま複数人で見たいなら Rollbar の Free、1 人でトレースやセッションの記録も試したいなら Sentry の Developer、1 人で死活監視とステータスページもまとめたいなら Honeybadger の Developer、アプリの外から URL を叩いて落ちたら知らせたいならエラー監視ではなく死活監視" caption="図: 用途別の判断フロー" >}}
 
 - エラーのデータを自分のサーバーに置きたい → GlitchTip のセルフホスト。決め手は「料金」列と「前提条件」列です。Sentry SDK をそのまま使えます
-- 無料で受けられる量を優先し、Sentry SDK のまま送り先だけ替えたい → Better Stack Errors。決め手は「無料枠」列です。受信したエラーを API で読めない点は「主な制約」列にあります
+- 無料で受けられる量を優先し、Sentry SDK のまま送り先だけ替えたい → Better Stack Errors。決め手は「無料枠」列です。商用利用の可否が明記されていない点は「主な制約」列にあります
 - 無料のまま複数人で同じエラーを見たい → Rollbar。決め手は「無料枠」列の人数です。Sentry SDK からは移せないので、「主な制約」列のとおり自社の SDK か REST API で送ります
 - 1 人で、トレースやセッションの記録も同じ画面で試したい → Sentry。決め手は「無料枠」列のエラー以外の枠です
 - 1 人で、死活監視とステータスページも同じ画面にまとめたい → Honeybadger。決め手は「無料枠」列です。保持期間が短い点は棒グラフのとおりです
@@ -223,17 +223,17 @@ GlitchTip のホスト版は段階的に絞ってから遮断し [11]、Better S
 
 ## 出典
 
-1. [Better Stack — Pricing](https://betterstack.com/pricing) — 2026-11-03 確認
-2. [Better Stack Docs — Create an application](https://betterstack.com/docs/errors/api/applications/create/) — 2026-11-03 確認
-3. [Better Stack Docs — Sentry SDK](https://betterstack.com/docs/errors/collecting-errors/sentry-sdk/) — 2026-11-03 確認
-4. [Better Stack Docs — Getting started with Errors API](https://betterstack.com/docs/errors/api/getting-api-token/) — 2026-11-03 確認
-5. [Rollbar — Pricing for AI agents](https://rollbar.com/pricing-for-agents) — 2026-11-03 確認
-6. [Rollbar Docs — Access Tokens](https://docs.rollbar.com/docs/access-tokens) — 2026-11-03 確認
-7. [Rollbar Docs — Rate Limits](https://docs.rollbar.com/docs/rate-limits) — 2026-11-03 確認
-8. [Sentry — Pricing](https://sentry.io/pricing/) — 2026-11-03 確認
-9. [Sentry Docs — Pricing & Billing](https://docs.sentry.io/pricing/) — 2026-11-03 確認
-10. [Honeybadger — Plans & Pricing](https://www.honeybadger.io/plans/) — 2026-11-03 確認
-11. [GlitchTip — Pricing](https://glitchtip.com/pricing) — 2026-11-03 確認
-12. [GlitchTip Docs — Installation Guide](https://glitchtip.com/documentation/install) — 2026-11-03 確認
-13. [GlitchTip — Sentry SDK Documentation](https://glitchtip.com/sdkdocs) — 2026-11-03 確認
-14. [GlitchTip Backend — LICENSE](https://gitlab.com/glitchtip/glitchtip-backend/-/blob/master/LICENSE) — 2026-11-03 確認
+1. [Better Stack — Pricing](https://betterstack.com/pricing) — 2026-12-03 確認
+2. [Better Stack Docs — Create an application](https://betterstack.com/docs/errors/api/applications/create/) — 2026-12-03 確認
+3. [Better Stack Docs — Sentry SDK](https://betterstack.com/docs/errors/collecting-errors/sentry-sdk/) — 2026-12-03 確認
+4. [Better Stack Docs — Getting started with Errors API](https://betterstack.com/docs/errors/api/getting-api-token/) — 2026-12-03 確認
+5. [Rollbar — Pricing for AI agents](https://rollbar.com/pricing-for-agents) — 2026-12-03 確認
+6. [Rollbar Docs — Access Tokens](https://docs.rollbar.com/docs/access-tokens) — 2026-12-03 確認
+7. [Rollbar Docs — Rate Limits](https://docs.rollbar.com/docs/rate-limits) — 2026-12-03 確認
+8. [Sentry — Pricing](https://sentry.io/pricing/) — 2026-12-03 確認
+9. [Sentry Docs — Pricing & Billing](https://docs.sentry.io/pricing/) — 2026-12-03 確認
+10. [Honeybadger — Plans & Pricing](https://www.honeybadger.io/plans/) — 2026-12-03 確認
+11. [GlitchTip — Pricing](https://glitchtip.com/pricing) — 2026-12-03 確認
+12. [GlitchTip Docs — Installation Guide](https://glitchtip.com/documentation/install) — 2026-12-03 確認
+13. [GlitchTip — Sentry SDK Documentation](https://glitchtip.com/sdkdocs) — 2026-12-03 確認
+14. [GlitchTip Backend — LICENSE](https://gitlab.com/glitchtip/glitchtip-backend/-/blob/master/LICENSE) — 2026-12-03 確認

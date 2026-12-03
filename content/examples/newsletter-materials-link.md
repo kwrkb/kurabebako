@@ -2,7 +2,7 @@
 title = '勉強会の資料が引っ越しても、案内メールのリンクをそのまま使えるようにする'
 date = '2026-11-29T21:50:00+09:00'
 # 最終確認日。出典の確認日・現物が動くことを最後に確かめた日と揃える（ヘッダーに出る）
-lastmod = '2026-11-29'
+lastmod = '2026-12-03'
 draft = false
 summary = 'Buttondown・Short.io・GitHub Pages の無料枠を組み合わせ、勉強会の案内メールに載せた 1 本のリンクの先を、配信した後で予習シートから解答つき資料へ差し替えた作例。メールは 1 通のまま、同じ受信メールから両方の資料が開くことを記録した。'
 # tags / categories は URL に載るため英語（小文字・ハイフン区切り）で書く。
@@ -220,14 +220,14 @@ Buttondown の計測用の URL に差し替えられてはいないので、メ�
 
 ## 出典
 
-1. [GitHub Docs — What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) — 2026-11-29 確認
-2. [GitHub Docs — GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) — 2026-11-29 確認
-3. [GitHub REST API — Pages](https://docs.github.com/en/rest/pages/pages) — 2026-11-29 確認
-4. [Short.io — Pricing](https://short.io/pricing) — 2026-11-29 確認
-5. [Short.io Docs — How to edit destination (original) URLs](https://docs.short.io/articles/managing-links/how-to-edit-destination-original-url) — 2026-11-29 確認
-6. [Short.io API — Update existing URL](https://developers.short.io/reference/post_links-linkid) — 2026-11-29 確認
-7. [Buttondown Pricing](https://buttondown.com/pricing) — 2026-11-29 確認
-8. [Buttondown Docs — Account review](https://docs.buttondown.com/account-review) — 2026-11-29 確認
-9. [Buttondown Docs — Authentication](https://docs.buttondown.com/api-authentication) — 2026-11-29 確認
-10. [Buttondown Docs — Drafting emails via the API](https://docs.buttondown.com/drafting-emails-via-the-api) — 2026-11-29 確認
-11. [Buttondown Docs — Creating an email](https://docs.buttondown.com/api-emails-create) — 2026-11-29 確認
+1. [GitHub Docs — What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) — 2026-12-03 確認
+2. [GitHub Docs — GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) — 2026-12-03 確認
+3. [GitHub REST API — Pages](https://docs.github.com/en/rest/pages/pages) — 2026-12-03 確認
+4. [Short.io — Pricing](https://short.io/pricing) — 2026-12-03 確認
+5. [Short.io Docs — How to edit destination (original) URLs](https://docs.short.io/articles/managing-links/how-to-edit-destination-original-url) — 2026-12-03 確認
+6. [Short.io API — Update existing URL](https://developers.short.io/reference/post_links-linkid) — 2026-12-03 確認
+7. [Buttondown Pricing](https://buttondown.com/pricing) — 2026-12-03 確認
+8. [Buttondown Docs — Account review](https://docs.buttondown.com/account-review) — 2026-12-03 確認
+9. [Buttondown Docs — Authentication](https://docs.buttondown.com/api-authentication) — 2026-12-03 確認
+10. [Buttondown Docs — Drafting emails via the API](https://docs.buttondown.com/drafting-emails-via-the-api) — 2026-12-03 確認
+11. [Buttondown Docs — Creating an email](https://docs.buttondown.com/api-emails-create) — 2026-12-03 確認

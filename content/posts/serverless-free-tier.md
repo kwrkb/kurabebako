@@ -1,7 +1,7 @@
 +++
 title = 'サーバーレス実行環境の無料枠比較: 1 回の呼び出しで何ができるか'
 date = '2026-09-20T20:12:53+09:00'
-lastmod = '2026-11-28'
+lastmod = '2026-12-03'
 draft = false
 summary = 'Cloudflare Workers・Deno Deploy・Vercel Functions・Netlify Functions・AWS Lambda を、無料枠の単位（回数か CPU 時間かクレジットか）、1 回の呼び出しに許される CPU・待ち時間・メモリ、カードと商用利用の条件で比較。同じ負荷を当てると、Workers の無料プランは CPU を絞る代わりに 300 秒の待ちが通り、Deno Deploy は 24 秒の計算が通る代わりに約 100 秒で応答が切られた。'
 categories = ['hosting']
@@ -19,14 +19,14 @@ tags = ['serverless', 'cloudflare', 'deno-deploy', 'vercel', 'netlify', 'aws-lam
 リクエストが来たときだけコードを動かすサーバーレス実行環境 5 つを、「無料枠を何の単位で数えるか」「1 回の呼び出しに CPU・待ち時間・メモリをどこまで許すか」「カードと商用利用の条件」の 3 点で比べました。
 
 - **計算は短く、外部 API の応答待ちが中心で、回数が多い** → Cloudflare Workers。待ち時間は CPU 時間に数えられず、カードの登録も要りません
-- **1 回の呼び出しで秒単位の計算をする** → Deno Deploy。呼び出しごとの CPU ではなく、月の CPU 時間の総量で数えます
+- **1 回の呼び出しで秒単位の計算をする** → Deno Deploy。呼び出しごとの CPU ではなく、月の CPU 時間の総量で数えます。ただしサービス終了の告知が出ているので、短い期間だけ動かす用途に限られます
 - **長い処理や大きなメモリが要り、AWS アカウントを作ってよい** → AWS Lambda。上限は 5 つの中で最も高い一方、無料プランのアカウントには期限があります。
   Vercel の Hobby は非商用の個人利用に限られ、Netlify は無料枠を使い切ると全プロジェクトが止まります
 
 | こういう条件なら | 対象 | 決め手 |
 | --- | --- | --- |
 | 計算は短く、外部 API や LLM の応答を待つ時間が長い。回数は多い | [Cloudflare Workers](#cloudflare-workers) | 「主な制約」列（待ち時間は CPU 時間に数えない）と「前提条件」列（支払い情報の入力なし） |
-| 1 回の呼び出しで秒単位の計算をする。回数は少なめ | [Deno Deploy](#deno-deploy) | 「無料枠」列（月の CPU 時間の総量）と「主な制約」列（高 CPU 負荷とスクレイパーは禁止） |
+| 1 回の呼び出しで秒単位の計算をする。回数は少なめ | [Deno Deploy](#deno-deploy) | 「無料枠」列（月の CPU 時間の総量）と「主な制約」列（サービス終了の告知。高 CPU 負荷とスクレイパーは禁止） |
 | 非商用の個人プロジェクトで、長めの実行時間と大きめのメモリが要る | [Vercel Functions の Hobby](#vercel-functions) | 「主な制約」列（非商用の個人利用のみ） |
 | すでに Netlify にサイトがあり、関数を少し足すだけ | [Netlify Functions](#netlify-functions) | 「無料枠」列（デプロイ・帯域と共有するクレジット）と「主な制約」列（使い切ると全プロジェクトが停止） |
 | 長い処理や大きなメモリが要り、AWS アカウントを作ってよい | [AWS Lambda](#aws-lambda) | 「主な制約」列（実行時間とメモリの上限が最も高く、無料プランのアカウントは期限つき） |
@@ -40,15 +40,15 @@ tags = ['serverless', 'cloudflare', 'deno-deploy', 'vercel', 'netlify', 'aws-lam
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Cloudflare Workers](#cloudflare-workers) | Free は USD 0。Workers Paid は最低 USD 5/月（1,000 万リクエストと CPU 3,000 万 ms 込み） | **1 日 10 万リクエスト**（UTC 0 時にリセット）。CPU 時間の月間の枠は無い | CPU 10 ms/呼び出し（待ち時間は数えない）。メモリ 128 MB、サブリクエスト 50。実行時間は上限なし | Cloudflare アカウント。作成手順に支払い情報の入力は無い。API トークンの権限は Workers Scripts Write | {{< verified run >}} | [1][2][3][4][5] |
-| [Deno Deploy](#deno-deploy) | Free は USD 0。Pro USD 20/月、Builder USD 200/月 | **月 100 万リクエスト・Active CPU 10 時間**。Memory time 150 GiB 時、転送 20 GiB、アプリ 10 | 呼び出しごとの CPU 上限とタイムアウトは公式に記載なし。高 CPU 負荷とスクレイパーは利用規定で禁止 | GitHub か Google のアカウントで登録。カード要否は公式に記載なし。トークンは権限を選べない | {{< verified run >}} | [6][7][8][9] |
+| [Deno Deploy](#deno-deploy) | Free は USD 0。Pro USD 20/月、Builder USD 200/月 | **月 100 万リクエスト・Active CPU 10 時間**。Memory time 150 GiB 時、転送 20 GiB、アプリ 10 | **2027 年 4 月にサービス終了の告知あり**。呼び出しごとの CPU 上限とタイムアウトは公式に記載なし。高 CPU 負荷とスクレイパーは利用規定で禁止 | GitHub か Google のアカウントで登録。カード要否は公式に記載なし。トークンは権限を選べない | {{< verified run >}} | [6][7][8][9] |
 | [Vercel Functions](#vercel-functions) | Hobby は USD 0。Pro USD 20/月（同額のクレジット込みで、超過は従量） | **月 100 万呼び出し・Active CPU 4 時間**。Provisioned Memory 360 GB 時、転送 100 GB | **Hobby は非商用の個人利用のみ**（何が商用に当たるかの定義は公式ページに無い）。最大 300 秒、2 GB / 1 vCPU | アカウントのみ。カードは Pro に上げるときに入力する。上限を超えた機能は多くが 30 日待ち | {{< verified spec >}} | [10][11][12][13][24] |
 | [Netlify Functions](#netlify-functions) | Free は USD 0。Personal USD 9/月（1,000 クレジット）、Pro USD 20/月（3,000 クレジット） | **月 300 クレジット**（追加購入不可）。本番デプロイ 15/回、コンピュート 10/GB 時、帯域 20/GB | 使い切ると全プロジェクトが停止する。同期 60 秒、バックグラウンド 15 分。メモリ 1,024 MB（Free は変更不可） | アカウントのみ。Free のカード要否は公式に記載なし。2025-09-04 以降の新規アカウントはクレジット制 | {{< verified spec >}} | [14][15][16][17] |
-| [AWS Lambda](#aws-lambda) | 最低料金なしの従量。x86 USD 0.0000166667/GB 秒、Arm USD 0.0000133334/GB 秒、USD 0.20/100 万リクエスト | **月 100 万リクエスト・40 万 GB 秒**（期限なし） | タイムアウト最大 900 秒、メモリ 128〜10,240 MB、本文 6 MB（同期）。無料プランのアカウントは 6 か月で閉鎖 | AWS アカウント。新規の多くは登録時に支払い方法の入力が不要（本人確認で求められる場合あり）。新規アカウントは同時実行とメモリの枠が低い | {{< verified spec >}} | [18][19][20][21][22][23] |
+| [AWS Lambda](#aws-lambda) | 最低料金なしの従量。x86 USD 0.0000166667/GB 秒、Arm USD 0.0000133334/GB 秒、USD 0.20/100 万リクエスト | **月 100 万リクエスト・40 万 GB 秒**（期限なし） | タイムアウト最大 1,800 秒、メモリ 128〜10,240 MB、本文 6 MB（同期）。無料プランのアカウントは 6 か月で閉鎖 | AWS アカウント。新規の多くは登録時に支払い方法の入力が不要（本人確認で求められる場合あり）。新規アカウントは同時実行とメモリの枠が低い | {{< verified spec >}} | [18][19][20][21][22][23] |
 
 {{< bars unit="秒" caption="公式に書かれた、HTTP で呼ぶ関数 1 回の実行時間の上限（無料プラン）。Cloudflare Workers は「上限なし」、Deno Deploy は記載が無いため載せていない。検証では Workers は 300 秒の待ちが通り、Deno Deploy は約 100 秒で 503 になった" >}}
 Netlify Functions（同期）: 60
 Vercel Functions（Hobby）: 300
-AWS Lambda: 900
+AWS Lambda: 1800
 {{< /bars >}}
 
 ## 比較の前提
@@ -59,7 +59,7 @@ AWS Lambda: 900
 - 「CPU 時間」と「実行時間」は別のものです。CPU 時間はコードが計算していた時間、実行時間は呼び出しの開始から終了までの時間で、外部 API の応答を待っている間は実行時間だけが進みます。Workers は待ち時間を CPU 時間に数えないと明記していて [2]、Vercel の Active CPU も I/O の待ちを数えません [11]。Lambda は実行時間 × メモリ（GB 秒）で数えるので、待っている間も課金の対象です [18]
 - 選び方の軸: 「無料枠」列は、数える単位で分かれます。Workers は日ごとのリクエスト数、Deno Deploy・Vercel・Lambda は月のリクエスト数に加えて CPU 時間やメモリ × 時間、Netlify はデプロイや帯域と共有するクレジットで、
   1 つの棒グラフに並ばないため、棒グラフは実行時間の上限だけを載せています。
-  「主な制約」列は、CPU 時間と実行時間のどちらに上限を置くかと、無料が続く期間で分かれます。Workers・Deno Deploy・Vercel Hobby・Netlify Free は期限の無い無料プランで、
+  「主な制約」列は、CPU 時間と実行時間のどちらに上限を置くかと、無料が続く期間で分かれます。Workers・Vercel Hobby・Netlify Free は期限の無い無料プランです。Deno Deploy は無料プランに期限は無いものの、サービス自体の終了が告知されています [6][7]。
   Lambda も無料枠そのものには期限がありませんが、AWS の無料プランというアカウントの種類には期限があります [20][22]。
   「前提条件」列は、登録時にカードや支払い情報が要るかと、それが公式に書かれているかで分かれます
 - 検証の手順: Cloudflare Workers に 2026-09-19 と 2026-09-20、Deno Deploy に 2026-09-19 に行い、Vercel・Netlify・Lambda は公式ページの確認にとどめています。
@@ -111,14 +111,16 @@ Cloudflare のエッジで JavaScript や WebAssembly を動かす実行環境�
 
 Deno の開発元が運用する実行環境で、TypeScript をそのままデプロイできます。
 無料プランは 1 回の呼び出しに CPU の上限を書いておらず、月の Active CPU という総量で数えます。
+ただ、開発元はサービスの終了を告知しています。
 
 {{< fit run >}}
 向く: 1 回の呼び出しで秒単位の計算をしたい。回数は少なめで、月の総量に収まる
-向かない: 応答まで長くかかる処理を動かしたい。スクレイパーや高 CPU 負荷の処理を動かしたい
+向かない: 応答まで長くかかる処理を動かしたい。スクレイパーや高 CPU 負荷の処理を動かしたい。サービス終了の時期をまたいで動かし続けたい
 {{< /fit >}}
 
 - **料金体系**: Pro は 500 万リクエスト・Active CPU 50 時間、Builder は 2,500 万リクエスト・Active CPU 500 時間を含みます。超過は 100 万リクエストあたり USD 2、CPU 1 時間あたり USD 0.10 です [6]
-- **制約**: Free のカスタムドメインは 5、KV は 1 GiB です [6]。
+- **制約**: 料金ページと docs の各ページの冒頭に、サービス終了の告知が出ています。既存のアプリは終了の時期まで動き続けると書かれています [6][7]。
+  Free のカスタムドメインは 5、KV は 1 GiB です [6]。
   メモリは、料金ページが「既定の割り当ては 768 MB」、docs が「最大 512 MB」と書いていて、公式内で数字が揃っていません [6][7]。デプロイの総サイズは 1 GB までです [7]。
   Free の枠を超えたときの挙動も、料金ページと docs に記載がありません [6][7][8]。アイドル時は 5 秒〜10 分でインスタンスが止まります [8]。
   利用規定が禁じているのは、暗号通貨のマイニング、機械学習のような高 CPU 負荷、外部サイト向けのメディア配信、スクレイパー、フォワードプロキシ、VPN です。会社のサイトや EC サイトは許容例に入っています [9]
@@ -185,7 +187,7 @@ AWS の関数実行サービスで、1 回の実行時間とメモリの上限�
 向かない: 無料プランのアカウントのまま長く使い続けたい。待っている時間の課金を避けたい
 {{< /fit >}}
 
-- **料金体系**: 料金ページの単価の表はリージョンを選ぶと描画されるので、数字は AWS が公開している価格表（Price List。発行日 2026-10-30）から読みました [23]
+- **料金体系**: 料金ページの単価の表はリージョンを選ぶと描画されるので、数字は AWS が公開している価格表（Price List。発行日 2026-11-25）から読みました [23]
 - **制約**: メモリは 1,769 MB で 1 vCPU 相当で、同期呼び出しの本文の上限は要求・応答の両方に掛かります。デプロイパッケージは zip で 50 MB、展開後 250 MB、コンテナイメージは 10 GB までです。
   同時実行の既定は 1,000 で、新規アカウントの低い枠は利用に応じて自動で引き上げられます [19]。
   メモリ 128 MB の関数なら、40 万 GB 秒は 320 万秒ぶんの実行時間にあたります
@@ -203,6 +205,7 @@ AWS の関数実行サービスで、1 回の実行時間とメモリの上限�
 - 計算は短く、外部 API や LLM の応答を待つ時間が長い。回数は多い → Cloudflare Workers。決め手は「主な制約」列です。
   待ち時間は CPU 時間に数えられず、広告を載せるサイトでも使えます
 - 1 回の呼び出しで秒単位の計算をする。応答は長く待たせずに返せる → Deno Deploy。決め手は「無料枠」列で、1 回が重くても回数が少なければ月の総量に収まります。
+  サービス終了の告知が「主な制約」列にあるので、終了の時期をまたいで動かすものは、ほかの分岐から選ぶことになります。
   ただし機械学習のような高 CPU 負荷とスクレイパーは、利用規定で禁じられています。ページの取得を外に任せるなら、[スクレイピング API の無料枠比較](/posts/scraping-api-free-tier/)が対象になります
 - 長い処理や大きなメモリが要る。AWS アカウントを作ってよい → AWS Lambda。決め手は「主な制約」列です。
   無料プランのアカウントには期限があるので、続けて使うなら有料プランへの切り替えが前提になります
@@ -226,7 +229,7 @@ Deno Deploy の利用規定は、会社のサイトや EC サイトを許容例�
 
 ### 1 回の呼び出しは何秒まで動かせますか？
 
-公式の上限は、Netlify の同期関数が 60 秒、Vercel の Hobby が 300 秒、AWS Lambda が 900 秒です [11][17][19]。
+公式の上限は、Netlify の同期関数が 60 秒、Vercel の Hobby が 300 秒、AWS Lambda が 1,800 秒です [11][17][19]。
 Cloudflare Workers は HTTP の実行時間に上限が無く、検証では 300 秒の待ちが通りました [2]。Deno Deploy は公式に記載が無く、検証では約 100 秒で応答が切られました [6][7][8]。
 
 ### 無料枠を超えるとどうなりますか？
@@ -236,27 +239,27 @@ Vercel の Hobby は多くの機能が 30 日たつまで使えなくなり [13]
 
 ## 出典
 
-1. [Cloudflare Docs — Workers Pricing](https://developers.cloudflare.com/workers/platform/pricing/) — 2026-11-03 確認
-2. [Cloudflare Docs — Workers Limits](https://developers.cloudflare.com/workers/platform/limits/) — 2026-11-03 確認
-3. [Cloudflare Docs — Create a Cloudflare account](https://developers.cloudflare.com/fundamentals/account/create-account/) — 2026-11-03 確認
-4. [Cloudflare Docs — Workers Infrastructure as Code](https://developers.cloudflare.com/workers/platform/infrastructure-as-code/) — 2026-11-03 確認
-5. [Cloudflare API — Upload Worker Module](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/) — 2026-11-03 確認
-6. [Deno Deploy — Pricing](https://deno.com/deploy/pricing) — 2026-11-03 確認
-7. [Deno Docs — Deploy pricing and limitations](https://docs.deno.com/deploy/pricing_and_limits/) — 2026-11-03 確認
-8. [Deno Docs — Deploy runtime](https://docs.deno.com/deploy/reference/runtime/) — 2026-11-03 確認
-9. [Deno Docs — Deploy acceptable use policy](https://docs.deno.com/deploy/acceptable_use_policy/) — 2026-11-03 確認
-10. [Vercel — Pricing](https://vercel.com/pricing) — 2026-11-03 確認
-11. [Vercel Docs — Vercel Functions Limits](https://vercel.com/docs/functions/limitations) — 2026-11-03 確認
-12. [Vercel Docs — Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) — 2026-11-28 確認
-13. [Vercel Docs — Hobby Plan](https://vercel.com/docs/plans/hobby) — 2026-11-28 確認
-14. [Netlify — Pricing](https://www.netlify.com/pricing/) — 2026-11-03 確認
-15. [Netlify Docs — Credit-based pricing plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) — 2026-11-03 確認
-16. [Netlify Docs — How credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) — 2026-11-03 確認
-17. [Netlify Docs — Functions configuration](https://docs.netlify.com/build/functions/configuration/) — 2026-11-03 確認
-18. [AWS Lambda — Pricing](https://aws.amazon.com/lambda/pricing/) — 2026-11-03 確認
-19. [AWS Lambda Developer Guide — Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) — 2026-11-03 確認
-20. [AWS — Free Tier](https://aws.amazon.com/free/) — 2026-11-03 確認
-21. [AWS — Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs/) — 2026-11-03 確認
-22. [AWS Billing User Guide — Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) — 2026-11-03 確認
-23. [AWS Price List — AWSLambda（us-east-1）](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-east-1/index.json) — 2026-11-03 確認
-24. [Vercel — Terms of Service](https://vercel.com/legal/terms) — 2026-11-28 確認
+1. [Cloudflare Docs — Workers Pricing](https://developers.cloudflare.com/workers/platform/pricing/) — 2026-12-03 確認
+2. [Cloudflare Docs — Workers Limits](https://developers.cloudflare.com/workers/platform/limits/) — 2026-12-03 確認
+3. [Cloudflare Docs — Create a Cloudflare account](https://developers.cloudflare.com/fundamentals/account/create-account/) — 2026-12-03 確認
+4. [Cloudflare Docs — Workers Infrastructure as Code](https://developers.cloudflare.com/workers/platform/infrastructure-as-code/) — 2026-12-03 確認
+5. [Cloudflare API — Upload Worker Module](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/) — 2026-12-03 確認
+6. [Deno Deploy — Pricing](https://deno.com/deploy/pricing) — 2026-12-03 確認
+7. [Deno Docs — Deploy pricing and limitations](https://docs.deno.com/deploy/pricing_and_limits/) — 2026-12-03 確認
+8. [Deno Docs — Deploy runtime](https://docs.deno.com/deploy/reference/runtime/) — 2026-12-03 確認
+9. [Deno Docs — Deploy acceptable use policy](https://docs.deno.com/deploy/acceptable_use_policy/) — 2026-12-03 確認
+10. [Vercel — Pricing](https://vercel.com/pricing) — 2026-12-03 確認
+11. [Vercel Docs — Vercel Functions Limits](https://vercel.com/docs/functions/limitations) — 2026-12-03 確認
+12. [Vercel Docs — Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) — 2026-12-03 確認
+13. [Vercel Docs — Hobby Plan](https://vercel.com/docs/plans/hobby) — 2026-12-03 確認
+14. [Netlify — Pricing](https://www.netlify.com/pricing/) — 2026-12-03 確認
+15. [Netlify Docs — Credit-based pricing plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) — 2026-12-03 確認
+16. [Netlify Docs — How credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) — 2026-12-03 確認
+17. [Netlify Docs — Functions configuration](https://docs.netlify.com/build/functions/configuration/) — 2026-12-03 確認
+18. [AWS Lambda — Pricing](https://aws.amazon.com/lambda/pricing/) — 2026-12-03 確認
+19. [AWS Lambda Developer Guide — Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) — 2026-12-03 確認
+20. [AWS — Free Tier](https://aws.amazon.com/free/) — 2026-12-03 確認
+21. [AWS — Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs/) — 2026-12-03 確認
+22. [AWS Billing User Guide — Choosing a plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) — 2026-12-03 確認
+23. [AWS Price List — AWSLambda（us-east-1）](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-east-1/index.json) — 2026-12-03 確認
+24. [Vercel — Terms of Service](https://vercel.com/legal/terms) — 2026-12-03 確認

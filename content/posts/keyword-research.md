@@ -1,7 +1,7 @@
 +++
 title = 'キーワード調査ツール 6 つの比較: AI が月間検索数に届く API・MCP と無料枠'
 date = '2026-11-14T15:21:00+09:00'
-lastmod = '2026-11-14'
+lastmod = '2026-12-03'
 draft = false
 summary = 'seodata.dev・DataForSEO・ラッコキーワード・Semrush・Ahrefs・Google キーワードプランナーを、AI が API や MCP で月間検索数を取れるか、無料でどこまで見えるか、最小の有料額はいくらかで比較。アカウントなしで REST と MCP が動くのは seodata.dev、カード登録なしの試用クレジットで関連語まで取れるのは DataForSEO で、ラッコキーワードのフリーは月間検索数が見えない。'
 categories = ['developer-tools']
@@ -39,7 +39,7 @@ tags = ['keyword-research', 'dataforseo', 'seodata-dev', 'rakko-keyword', 'semru
 
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [seodata.dev](#seodatadev) | 無料。Unlimited は USD 4.99/月（回数の上限なし。DB に無い語の取得は 1 日の上限あり） | アカウントなしで 1 日 20 回。無料アカウントは 1 日 50 回・月 500 回 | 1 回 = 1 か国の 1 語（一括は 25 語まで）。返すのは検索数・CPC・競合性・類似語。運営元の会社名が規約に無い | アカウントなしで REST とリモート MCP が動く。無料アカウントはメールと 6 桁のコードで、カード不要 | {{< verified run >}} | [8][9][10][11] |
+| [seodata.dev](#seodatadev) | 無料。Unlimited は USD 6.99/月（回数の上限なし。DB に無い語の取得は 1 日の上限あり） | アカウントなしで 1 日 20 回。無料アカウントは 1 日 50 回・月 500 回 | 1 回 = 1 か国の 1 語（一括は 25 語まで）。返すのは検索数・CPC・競合性・類似語。運営元の会社名が規約に無い | アカウントなしで REST とリモート MCP が動く。無料アカウントはメールと 6 桁のコードで、カード不要 | {{< verified run >}} | [8][9][10][11] |
 | [DataForSEO](#dataforseo) | 従量。Google Ads の検索数は 1 task（1,000 語まで）あたり Live USD 0.09 / Standard USD 0.06。最低入金 USD 50 | 登録時に USD 1 の試用クレジット（一回きり・期限なし） | 課金は語数ではなく task 単位。Live は 12 リクエスト/分。MCP の既定の応答には消費額が出ない | アカウントと電話番号（SMS）の確認。カード不要。MCP はリモートとローカル（npx）の 2 経路 | {{< verified run >}} | [1][2][3][4][5][6][7] |
 | [ラッコキーワード](#ラッコキーワード) | 月払いでエントリー 1,320 円 / ライト 1,980 円 / スタンダード 4,950 円 | フリーは週 50 クレジット（月曜 0 時に戻る） | フリーは月間検索数が見えない。MCP はエントリー以上で、AI 経由の消費は 10 倍 / 5 倍 / 1.5 倍。API はスタンダードのみ | アカウントのみ。おためし期間は無く、途中解約の返金も無い | {{< verified run >}} | [12][13] |
 | [Semrush](#semrush) | SEO USD 139/月から | Free は 1 日 10 レポート（カード不要） | MCP は有料の対象プランだけで、Free では使えない。API は Advanced の API units package | アカウントのみ。有料プランには 7 日間のトライアル | {{< verified spec >}} | [14][15] |
@@ -85,7 +85,7 @@ AI エージェントから呼ぶ前提で作られた、月間検索数のデ�
 向かない: 運営元の会社名が分かるサービスだけを使いたい。入札額の目安や月ごとの推移まで欲しい
 {{< /fit >}}
 
-- **料金体系**: Unlimited は Polar 経由のカード払いで、月ごとの契約です。データベースにまだ無い語の取得には 1 日あたりの上限（fair use）があり、超えると翌日の 0 時（UTC）まで 429 が返ると書かれています [9][11]
+- **料金体系**: Unlimited は Polar 経由のカード払いで、月払いと年払いがあります [8]。データベースにまだ無い語の取得には 1 日あたりの上限（fair use）があり、超えると翌日の 0 時（UTC）まで 429 が返ると書かれています [9][11]
 - **制約**: 対応する国は 50 以上で、日本（`jp`）を含みます。検索結果・被リンク・難易度・トレンドは「Coming soon」です [9]。
   データ元として、トップページは Google Ads のデータ・DataForSEO・SerpApi を挙げています [8]。
   規約・プライバシーポリシー・フッターのどこにも運営元の会社名と所在地は無く、連絡先はメールアドレスだけです [11][19]。
@@ -190,7 +190,7 @@ MCP は有料プランの機能で、料金ページと AI 連携ガイドが、
 向かない: 月間検索数の下調べだけを、低い月額で AI に任せたい
 {{< /fit >}}
 
-- **料金体系**: 有料プランは SEO・Starter・Pro+ の 3 段と、個別見積りの Advanced です。年払いの月換算は月払いより低くなります [14]
+- **料金体系**: 有料プランは SEO・Starter・Pro+・Advanced の 4 段です。年払いの月換算は月払いより低くなります [14]
 - **制約**: MCP の FAQ は、対象を有料の Semrush One・SEO Classic・Trends API の契約とし、無料では使えないと書いています。料金ページのプランの一覧で「MCP access」があるのは Starter からで、最小の SEO の一覧にはありません [14][15]
 - **前提条件**: 表の「前提条件」列のとおりです [14]
 - **検証した内容**: 公式の料金ページと MCP のページの FAQ を確認しました。アカウントは作っておらず、Free の画面も実行していません
@@ -269,22 +269,22 @@ Google キーワードプランナーは支払い情報の登録が要ります 
 
 ## 出典
 
-1. [DataForSEO — Google Ads API Pricing](https://dataforseo.com/pricing/keywords-data/google-ads) — 2026-11-14 確認
-2. [DataForSEO — Keyword Planner API](https://dataforseo.com/keyword-planner-api) — 2026-11-14 確認
-3. [DataForSEO Help Center — How does your free unlimited trial work?](https://dataforseo.com/help-center/how-does-your-free-unlimited-trial-work) — 2026-11-14 確認
-4. [DataForSEO Help Center — Minimum payment](https://dataforseo.com/help-center/minimum-payment) — 2026-11-14 確認
-5. [DataForSEO Docs — Google Ads Search Volume (Live)](https://docs.dataforseo.com/v3/keywords_data/google_ads/search_volume/live/) — 2026-11-14 確認
-6. [DataForSEO — Model Context Protocol](https://dataforseo.com/model-context-protocol) — 2026-11-14 確認
-7. [DataForSEO MCP Server（GitHub の README）](https://github.com/dataforseo/mcp-server-typescript) — 2026-11-14 確認
-8. [seodata.dev Pricing](https://www.seodata.dev/pricing) — 2026-11-14 確認
-9. [seodata.dev — llms.txt（API の説明）](https://www.seodata.dev/llms.txt) — 2026-11-14 確認
-10. [seodata.dev — MCP](https://www.seodata.dev/mcp) — 2026-11-14 確認
-11. [seodata.dev — Terms of service](https://www.seodata.dev/terms) — 2026-11-14 確認
-12. [ラッコキーワード — 料金プラン](https://rakkokeyword.com/pricing) — 2026-11-14 確認
-13. [ラッコキーワード — AI 連携ガイド](https://rakkokeyword.com/knowledge/9777/) — 2026-11-14 確認
-14. [Semrush Pricing](https://www.semrush.com/pricing/seo-ai-search/) — 2026-11-14 確認
-15. [Semrush MCP](https://www.semrush.com/mcp/) — 2026-11-14 確認
-16. [Ahrefs — Plans & Pricing](https://ahrefs.com/pricing) — 2026-11-14 確認
-17. [Google 広告 ヘルプ — キーワード プランナーを使う](https://support.google.com/google-ads/answer/7337243?hl=ja) — 2026-11-14 確認
-18. [Google Ads API — Access levels](https://developers.google.com/google-ads/api/docs/api-policy/access-levels) — 2026-11-14 確認
-19. [seodata.dev — Privacy policy](https://www.seodata.dev/privacy) — 2026-11-14 確認
+1. [DataForSEO — Google Ads API Pricing](https://dataforseo.com/pricing/keywords-data/google-ads) — 2026-12-03 確認
+2. [DataForSEO — Keyword Planner API](https://dataforseo.com/keyword-planner-api) — 2026-12-03 確認
+3. [DataForSEO Help Center — How does your free unlimited trial work?](https://dataforseo.com/help-center/how-does-your-free-unlimited-trial-work) — 2026-12-03 確認
+4. [DataForSEO Help Center — Minimum payment](https://dataforseo.com/help-center/minimum-payment) — 2026-12-03 確認
+5. [DataForSEO Docs — Google Ads Search Volume (Live)](https://docs.dataforseo.com/v3/keywords_data/google_ads/search_volume/live/) — 2026-12-03 確認
+6. [DataForSEO — Model Context Protocol](https://dataforseo.com/model-context-protocol) — 2026-12-03 確認
+7. [DataForSEO MCP Server（GitHub の README）](https://github.com/dataforseo/mcp-server-typescript) — 2026-12-03 確認
+8. [seodata.dev Pricing](https://www.seodata.dev/pricing) — 2026-12-03 確認
+9. [seodata.dev — llms.txt（API の説明）](https://www.seodata.dev/llms.txt) — 2026-12-03 確認
+10. [seodata.dev — MCP](https://www.seodata.dev/mcp) — 2026-12-03 確認
+11. [seodata.dev — Terms of service](https://www.seodata.dev/terms) — 2026-12-03 確認
+12. [ラッコキーワード — 料金プラン](https://rakkokeyword.com/pricing) — 2026-12-03 確認
+13. [ラッコキーワード — AI 連携ガイド](https://rakkokeyword.com/knowledge/9777/) — 2026-12-03 確認
+14. [Semrush Pricing](https://www.semrush.com/pricing/seo-ai-search/) — 2026-12-03 確認
+15. [Semrush MCP](https://www.semrush.com/mcp/) — 2026-12-03 確認
+16. [Ahrefs — Plans & Pricing](https://ahrefs.com/pricing) — 2026-12-03 確認
+17. [Google 広告 ヘルプ — キーワード プランナーを使う](https://support.google.com/google-ads/answer/7337243?hl=ja) — 2026-12-03 確認
+18. [Google Ads API — Access levels](https://developers.google.com/google-ads/api/docs/api-policy/access-levels) — 2026-12-03 確認
+19. [seodata.dev — Privacy policy](https://www.seodata.dev/privacy) — 2026-12-03 確認

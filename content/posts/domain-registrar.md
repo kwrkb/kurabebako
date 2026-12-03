@@ -1,7 +1,7 @@
 +++
 title = 'ドメインレジストラ 6 社を比較: 取得費と更新費の差・Whois 代行・API で空き確認と取得ができるかで選ぶ'
 date = '2026-11-03T13:32:45+09:00'
-lastmod = '2026-11-23'
+lastmod = '2026-12-03'
 draft = false
 summary = 'ドメインを取得する窓口（レジストラ）を、スタードメイン・Cloudflare Registrar・XServer ドメイン・ムームードメイン・お名前.com・Porkbun の 6 社で比較。.com と .jp の取得費と 2 年目以降の更新費、Whois 代行の費用、API や CLI・MCP で空き確認と取得ができるかを並べる。スタードメインは Star8 CLI で保有ドメインの参照を、Cloudflare は API で空き確認と価格の取得を、Porkbun は購入の権限が無い API キーで空き確認から DNS レコードの作成と削除までを、ムームードメインは公式 MCP で空き確認と .com の見積までを実行して確認した。'
 categories = ['hosting']
@@ -35,7 +35,7 @@ AI にドメインの空き確認から取得、DNS の設定まで任せたい�
 
 ## 比較表
 
-2026-11-03 時点（スタードメインと XServer ドメインの料金は 2026-11-23 時点、Porkbun は 2026-11-06 時点、ムームードメインと、お名前.com の料金は 2026-11-10 時点）の公式情報に基づきます。出典は末尾の番号に対応しています。
+2026-11-03 時点（スタードメインと XServer ドメインの料金は 2026-11-23 時点、Porkbun は 2026-11-06 時点、ムームードメインと、お名前.com の料金は 2026-12-03 時点）の公式情報に基づきます。出典は末尾の番号に対応しています。
 料金は .com を基準に、取得費と 2 年目以降の更新費を税込で並べ、.jp は国内 4 社だけ併記しています。
 Cloudflare Registrar と Porkbun は USD 表示のままです。対象名を押すと、その対象の詳細に移ります。
 
@@ -44,12 +44,12 @@ Cloudflare Registrar と Porkbun は USD 表示のままです。対象名を押
 | [スタードメイン](#スタードメイン) | .com 取得 980 円 → 更新 2,047 円（2026-12-18 以降の請求分は 2,170 円）。.jp 取得 1,900 円 → 更新 3,201 円。移管は 1 年の更新込みで更新費と同額 | Whois 情報公開代行が無料。初年度だけ安い TLD が多い | Web の検索結果に出るのは 1 年目の価格だけ。空き確認と価格確認の API にも注文の権限が要る | Star8 アカウントと契約。API キーは契約後に発行。注文の権限は前払い残高と Whois 初期値の登録が条件 | {{< verified run >}} | [1][2][3][4][5][26] |
 | [Cloudflare Registrar](#cloudflare-registrar) | .com 取得 USD 11.17 → 更新 USD 11.17（API の実測。レジストリと ICANN の料金に上乗せなし） | WHOIS の非公開が無料。DNS は Cloudflare の無料プランで提供 | .jp は非対応。API は beta で、更新・移管・連絡先の変更は未対応。登録中は他社のネームサーバーに変えられない | Cloudflare アカウント。Registrar の読み取り権限のトークンで検索と空き確認まで。登録は支払い方法の登録が要る | {{< verified run >}} | [6][7][8][9][10][23] |
 | [XServer ドメイン](#xserver-ドメイン) | .com 取得 1,721 円 → 更新 1,750 円。.jp 取得 1,980 円 → 更新 3,102 円。はじめての方は 1 個目の取得が 0 円 | はじめての方の取得 0 円（.com や .jp など対象 TLD から 1 個）。Whois 代行は標準で付く | 0 円は過去の契約や永久無料特典の利用があると対象外。検索結果に取得費と更新費が並ぶ。空き確認の API にも注文の権限が要る | XServer アカウントと契約。API キーは契約後に発行。API で 0 円を使うにはカードの登録が要る | {{< verified spec >}} | [11][12][13][14][15] |
-| [ムームードメイン](#ムームードメイン) | .com 取得 947 円 → 更新 2,181 円。.jp 取得 1,249 円 → 更新 4,221 円（サービス維持調整費込み） | 公式 MCP サーバーの利用は無料。対象オプションの同時契約で対象ドメインの取得・更新が無料 | 料金ページと Web の検索結果は、既定の表示がサービス維持調整費抜き。検索結果は 1 年目の価格だけ。.jp は MCP で見積と購入に進めない。ムームーメールとムームーサーバーの新規申し込みは停止中 | ムームー ID。MCP は OAuth でアカウントだけで接続でき、カード未登録でも見積まで通る。購入だけ登録済みのカードに課金 | {{< verified run >}} | [16][17][18] |
+| [ムームードメイン](#ムームードメイン) | .com 取得 948 円 → 更新 2,185 円。.jp 取得 973 円 → 更新 4,229 円（サービス維持調整費込み） | 公式 MCP サーバーの利用は無料。対象オプションの同時契約で対象ドメインの取得・更新が無料 | 料金ページと Web の検索結果は、既定の表示がサービス維持調整費抜き。検索結果は 1 年目の価格だけ。.jp は MCP で見積と購入に進めない。ムームーメールとムームーサーバーの新規申し込みは停止中 | ムームー ID。MCP は OAuth でアカウントだけで接続でき、カード未登録でも見積まで通る。購入だけ登録済みのカードに課金 | {{< verified run >}} | [16][17][18] |
 | [お名前.com](#お名前com) | .com 取得 1 円 → 更新 1,615 円〜。.jp 取得 1 円 → 更新 3,879 円〜（サービス維持調整費込み）。1 円は 1 人 1 個で、2 個目以降は 750 円（注記の税込額） | 新規取得と同時に申し込めば Whois 情報公開代行が無料 | 後から付ける Whois 情報公開代行は年額。更新費は登録時期で変わり「〜」表記。個人向けの API は無い | お名前 ID。API は販売パートナー（リセラー）向けのみ | {{< verified spec >}} | [19][20] |
-| [Porkbun](#porkbun) | .com 取得 USD 11.81 → 更新 USD 11.81。移管も同額 | WHOIS privacy が無料 | .jp は非対応。API からの購入は前払いクレジットで、月の購入上限（アカウント単位）が既定で USD 100 | アカウント。API キーは権限別で、購入の権限が無い鍵でも料金・空き確認・DNS の操作まで通る。注文系はメールと電話の確認が要る | {{< verified run >}} | [21][22][24] |
+| [Porkbun](#porkbun) | .com 取得 USD 11.81 → 更新 USD 11.81。移管も同額 | WHOIS privacy が無料 | .jp は非対応。API からの購入は前払いクレジットが既定で（USDC とカードの直接払いもあり）、月の購入上限（アカウント単位）は既定で USD 100 | アカウント。API キーは権限別で、購入の権限が無い鍵でも料金・空き確認・DNS の操作まで通る。注文系はメールと電話の確認が要る | {{< verified run >}} | [21][22][24] |
 
 {{< bars unit="円/年" caption="『.com』の 2 年目以降の更新費（税込。国内 4 社。スタードメインは 2026-12-18 以降の請求分から改定されるため、改定前と改定後の 2 本を並べています。ムームードメインとお名前.com はサービス維持調整費込みで、お名前.com は下限の値。Cloudflare Registrar と Porkbun は USD のため表のみ）" >}}
-ムームードメイン: 2181
+ムームードメイン: 2185
 スタードメイン（12-18 以降の請求分）: 2170
 スタードメイン（12-17 までの請求分）: 2047
 XServer ドメイン: 1750
@@ -234,7 +234,7 @@ GMO インターネットのドメイン取得サービスで、国内レジス�
 
 - **料金体系**: 料金ページは ICANN などの手数料を含んだ USD の価格で、.com は取得・更新・移管が同額です。初年度だけ安い TLD には「1st Yr Sale!」の印が付きます。.jp は扱わず、.jp.net と .jpn.com は別の TLD として載っています [21]。
   料金の API は認証なしで呼べ、料金ページと同じ値を返しました [24]
-- **制約**: 空き確認の API は 1 回に送れる件数と、単体・一括それぞれの頻度に上限があります。購入の API は前払いクレジットから支払い、アカウントごとの月の購入上限と 1 注文の上限が既定で決まっています [22]。
+- **制約**: 空き確認の API は 1 回に送れる件数と、単体・一括それぞれの頻度に上限があります。購入の API は前払いクレジットからの支払いが既定で、USDC かカードで直接払う指定もできます。アカウントごとの月の購入上限と 1 注文の上限が既定で決まっています [22]。
   一括の空き確認に .jp を混ぜると、その 1 件だけが `invalid` に `INVALID_TLD` で入り、残りの名前には答えが返りました。
   DNS の書き込みは、ネームサーバーが Porkbun 以外を向いていても成功扱いで保存され、外からの名前解決には効かないことを `warnings` で知らせる仕様です [25]
 - **前提条件**: API キーは読み取り・購入・ドメイン管理・DNS などの権限別に発行し、管理画面には「読み取り専用」と「購入以外を管理」のプリセットがあります。鍵に付いた権限は `/ping` の `scopes` で確かめられます [24]。
@@ -288,29 +288,29 @@ muumuu-domain: 公式のリモート MCP がアカウントだけで接続でき
 
 ## 出典
 
-1. [スタードメイン — 料金一覧](https://www.star-domain.jp/price/) — 2026-11-23 確認
-2. [スタードメイン — 「Star8 MCP Server」「Star8 CLI」が『スタードメイン』に対応](https://www.star-domain.jp/news/news_detail.php?view_id=14407) — 2026-11-03 確認
-3. [スタードメイン — Star8 API マニュアル](https://www.star-domain.jp/support/manual/man_tool_api.php) — 2026-11-03 確認
-4. [Star8 CLI — ドメイン管理リファレンス](https://developer.star.ne.jp/cli/domain/) — 2026-11-03 確認
-5. [スタードメイン — サービストップ](https://www.star-domain.jp/) — 2026-11-03 確認
-6. [Cloudflare Docs — Registrar FAQ](https://developers.cloudflare.com/registrar/faq/) — 2026-11-03 確認
-7. [Cloudflare — TLD Policies](https://www.cloudflare.com/tld-policies/) — 2026-11-03 確認
-8. [Cloudflare Docs — Registrar API](https://developers.cloudflare.com/registrar/registrar-api/) — 2026-11-03 確認
-9. [Cloudflare API — Registrar: Domain Check](https://developers.cloudflare.com/api/resources/registrar/methods/check/) — 2026-11-03 確認
-10. [Cloudflare — Registrar 製品ページ](https://www.cloudflare.com/products/registrar/) — 2026-11-03 確認
-11. [XServer ドメイン — 料金](https://www.xdomain.ne.jp/domain/price.php) — 2026-11-23 確認
-12. [XServer ドメイン — サービストップ](https://www.xdomain.ne.jp/) — 2026-11-03 確認
-13. [Xserver Developer — API リファレンス ドメイン管理](https://developer.xserver.ne.jp/api/domain/) — 2026-11-03 確認
-14. [XServer ドメイン — XServer MCP Server](https://www.xdomain.ne.jp/manual/man_tool_mcp.php) — 2026-11-03 確認
-15. [XServer ドメイン — XServer API](https://www.xdomain.ne.jp/manual/man_tool_api.php) — 2026-11-03 確認
-16. [ムームードメイン — ドメイン料金一覧](https://muumuu-domain.com/domain/price) — 2026-11-10 確認
-17. [GMO ペパボ — muumuu-domain-mcp（公式リモート MCP サーバーの README）](https://github.com/pepabo/muumuu-domain-mcp) — 2026-11-10 確認
-18. [ムームードメイン — 【一部再開】【重要】新規お申し込み受付の一時停止について](https://muumuu-domain.com/information/news/5944) — 2026-11-10 確認
-19. [お名前.com — ドメイン料金一覧](https://www.onamae.com/service/d-price/) — 2026-11-10 確認
-20. [お名前.com — Whois 情報公開代行](https://www.onamae.com/service/d-regist/option.html) — 2026-11-03 確認
-21. [Porkbun — Domain Pricing](https://porkbun.com/products/domains) — 2026-11-06 確認
-22. [Porkbun — Domain API（llms/domain）](https://porkbun.com/llms/domain) — 2026-11-06 確認
-23. [Cloudflare Docs — Register a domain](https://developers.cloudflare.com/registrar/get-started/register-domain/) — 2026-11-03 確認
-24. [Porkbun — API v3 リファレンス（llms-full.txt）](https://porkbun.com/llms-full.txt) — 2026-11-06 確認
-25. [Porkbun — DNS API（llms/dns）](https://porkbun.com/llms/dns) — 2026-11-06 確認
-26. [スタードメイン — 【重要】一部ドメインの更新料金・移管料金の改定について](https://www.star-domain.jp/news/news_detail.php?view_id=14490) — 2026-11-23 確認
+1. [スタードメイン — 料金一覧](https://www.star-domain.jp/price/) — 2026-12-03 確認
+2. [スタードメイン — 「Star8 MCP Server」「Star8 CLI」が『スタードメイン』に対応](https://www.star-domain.jp/news/news_detail.php?view_id=14407) — 2026-12-03 確認
+3. [スタードメイン — Star8 API マニュアル](https://www.star-domain.jp/support/manual/man_tool_api.php) — 2026-12-03 確認
+4. [Star8 CLI — ドメイン管理リファレンス](https://developer.star.ne.jp/cli/domain/) — 2026-12-03 確認
+5. [スタードメイン — サービストップ](https://www.star-domain.jp/) — 2026-12-03 確認
+6. [Cloudflare Docs — Registrar FAQ](https://developers.cloudflare.com/registrar/faq/) — 2026-12-03 確認
+7. [Cloudflare — TLD Policies](https://www.cloudflare.com/tld-policies/) — 2026-12-03 確認
+8. [Cloudflare Docs — Registrar API](https://developers.cloudflare.com/registrar/registrar-api/) — 2026-12-03 確認
+9. [Cloudflare API — Registrar: Domain Check](https://developers.cloudflare.com/api/resources/registrar/methods/check/) — 2026-12-03 確認
+10. [Cloudflare — Registrar 製品ページ](https://www.cloudflare.com/domains/) — 2026-12-03 確認
+11. [XServer ドメイン — 料金](https://www.xdomain.ne.jp/domain/price.php) — 2026-12-03 確認
+12. [XServer ドメイン — サービストップ](https://www.xdomain.ne.jp/) — 2026-12-03 確認
+13. [Xserver Developer — API リファレンス ドメイン管理](https://developer.xserver.ne.jp/api/domain/) — 2026-12-03 確認
+14. [XServer ドメイン — XServer MCP Server](https://www.xdomain.ne.jp/manual/man_tool_mcp.php) — 2026-12-03 確認
+15. [XServer ドメイン — XServer API](https://www.xdomain.ne.jp/manual/man_tool_api.php) — 2026-12-03 確認
+16. [ムームードメイン — ドメイン料金一覧](https://muumuu-domain.com/domain/price) — 2026-12-03 確認
+17. [GMO ペパボ — muumuu-domain-mcp（公式リモート MCP サーバーの README）](https://github.com/pepabo/muumuu-domain-mcp) — 2026-12-03 確認
+18. [ムームードメイン — 【一部再開】【重要】新規お申し込み受付の一時停止について](https://muumuu-domain.com/information/news/5944) — 2026-12-03 確認
+19. [お名前.com — ドメイン料金一覧](https://www.onamae.com/service/d-price/) — 2026-12-03 確認
+20. [お名前.com — Whois 情報公開代行](https://www.onamae.com/service/d-regist/option.html) — 2026-12-03 確認
+21. [Porkbun — Domain Pricing](https://porkbun.com/products/domains) — 2026-12-03 確認
+22. [Porkbun — Domain API（llms/domain）](https://porkbun.com/llms/domain) — 2026-12-03 確認
+23. [Cloudflare Docs — Register a domain](https://developers.cloudflare.com/registrar/get-started/register-domain/) — 2026-12-03 確認
+24. [Porkbun — API v3 リファレンス（llms-full.txt）](https://porkbun.com/llms-full.txt) — 2026-12-03 確認
+25. [Porkbun — DNS API（llms/dns）](https://porkbun.com/llms/dns) — 2026-12-03 確認
+26. [スタードメイン — 【重要】一部ドメインの更新料金・移管料金の改定について](https://www.star-domain.jp/news/news_detail.php?view_id=14490) — 2026-12-03 確認

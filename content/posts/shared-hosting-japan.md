@@ -1,7 +1,7 @@
 +++
 title = '国内の共用レンタルサーバー 5 社比較: AI に任せられる範囲と、自分でする準備'
 date = '2026-09-05T00:35:00+09:00'
-lastmod = '2026-11-15'
+lastmod = '2026-12-03'
 draft = false
 summary = 'エックスサーバー・ロリポップ!・さくらのレンタルサーバ・ConoHa WING・mixhost の標準クラスのプランを、「最初に自分ですること」「AI に任せられた範囲」「自分の操作が残るところ」の順で比較。アカウントと API キーを用意すればサーバー設定のほぼ全部を AI に任せられるのはエックスサーバーで、無料お試し中に作成から削除まで通した。'
 categories = ['hosting']
@@ -171,7 +171,7 @@ MySQL・cron・FTP は「近日公開」で、当面は自分の操作が残り�
 {{< /fit >}}
 
 - **料金体系**: WINGパックは 3〜36 か月の一括前払いで、価格は 2026-11-10 の確認時点のものです。料金ページは契約期間ごとに、通常料金からの割引率を表示しています [22]。
-  2026-11-05 16:00 まで実施していたスタート応援キャンペーン（ベーシックの 12 か月以上の新規申込みと、通常料金から WINGパックへのプラン変更が対象）は終了しています。
+  スタート応援キャンペーン（ベーシックの 12 か月以上の新規申込みと、通常料金から WINGパックへのプラン変更が対象）は終了しています。
   キャンペーンの価格は申込み時にだけ適用される方式でした。税込の端数処理で表示価格と請求金額に差が出る場合があります [22][31]
 - **制約**: 新規申込みの受付は、2026-10-24 13:40 に止まり、2026-11-13 16:00 に再開した後、2026-11-14 16:55 から緊急メンテナンスのため再び一時停止しています。終了日時は未定です [32][34][38]。
   契約中のサービスへの影響は、11-14 のお知らせに記載がありません [38]。
@@ -266,41 +266,41 @@ mixhost の表示価格は初回のみで、通常料金で自動更新されま
 
 ## 出典
 
-1. [エックスサーバー 料金](https://www.xserver.ne.jp/price/) — 2026-11-10 確認
-2. [エックスサーバー マニュアル — 無料お試し期間について](https://www.xserver.ne.jp/manual/man_order_free_trial.php) — 2026-11-03 確認
-3. [エックスサーバー FAQ — お試し期間の詳細について教えてください](https://www.xserver.ne.jp/support/faq/contract_new_trial_detail.php) — 2026-11-03 確認
-4. [エックスサーバー FAQ — お試し期間の申込みから本運用開始までの流れ](https://www.xserver.ne.jp/support/faq/contract_new_flow.php) — 2026-11-03 確認
-5. [エックスサーバー マニュアル — XServer API](https://www.xserver.ne.jp/manual/man_tool_api.php) — 2026-11-03 確認
-6. [XServer API リファレンス（サーバー）](https://developer.xserver.ne.jp/api/server/) — 2026-11-03 確認
-7. [エックスサーバー マニュアル — XServer CLI](https://www.xserver.ne.jp/manual/man_tool_cli.php) — 2026-11-03 確認
-8. [XServer CLI リファレンス](https://developer.xserver.ne.jp/cli/server/) — 2026-11-03 確認
-9. [エックスサーバー マニュアル — XServer MCP サーバー](https://www.xserver.ne.jp/manual/man_tool_mcp.php) — 2026-11-03 確認
-10. [ロリポップ! ご利用料金](https://lolipop.jp/pricing/) — 2026-11-03 確認
-11. [ロリポップ! MCP サーバー・公開 API](https://lolipop.jp/rentalserver/developers/) — 2026-11-03 確認
-12. [ロリポップ! 公開 API ドキュメント](https://lolipop.jp/developers/rentalserver/api/) — 2026-11-03 確認
-13. [ロリポップ! MCP 利用ガイド](https://lolipop.jp/developers/rentalserver/mcp/) — 2026-11-03 確認
-14. [ロリポップ! お知らせ — MCP サーバーと公開 API の提供開始](https://lolipop.jp/info/news/8160/) — 2026-11-03 確認
-15. [ロリポップ! ヘルプ — お試し期間について教えてください](https://support.lolipop.jp/hc/ja/articles/360048376274) — 2026-11-03 確認
-16. [ロリポップ! AI エージェント Skills](https://lolipop.jp/ai/skills/) — 2026-11-03 確認
-17. [ロリポップ! SSH による暗号化通信](https://lolipop.jp/service/specs/ssh/) — 2026-11-03 確認
-18. [さくらのレンタルサーバ 料金プラン](https://rs.sakura.ad.jp/plan/) — 2026-11-03 確認
-19. [さくらのサポート情報 — 基本仕様を知りたい（さくらのレンタルサーバ）](https://help.sakura.ad.jp/rs/2251/) — 2026-11-03 確認
-20. [さくらのレンタルサーバ ご利用の流れ](https://rs.sakura.ad.jp/support/flow/) — 2026-11-03 確認
-21. [さくらの VPS マニュアル — API](https://manual.sakura.ad.jp/vps/api/index.html) — 2026-11-03 確認
-22. [ConoHa WING 料金](https://www.conoha.jp/pricing/) — 2026-11-10 確認
-23. [ConoHa WING 機能一覧](https://www.conoha.jp/function/) — 2026-11-03 確認
-24. [ConoHa WING サイト公開スキル](https://www.conoha.jp/function/skills/) — 2026-11-03 確認
-25. [mixhost レンタルサーバー（料金表）](https://mixhost.jp/) — 2026-11-03 確認
-26. [mixhost ヘルプ — 返金保証制度について](https://help.mixhost.jp/hc/ja/articles/360035781732) — 2026-11-03 確認
-27. [mixhost ヘルプ — サーバー関連の仕様一覧](https://help.mixhost.jp/hc/ja/articles/115003742272) — 2026-11-03 確認
-28. [mixhost ヘルプ — SSH のご利用方法](https://help.mixhost.jp/hc/ja/articles/115003742132) — 2026-11-03 確認
-29. [mixhost ヘルプ — inode 数の確認方法](https://help.mixhost.jp/articles/17959621029273) — 2026-11-03 確認
-30. [エックスサーバー 最大30%オフキャンペーン](https://www.xserver.ne.jp/campaign/campaign_261005.php) — 2026-11-10 確認
-31. [ConoHa WING スタート応援キャンペーン](https://www.conoha.jp/wing/campaign/special/) — 2026-11-10 確認
-32. [ConoHa WING お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ](https://www.conoha.jp/wing/news/?ap=2015054918) — 2026-11-10 確認
-33. [ロリポップ! お知らせ — 新規お申し込み受付および一部機能の一時停止について](https://lolipop.jp/info/news/8246/) — 2026-11-03 確認
-34. [ConoHa お知らせ — セキュリティ点検・予防措置の実施と、新規お申し込み受付再開のお知らせ](https://www.conoha.jp/news/?ap=2015055009) — 2026-11-15 確認
-35. [ConoHa WING サポート — サーバーマイグレーションについて](https://support.conoha.jp/w/servermigration/) — 2026-11-14 確認
-36. [ConoHa WING サポート — データベースマイグレーションについて](https://support.conoha.jp/w/databasemigration/) — 2026-11-14 確認
-37. [ConoHa WING サポート — WordPressかんたん移行を利用する](https://support.conoha.jp/w/wpmigration/) — 2026-11-14 確認
-38. [ConoHa お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ（2026-11-14）](https://www.conoha.jp/news/?ap=2015055013) — 2026-11-15 確認
+1. [エックスサーバー 料金](https://www.xserver.ne.jp/price/) — 2026-12-03 確認
+2. [エックスサーバー マニュアル — 無料お試し期間について](https://www.xserver.ne.jp/manual/man_order_free_trial.php) — 2026-12-03 確認
+3. [エックスサーバー FAQ — お試し期間の詳細について教えてください](https://www.xserver.ne.jp/support/faq/contract_new_trial_detail.php) — 2026-12-03 確認
+4. [エックスサーバー FAQ — お試し期間の申込みから本運用開始までの流れ](https://www.xserver.ne.jp/support/faq/contract_new_flow.php) — 2026-12-03 確認
+5. [エックスサーバー マニュアル — XServer API](https://www.xserver.ne.jp/manual/man_tool_api.php) — 2026-12-03 確認
+6. [XServer API リファレンス（サーバー）](https://developer.xserver.ne.jp/api/server/) — 2026-12-03 確認
+7. [エックスサーバー マニュアル — XServer CLI](https://www.xserver.ne.jp/manual/man_tool_cli.php) — 2026-12-03 確認
+8. [XServer CLI リファレンス](https://developer.xserver.ne.jp/cli/server/) — 2026-12-03 確認
+9. [エックスサーバー マニュアル — XServer MCP サーバー](https://www.xserver.ne.jp/manual/man_tool_mcp.php) — 2026-12-03 確認
+10. [ロリポップ! ご利用料金](https://lolipop.jp/pricing/) — 2026-12-03 確認
+11. [ロリポップ! MCP サーバー・公開 API](https://lolipop.jp/rentalserver/developers/) — 2026-12-03 確認
+12. [ロリポップ! 公開 API ドキュメント](https://lolipop.jp/developers/rentalserver/api/) — 2026-12-03 確認
+13. [ロリポップ! MCP 利用ガイド](https://lolipop.jp/developers/rentalserver/mcp/) — 2026-12-03 確認
+14. [ロリポップ! お知らせ — MCP サーバーと公開 API の提供開始](https://lolipop.jp/info/news/8160/) — 2026-12-03 確認
+15. [ロリポップ! ヘルプ — お試し期間について教えてください](https://support.lolipop.jp/hc/ja/articles/360048376274) — 2026-12-03 確認
+16. [ロリポップ! AI エージェント Skills](https://lolipop.jp/ai/skills/) — 2026-12-03 確認
+17. [ロリポップ! SSH による暗号化通信](https://lolipop.jp/service/specs/ssh/) — 2026-12-03 確認
+18. [さくらのレンタルサーバ 料金プラン](https://rs.sakura.ad.jp/plan/) — 2026-12-03 確認
+19. [さくらのサポート情報 — 基本仕様を知りたい（さくらのレンタルサーバ）](https://help.sakura.ad.jp/rs/2251/) — 2026-12-03 確認
+20. [さくらのレンタルサーバ ご利用の流れ](https://rs.sakura.ad.jp/support/flow/) — 2026-12-03 確認
+21. [さくらの VPS マニュアル — API](https://manual.sakura.ad.jp/vps/api/index.html) — 2026-12-03 確認
+22. [ConoHa WING 料金](https://www.conoha.jp/pricing/) — 2026-12-03 確認
+23. [ConoHa WING 機能一覧](https://www.conoha.jp/function/) — 2026-12-03 確認
+24. [ConoHa WING サイト公開スキル](https://www.conoha.jp/function/skills/) — 2026-12-03 確認
+25. [mixhost レンタルサーバー（料金表）](https://mixhost.jp/) — 2026-12-03 確認
+26. [mixhost ヘルプ — 返金保証制度について](https://help.mixhost.jp/hc/ja/articles/360035781732) — 2026-12-03 確認
+27. [mixhost ヘルプ — サーバー関連の仕様一覧](https://help.mixhost.jp/hc/ja/articles/115003742272) — 2026-12-03 確認
+28. [mixhost ヘルプ — SSH のご利用方法](https://help.mixhost.jp/hc/ja/articles/115003742132) — 2026-12-03 確認
+29. [mixhost ヘルプ — inode 数の確認方法](https://help.mixhost.jp/articles/17959621029273) — 2026-12-03 確認
+30. [エックスサーバー 最大30%オフキャンペーン](https://www.xserver.ne.jp/campaign/campaign_261005.php) — 2026-12-03 確認
+31. [ConoHa WING スタート応援キャンペーン](https://www.conoha.jp/wing/campaign/special/) — 2026-12-03 確認
+32. [ConoHa WING お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ](https://www.conoha.jp/wing/news/?ap=2015054918) — 2026-12-03 確認
+33. [ロリポップ! お知らせ — 新規お申し込み受付および一部機能の一時停止について](https://lolipop.jp/info/news/8246/) — 2026-12-03 確認
+34. [ConoHa お知らせ — セキュリティ点検・予防措置の実施と、新規お申し込み受付再開のお知らせ](https://www.conoha.jp/news/?ap=2015055009) — 2026-12-03 確認
+35. [ConoHa WING サポート — サーバーマイグレーションについて](https://support.conoha.jp/w/servermigration/) — 2026-12-03 確認
+36. [ConoHa WING サポート — データベースマイグレーションについて](https://support.conoha.jp/w/databasemigration/) — 2026-12-03 確認
+37. [ConoHa WING サポート — WordPressかんたん移行を利用する](https://support.conoha.jp/w/wpmigration/) — 2026-12-03 確認
+38. [ConoHa お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ（2026-11-14）](https://www.conoha.jp/news/?ap=2015055013) — 2026-12-03 確認

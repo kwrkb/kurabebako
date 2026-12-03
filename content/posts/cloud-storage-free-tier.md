@@ -2,7 +2,7 @@
 title = 'クラウドストレージ 6 つの無料プラン比較: WebDAV や API で無料のまま動かせるか'
 date = '2026-09-30T06:54:12+09:00'
 # 最終確認日。出典の確認日・実行検証の最終日と揃え、再検証したら更新する（ヘッダーに出る）
-lastmod = '2026-11-30'
+lastmod = '2026-12-03'
 draft = false
 summary = 'Koofr・XServer ドライブ・pCloud・MEGA・Icedrive・Internxt の無料プランを、容量ではなく「WebDAV・API・CLI で無料のまま動かせるか」と「スクリプトに渡す認証が本体のパスワードかどうか」で比較。無料で WebDAV と REST API の両方が使え、アプリ専用パスワードで認証できるのは Koofr で、pCloud は WebDAV と rsync が無料プランでも使えると公式に明記されています。'
 # tags / categories は URL に載るため英語（小文字・ハイフン区切り）で書く
@@ -280,24 +280,24 @@ XServer ドライブは 2 GB、Internxt は 1 GB です [5][17]。
 
 ## 出典
 
-1. [Koofr Pricing](https://koofr.eu/pricing/) — 2026-11-03 確認
-2. [Koofr Help — How do I connect a service to Koofr through WebDAV?](https://koofr.eu/help/koofr_with_webdav/how-do-i-connect-a-service-to-koofr-through-webdav/) — 2026-11-03 確認
-3. [Koofr Help — I have a free account and cannot share certain files, why?](https://koofr.eu/help/share-files-and-folders/i-have-a-free-account-and-cannot-share-certain-files-why/) — 2026-11-03 確認
-4. [Koofr Developers](https://app.koofr.net/developers) — 2026-11-03 確認
-5. [XServer ドライブ 料金プラン](https://drive.xserver.ne.jp/price/) — 2026-11-03 確認
-6. [XServer ドライブ マニュアル — WebDAV 接続（Windows 10）](https://drive.xserver.ne.jp/support/manual/man_setting_webdav_windows10.php) — 2026-11-03 確認
-7. [pCloud Help — Plan details](https://help.pcloud.com/article/plan-details) — 2026-11-03 確認
-8. [pCloud Pricing](https://www.pcloud.com/cloud-storage-pricing-plans.html) — 2026-11-03 確認
-9. [pCloud Help — Connect to pCloud using WebDAV and rsync](https://help.pcloud.com/article/connect-to-pcloud-using-webdav-and-rsync) — 2026-11-03 確認
-10. [pCloud Developers](https://docs.pcloud.com/) — 2026-11-03 確認
-11. [MEGA Pricing](https://mega.io/pricing) — 2026-11-03 確認
-12. [MEGA Help Centre — What is transfer quota on MEGA?](https://help.mega.io/plans-storage/space-storage/transfer-quota) — 2026-11-03 確認
-13. [MEGA CMD](https://mega.io/cmd) — 2026-11-03 確認
-14. [MEGA Help Centre — What is MEGA CMD?](https://help.mega.io/desktop-app/mega-cmd/cmd) — 2026-11-03 確認
-15. [Icedrive Plans & Pricing](https://icedrive.net/plans) — 2026-11-03 確認
-16. [Icedrive Support — Does Icedrive support WebDAV?](https://icedrive.net/help/account/does-icedrive-support-webdav) — 2026-11-03 確認
-17. [Internxt Pricing](https://internxt.com/pricing) — 2026-11-30 確認
-18. [Internxt CLI（公式 GitHub の README）](https://github.com/internxt/cli) — 2026-11-03 確認
-19. [Google Drive API — Choose Google Drive API scopes](https://developers.google.com/workspace/drive/api/guides/about-auth) — 2026-11-03 確認
-20. [Dropbox — OAuth Guide](https://docs.dropboxapi.com/dropbox-api/docs/oauth) — 2026-11-03 確認
-21. [Microsoft Graph — Authentication and authorization basics](https://learn.microsoft.com/en-us/graph/auth/auth-concepts) — 2026-11-03 確認
+1. [Koofr Pricing](https://koofr.eu/pricing/) — 2026-12-03 確認
+2. [Koofr Help — How do I connect a service to Koofr through WebDAV?](https://koofr.eu/help/koofr_with_webdav/how-do-i-connect-a-service-to-koofr-through-webdav/) — 2026-12-03 確認
+3. [Koofr Help — I have a free account and cannot share certain files, why?](https://koofr.eu/help/share-files-and-folders/i-have-a-free-account-and-cannot-share-certain-files-why/) — 2026-12-03 確認
+4. [Koofr Developers](https://app.koofr.net/developers) — 2026-12-03 確認
+5. [XServer ドライブ 料金プラン](https://drive.xserver.ne.jp/price/) — 2026-12-03 確認
+6. [XServer ドライブ マニュアル — WebDAV 接続（Windows 10）](https://drive.xserver.ne.jp/support/manual/man_setting_webdav_windows10.php) — 2026-12-03 確認
+7. [pCloud Help — Plan details](https://help.pcloud.com/article/plan-details) — 2026-12-03 確認
+8. [pCloud Pricing](https://www.pcloud.com/cloud-storage-pricing-plans.html) — 2026-12-03 確認
+9. [pCloud Help — Connect to pCloud using WebDAV and rsync](https://help.pcloud.com/article/connect-to-pcloud-using-webdav-and-rsync) — 2026-12-03 確認
+10. [pCloud Developers](https://docs.pcloud.com/) — 2026-12-03 確認
+11. [MEGA Pricing](https://mega.io/pricing) — 2026-12-03 確認
+12. [MEGA Help Centre — What is transfer quota on MEGA?](https://help.mega.io/plans-storage/space-storage/transfer-quota) — 2026-12-03 確認
+13. [MEGA CMD](https://mega.io/cmd) — 2026-12-03 確認
+14. [MEGA Help Centre — What is MEGA CMD?](https://help.mega.io/desktop-app/mega-cmd/cmd) — 2026-12-03 確認
+15. [Icedrive Plans & Pricing](https://icedrive.net/plans) — 2026-12-03 確認
+16. [Icedrive Support — Does Icedrive support WebDAV?](https://icedrive.net/help/account/does-icedrive-support-webdav) — 2026-12-03 確認
+17. [Internxt Pricing](https://internxt.com/pricing) — 2026-12-03 確認
+18. [Internxt CLI（公式 GitHub の README）](https://github.com/internxt/cli) — 2026-12-03 確認
+19. [Google Drive API — Choose Google Drive API scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) — 2026-12-03 確認
+20. [Dropbox — OAuth Guide](https://docs.dropboxapi.com/dropbox-api/docs/oauth) — 2026-12-03 確認
+21. [Microsoft Graph — Authentication and authorization basics](https://learn.microsoft.com/en-us/graph/auth/auth-concepts) — 2026-12-03 確認

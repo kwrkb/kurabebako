@@ -1,7 +1,7 @@
 +++
 title = '静的サイトの無料ホスティング 5 社比較: 広告を載せるならどれか'
 date = '2026-09-02T19:43:49+09:00'
-lastmod = '2026-11-27'
+lastmod = '2026-12-03'
 draft = false
 summary = 'Hugo などで生成した静的サイトを無料で公開できる5 サービスを、料金・無料枠・上限・商用利用の可否・前提条件で比較。アフィリエイトや広告を載せる予定があるなら Cloudflare Workers Static Assets が条件を満たす。'
 categories = ['hosting']
@@ -159,7 +159,7 @@ Cloudflare 外の DNS で管理しているドメインも使える点が、Work
 {{< /fit >}}
 
 - **料金体系**: Personal は 1,000 クレジット、
-  Pro は月 20 USD からで、3,000 クレジットからです [11][18]。月額は [11] から消えて料金ページだけに載り、料金ページは月額を試験的に変えて表示しているため、記事の値より高く出る場合があります [18]。クレジットの消費には、表の項目のほかにコンピュート 1 GB 時あたり 10 があり、
+  Pro は月 20 USD からで、3,000 クレジットからです [11][18]。月額は [11] から消えて、料金ページだけに載っています [18]。クレジットの消費には、表の項目のほかにコンピュート 1 GB 時あたり 10 があり、
   Deploy Preview とブランチデプロイは 0 です [12]。ビルド時間は課金指標ではなくなりました [12]
 - **制約**: Free は「ハードリミット」で、自動リチャージもできません。使い切ったときの文言は「全サイトが停止し、訪問者には Site not available ページが表示される」です [12]。
   転送量だけで使い切る場合は月 15 GB、本番デプロイだけなら月 20 回に相当します
@@ -235,26 +235,26 @@ Cron Triggers・Gradual Deployments・Logpush などは、Workers だけが対�
 
 ## 出典
 
-1. [Cloudflare Workers — Static Assets: Billing and limitations](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) — 2026-11-03 確認
-2. [Cloudflare Workers — Pricing](https://developers.cloudflare.com/workers/platform/pricing/) — 2026-11-03 確認
-3. [Cloudflare Workers — Limits](https://developers.cloudflare.com/workers/platform/limits/) — 2026-11-03 確認
-4. [Cloudflare Workers — Builds: Limits and pricing](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/) — 2026-11-03 確認
-5. [Cloudflare Workers — Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) — 2026-11-03 確認
-6. [Cloudflare Pages — Limits](https://developers.cloudflare.com/pages/platform/limits/) — 2026-11-27 確認
-7. [Cloudflare Pages — Functions: Pricing](https://developers.cloudflare.com/pages/functions/pricing/) — 2026-11-03 確認
-8. [Cloudflare Workers — Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/) — 2026-11-03 確認
-9. [GitHub Docs — GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) — 2026-11-15 確認
-10. [GitHub Docs — About GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) — 2026-11-03 確認
-11. [Netlify Docs — Credit-based pricing plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) — 2026-11-03 確認
-12. [Netlify Docs — How credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) — 2026-11-03 確認
-13. [Vercel Docs — Hobby Plan](https://vercel.com/docs/plans/hobby) — 2026-11-27 確認
-14. [Vercel Docs — Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) — 2026-11-27 確認
-15. [Vercel Docs — Limits](https://vercel.com/docs/limits) — 2026-11-03 確認
-16. [Vercel Docs — Pro Plan](https://vercel.com/docs/plans/pro-plan) — 2026-11-03 確認
-17. [Cloudflare Workers — Builds: Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) — 2026-11-03 確認
-18. [Netlify Pricing](https://www.netlify.com/pricing/) — 2026-11-03 確認
-19. [Cloudflare — Self-Serve Subscription Agreement](https://www.cloudflare.com/terms/) — 2026-11-15 確認
-20. [Cloudflare — Service-Specific Terms: Application Services](https://www.cloudflare.com/service-specific-terms-application-services/) — 2026-11-15 確認
-21. [Cloudflare — Service-Specific Terms: Developer Platform](https://www.cloudflare.com/service-specific-terms-developer-platform/) — 2026-11-15 確認
-22. [GitHub Docs — GitHub Terms for Additional Products and Features](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) — 2026-11-15 確認
-23. [Vercel — Terms of Service](https://vercel.com/legal/terms) — 2026-11-27 確認
+1. [Cloudflare Workers — Static Assets: Billing and limitations](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) — 2026-12-03 確認
+2. [Cloudflare Workers — Pricing](https://developers.cloudflare.com/workers/platform/pricing/) — 2026-12-03 確認
+3. [Cloudflare Workers — Limits](https://developers.cloudflare.com/workers/platform/limits/) — 2026-12-03 確認
+4. [Cloudflare Workers — Builds: Limits and pricing](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/) — 2026-12-03 確認
+5. [Cloudflare Workers — Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) — 2026-12-03 確認
+6. [Cloudflare Pages — Limits](https://developers.cloudflare.com/pages/platform/limits/) — 2026-12-03 確認
+7. [Cloudflare Pages — Functions: Pricing](https://developers.cloudflare.com/pages/functions/pricing/) — 2026-12-03 確認
+8. [Cloudflare Workers — Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/) — 2026-12-03 確認
+9. [GitHub Docs — GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) — 2026-12-03 確認
+10. [GitHub Docs — What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) — 2026-12-03 確認
+11. [Netlify Docs — Credit-based pricing plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) — 2026-12-03 確認
+12. [Netlify Docs — How credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) — 2026-12-03 確認
+13. [Vercel Docs — Hobby Plan](https://vercel.com/docs/plans/hobby) — 2026-12-03 確認
+14. [Vercel Docs — Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) — 2026-12-03 確認
+15. [Vercel Docs — Limits](https://vercel.com/docs/limits) — 2026-12-03 確認
+16. [Vercel Docs — Pro Plan](https://vercel.com/docs/plans/pro-plan) — 2026-12-03 確認
+17. [Cloudflare Workers — Builds: Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) — 2026-12-03 確認
+18. [Netlify Pricing](https://www.netlify.com/pricing/) — 2026-12-03 確認
+19. [Cloudflare — Self-Serve Subscription Agreement](https://www.cloudflare.com/terms/) — 2026-12-03 確認
+20. [Cloudflare — Service-Specific Terms: Application Services](https://www.cloudflare.com/service-specific-terms-application-services/) — 2026-12-03 確認
+21. [Cloudflare — Service-Specific Terms: Developer Platform](https://www.cloudflare.com/service-specific-terms-developer-platform/) — 2026-12-03 確認
+22. [GitHub Docs — GitHub Terms for Additional Products and Features](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) — 2026-12-03 確認
+23. [Vercel — Terms of Service](https://vercel.com/legal/terms) — 2026-12-03 確認

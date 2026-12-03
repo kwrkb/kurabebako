@@ -1,7 +1,7 @@
 +++
 title = '画像配信 CDN の無料枠比較: 画像 CDN は何の単位で数え、超えたらどうなるか'
 date = '2026-10-10T15:10:00+09:00'
-lastmod = '2026-11-03'
+lastmod = '2026-12-03'
 draft = false
 summary = '画像 CDN の無料枠を、Cloudflare Images・Cloudinary・ImageKit・bunny.net Optimizer・imgix で比較。Cloudinary の無料枠（月 25 クレジット）は変換・保存・帯域を合算し、ImageKit は帯域、Cloudflare Images は変換数で数える。超えたときも、止まる・課金なしで放置するとアカウント停止、と分かれる。3 社は API で一巡を実行して確認した。'
 categories = ['hosting']
@@ -85,7 +85,7 @@ Cloudflare の CDN と Workers に組み込まれた画像変換です。
 
 - **料金体系**: Paid は Free と同じ最初の 5,000 変換を含み、超過分から従量です。保存と配信はそれぞれ別の単価で、Free には保存と配信の枠がありません [1]
 - **制約**: 上限を超えたあとも、キャッシュ済みの変換は配信され続けます。新しい変換だけがエラー 9422 になり、課金はされません [1][4]。
-  9432 は旧 Image Resizing 契約のアカウントで Images binding（Worker から Images を直接呼ぶ口）が使えないときのエラーです [4]。
+  9432 は不正なリクエストとして拒否されたときのエラーで、旧 Image Resizing 契約のアカウントが Images binding（Worker から Images を直接呼ぶ口）を使ったときにも返ります [4]。
   binding の `.info()` はユニーク変換に数えません [3]
 - **前提条件**: URL で変換する `/cdn-cgi/image/` 形式は、ゾーンでの有効化が先に要ります。一方、Worker の `fetch()` に `cf.image` を付ける経路は `*.workers.dev` を含む Worker のあるゾーンで使え、課金は Worker を持つアカウントに付きます [2]
 - **検証した内容**: 2026-10-04 に、権限を Workers Scripts Edit だけに絞った API トークンで実行しました。このサイトの本番ゾーンの Images 設定は有効化せず、検証用の Worker を `workers.dev` に出して消しています。
@@ -224,15 +224,15 @@ Cloudinary の Free は課金されず、警告のあと放置するとアカウ
 
 ## 出典
 
-1. [Cloudflare Docs — Images pricing](https://developers.cloudflare.com/images/pricing/) — 2026-11-03 確認
-2. [Cloudflare Docs — Transform via Workers](https://developers.cloudflare.com/images/optimization/transformations/transform-via-workers/) — 2026-11-03 確認
-3. [Cloudflare Docs — Images binding](https://developers.cloudflare.com/images/optimization/transformations/bindings/) — 2026-11-03 確認
-4. [Cloudflare Docs — Images troubleshooting](https://developers.cloudflare.com/images/reference/troubleshooting/) — 2026-11-03 確認
-5. [Cloudinary — Pricing](https://cloudinary.com/pricing) — 2026-11-03 確認
-6. [Cloudinary Docs — Billing and plans](https://cloudinary.com/documentation/billing_and_plans) — 2026-11-03 確認
-7. [Cloudinary — Compare plans](https://cloudinary.com/pricing/compare-plans) — 2026-11-03 確認
-8. [ImageKit — Pricing plans](https://imagekit.io/plans) — 2026-11-03 確認
-9. [ImageKit — Forever Free plan](https://imagekit.io/lp/imagekit-forever-free-plan) — 2026-11-03 確認
-10. [bunny.net — Optimizer pricing](https://bunny.net/pricing/optimizer/) — 2026-11-03 確認
-11. [imgix — Pricing](https://imgix.com/pricing) — 2026-11-03 確認
-12. [bunny.net Docs — Optimizer Pricing](https://bunny.net/docs/optimizer/pricing) — 2026-11-03 確認
+1. [Cloudflare Docs — Images pricing](https://developers.cloudflare.com/images/pricing/) — 2026-12-03 確認
+2. [Cloudflare Docs — Transform via Workers](https://developers.cloudflare.com/images/optimization/transformations/transform-via-workers/) — 2026-12-03 確認
+3. [Cloudflare Docs — Optimize with Workers](https://developers.cloudflare.com/images/optimization/binding/) — 2026-12-03 確認
+4. [Cloudflare Docs — Images troubleshooting](https://developers.cloudflare.com/images/reference/troubleshooting/) — 2026-12-03 確認
+5. [Cloudinary — Pricing](https://cloudinary.com/pricing) — 2026-12-03 確認
+6. [Cloudinary Docs — Billing and plans](https://cloudinary.com/documentation/billing_and_plans) — 2026-12-03 確認
+7. [Cloudinary — Compare plans](https://cloudinary.com/pricing/compare-plans) — 2026-12-03 確認
+8. [ImageKit — Pricing plans](https://imagekit.io/plans) — 2026-12-03 確認
+9. [ImageKit — Forever Free plan](https://imagekit.io/lp/imagekit-forever-free-plan) — 2026-12-03 確認
+10. [bunny.net — Optimizer pricing](https://bunny.net/pricing/optimizer/) — 2026-12-03 確認
+11. [imgix — Pricing](https://imgix.com/pricing) — 2026-12-03 確認
+12. [bunny.net Docs — Optimizer Pricing](https://bunny.net/docs/optimizer/pricing) — 2026-12-03 確認

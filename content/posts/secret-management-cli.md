@@ -1,7 +1,7 @@
 +++
 title = 'シークレット管理 CLI 6 つ比較: AI が非対話で扱える範囲'
 date = '2026-09-05T23:35:51+09:00'
-lastmod = '2026-11-03'
+lastmod = '2026-12-03'
 draft = false
 summary = 'Bitwarden Secrets Manager・Infisical・Doppler・1Password・HashiCorp Vault Community・OpenBao を、個人が使える最小プランの料金、無料枠の上限、機械向けトークンの作り方とスコープ、run 相当の注入、読み取り専用の作り分けで比較。6 つすべてを AI が実際に動かし、無料でカード登録なしに CI や AI エージェントへ読み書きさせるなら Bitwarden Secrets Manager が条件を満たす。'
 categories = ['developer-tools']
@@ -40,7 +40,7 @@ API キーや認証情報を CI や AI エージェントに渡すためのシ�
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Bitwarden Secrets Manager](#bitwarden-secrets-manager) | Free（USD 0）。有料は Teams USD 6/ユーザー/月、Enterprise USD 12/ユーザー/月 | ユーザー 2・machine account 3・project 3。secret 数は無制限 | project の 4 つ目は 400 で拒否。machine account の権限は web vault で付け、CLI からは変えられない。access token は再表示できない | Bitwarden アカウント（Free）と Free organization。実際の登録ではカード不要（料金ページに記載なし）。`bws` はバイナリか Docker | {{< verified run >}} | [1][2][4][7][8] |
-| [Infisical](#infisical) | Free（USD 0）。有料は Pro USD 20/identity/月（年払い。月払いは USD 23。30 日トライアル） | identity 5・environment 3・secret sync 10。project 数は無制限、監査ログの保持なし | environment の 4 つ目は 400 で拒否。project の作成と identity の操作は CLI に無く REST API。token の TTL は設定で指定。既定値は公式内で不一致 | Free にサインアップ。カード不要と料金ページに明記（実際の登録でも不要）。machine identity に Universal Auth か Token Auth。セルフホスト可 | {{< verified run >}} | [9][10][11][12][13] |
+| [Infisical](#infisical) | Free（USD 0）。有料は Pro USD 20/identity/月（年払い。月払いは USD 23。14 日トライアル） | identity 5・environment 3・secret sync 10。project 数は無制限、監査ログの保持なし | environment の 4 つ目は 400 で拒否。project の作成と identity の操作は CLI に無く REST API。token の TTL は設定で指定。既定値は公式内で不一致 | Free にサインアップ。実際の登録ではカード不要（料金ページに記載なし）。machine identity に Universal Auth か Token Auth。セルフホスト可 | {{< verified run >}} | [9][10][11][12][13] |
 | [Doppler](#doppler) | Developer（USD 0、3 ユーザーまで。4 人目から USD 8/月）。有料は Team USD 21/ユーザー/月（14 日トライアル） | project 10・environment 4・service token 50・CLI token 5/ユーザー。監査ログは 3 日 | environment の 5 つ目は拒否。service account は Team 以上のみで、Developer で機械向けに使えるのは config 単位の service token | アカウントのみ。カード不要（実際に登録して確認）。personal token はダッシュボード、service token は CLI で発行 | {{< verified run >}} | [14][15][16][17] |
 | [1Password](#1password) | Individual USD 2.99/月（初年度。以後 3.99）、Families USD 4.49/月（初年度。以後 5.99）。無料プランなし | 14 日トライアルのみ | レート制限はトークンあたり write 100/時・read 1,000/時、アカウントあたり 1,000/日で、超過は 429。サービスアカウントの権限は作成後に変更不可 | 有料サブスクリプション。サービスアカウントは web または CLI で作成。作成権限が要る。`op` はバイナリ | {{< verified run >}} | [18][19][20][21] |
 | [HashiCorp Vault Community](#hashicorp-vault-community) | 無料（セルフホスト）。HCP Vault Dedicated は組織作成時に USD 500 の trial credit（6 か月） | セルフホストに上限なし | BUSL 1.1（IBM の有料版と競合するホスト型・組み込み提供は対象外）。`run` 相当のサブコマンドは無く、Agent の設定ファイルが要る。`-dev` モードは本番利用不可 | バイナリを置いて自分でサーバーを起動する。アカウント・カードとも不要 | {{< verified run >}} | [22][23][24][25][26] |
@@ -117,13 +117,13 @@ CLI と REST API の両方が公開されていて、identity（機械向けの�
 向かない: project の作成や identity の操作まで CLI だけで済ませたい。環境を多く分けたい
 {{< /fit >}}
 
-- **料金体系**: 有料プランのトライアルに、カードは不要です [9]
+- **料金体系**: 有料プランには無料トライアルがあります。トライアルにカードが要るかは、料金ページに記載がありません [9]
 - **制約**: environment の上限を超えると 400「Failed to create environment due to environment limit reached. Upgrade plan」で止まります。
   identity の access token は JWT で、TTL と最大使用回数は Token Auth の設定で決めます [12][13]。
   TTL の既定値は同じ公式ページの設定説明で 2,592,000 秒（30 日）、API 利用説明で 7,200 秒と記載が揃っていないため、ここでは断定しません。
   接続元 IP を絞る機能は Cloud では Pro、セルフホストでは enterprise ライセンスが必要です。既定の `0.0.0.0/0` はすべての IPv4 アドレスを許可します [13]。
   `secrets delete` は `--type` の既定が `personal` のため、identity のトークンでは `--type shared` を付けないと 400「Must be user to delete personal secret」になります [11]
-- **前提条件**: Universal Auth は client id と client secret で認証します。カード不要は 2026-09-05 の実際の登録でも確かめました。
+- **前提条件**: Universal Auth は client id と client secret で認証します。カード不要は 2026-09-05 の実際の登録で確かめました。
   `infisical` のバイナリは 122 MB で、`--token` か環境変数 `INFISICAL_TOKEN` で認証します [10][11][12]。セルフホストできるのは、ソースが公開されているためです [9]
 - **検証した内容**: 2026-09-05 に infisical 0.43.129 と REST API で実行しました。identity は Token Auth（TTL 30 日）です。接続元 IP の絞り込みが有効かは検証していません。
 
@@ -303,32 +303,32 @@ CLI の手順と Agent の設定ファイルは、コマンド名を `bao` に�
 
 ## 出典
 
-1. [Bitwarden Pricing](https://bitwarden.com/pricing/) — 2026-11-03 確認
-2. [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/) — 2026-11-03 確認
-3. [Bitwarden Help — Password Manager CLI](https://bitwarden.com/help/cli/) — 2026-11-03 確認
-4. [Bitwarden Help — Secrets Manager CLI](https://bitwarden.com/help/secrets-manager-cli/) — 2026-11-03 確認
-5. [Bitwarden Help — Secrets Manager Quick Start](https://bitwarden.com/help/secrets-manager-quick-start/) — 2026-11-03 確認
-6. [Bitwarden Help — About Organizations](https://bitwarden.com/help/about-organizations/) — 2026-11-03 確認
-7. [Bitwarden Help — Machine Accounts](https://bitwarden.com/help/machine-accounts/) — 2026-11-03 確認
-8. [Bitwarden Help — Access Tokens](https://bitwarden.com/help/access-tokens/) — 2026-11-03 確認
-9. [Infisical Pricing](https://infisical.com/pricing) — 2026-11-03 確認
-10. [Infisical Docs — CLI Overview](https://infisical.com/docs/cli/overview) — 2026-11-03 確認
-11. [Infisical Docs — CLI Reference](https://infisical.com/docs/cli/reference) — 2026-11-03 確認
-12. [Infisical Docs — Machine Identities](https://infisical.com/docs/documentation/platform/identities/machine-identities) — 2026-11-03 確認
-13. [Infisical Docs — Token Auth](https://infisical.com/docs/documentation/platform/identities/token-auth) — 2026-11-03 確認
-14. [Doppler Pricing](https://www.doppler.com/pricing) — 2026-11-03 確認
-15. [Doppler Docs — CLI](https://docs.doppler.com/docs/cli) — 2026-11-03 確認
-16. [Doppler Docs — Service Tokens](https://docs.doppler.com/docs/service-tokens) — 2026-11-03 確認
-17. [Doppler Docs — Service Accounts](https://docs.doppler.com/docs/service-accounts) — 2026-11-03 確認
-18. [1Password 個人向け料金プラン](https://1password.com/jp/pricing/personal) — 2026-11-03 確認
-19. [1Password Developer — CLI Get Started](https://www.1password.dev/cli/get-started/) — 2026-11-03 確認
-20. [1Password Developer — Service Accounts Get Started](https://www.1password.dev/service-accounts/get-started/) — 2026-11-03 確認
-21. [1Password Developer — Service Account Rate Limits](https://www.1password.dev/service-accounts/rate-limits/) — 2026-11-03 確認
-22. [HashiCorp Vault LICENSE（BUSL 1.1）](https://github.com/hashicorp/vault/blob/main/LICENSE) — 2026-11-03 確認
-23. [Vault Docs — Install](https://developer.hashicorp.com/vault/docs/install) — 2026-11-03 確認
-24. [Vault Docs — server command](https://developer.hashicorp.com/vault/docs/commands/server) — 2026-11-03 確認
-25. [Vault Docs — Agent process supervisor mode](https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/process-supervisor) — 2026-11-03 確認
-26. [HCP Docs — Billing](https://developer.hashicorp.com/hcp/docs/hcp/admin/billing) — 2026-11-03 確認
-27. [OpenBao](https://openbao.org/) — 2026-11-03 確認
-28. [OpenBao LICENSE（MPL 2.0）](https://github.com/openbao/openbao/blob/main/LICENSE) — 2026-11-03 確認
-29. [OpenBao Docs — server command](https://openbao.org/docs/commands/server/) — 2026-11-03 確認
+1. [Bitwarden Pricing](https://bitwarden.com/pricing/) — 2026-12-03 確認
+2. [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/) — 2026-12-03 確認
+3. [Bitwarden Help — Password Manager CLI](https://bitwarden.com/help/cli/) — 2026-12-03 確認
+4. [Bitwarden Help — Secrets Manager CLI](https://bitwarden.com/help/secrets-manager-cli/) — 2026-12-03 確認
+5. [Bitwarden Help — Secrets Manager Quick Start](https://bitwarden.com/help/secrets-manager-quick-start/) — 2026-12-03 確認
+6. [Bitwarden Help — About Organizations](https://bitwarden.com/help/about-organizations/) — 2026-12-03 確認
+7. [Bitwarden Help — Machine Accounts](https://bitwarden.com/help/machine-accounts/) — 2026-12-03 確認
+8. [Bitwarden Help — Access Tokens](https://bitwarden.com/help/access-tokens/) — 2026-12-03 確認
+9. [Infisical Pricing](https://infisical.com/pricing) — 2026-12-03 確認
+10. [Infisical Docs — CLI Overview](https://infisical.com/docs/cli/overview) — 2026-12-03 確認
+11. [Infisical Docs — CLI Reference](https://infisical.com/docs/cli/reference) — 2026-12-03 確認
+12. [Infisical Docs — Machine Identities](https://infisical.com/docs/documentation/platform/identities/machine-identities) — 2026-12-03 確認
+13. [Infisical Docs — Token Auth](https://infisical.com/docs/documentation/platform/identities/token-auth) — 2026-12-03 確認
+14. [Doppler Pricing](https://www.doppler.com/pricing) — 2026-12-03 確認
+15. [Doppler Docs — CLI](https://docs.doppler.com/docs/cli) — 2026-12-03 確認
+16. [Doppler Docs — Service Tokens](https://docs.doppler.com/docs/service-tokens) — 2026-12-03 確認
+17. [Doppler Docs — Service Accounts](https://docs.doppler.com/docs/service-accounts) — 2026-12-03 確認
+18. [1Password 個人向け料金プラン](https://1password.com/jp/pricing/personal) — 2026-12-03 確認
+19. [1Password Developer — CLI Get Started](https://www.1password.dev/cli/get-started/) — 2026-12-03 確認
+20. [1Password Developer — Service Accounts Get Started](https://www.1password.dev/service-accounts/get-started/) — 2026-12-03 確認
+21. [1Password Developer — Service Account Rate Limits](https://www.1password.dev/service-accounts/rate-limits/) — 2026-12-03 確認
+22. [HashiCorp Vault LICENSE（BUSL 1.1）](https://github.com/hashicorp/vault/blob/main/LICENSE) — 2026-12-03 確認
+23. [Vault Docs — Get Vault](https://developer.hashicorp.com/vault/docs/get-vault) — 2026-12-03 確認
+24. [Vault Docs — server command](https://developer.hashicorp.com/vault/docs/commands/server) — 2026-12-03 確認
+25. [Vault Docs — Agent process supervisor mode](https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/process-supervisor) — 2026-12-03 確認
+26. [HCP Docs — Billing](https://developer.hashicorp.com/hcp/docs/hcp/admin/billing) — 2026-12-03 確認
+27. [OpenBao](https://openbao.org/) — 2026-12-03 確認
+28. [OpenBao LICENSE（MPL 2.0）](https://github.com/openbao/openbao/blob/main/LICENSE) — 2026-12-03 確認
+29. [OpenBao Docs — server command](https://openbao.org/docs/commands/server/) — 2026-12-03 確認

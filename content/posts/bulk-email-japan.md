@@ -1,7 +1,7 @@
 +++
 title = '国内のメール配信システム 4 つの比較: 無料と API から始められるのはどれか'
 date = '2026-10-03T15:11:00+09:00'
-lastmod = '2026-11-24'
+lastmod = '2026-12-03'
 draft = false
 summary = '国内の事業者か日本語版のメール配信システム Benchmark Email（日本語版）・WiLL Mail・める配くん・配配メールを、円建ての最小の有料プランを主役に、月額の決まり方（登録アドレス数か配信通数か）、初期費用と最低利用期間、無料プランやトライアルの申込条件、API が使えるプランで比較。メール配信を無料で API から試せるのは Benchmark Email の無料プラン（コンタクト 500・月 1,000 通・カード不要）で、リストとコンタクトの作成から下書きの削除まで API だけで一巡した。ただし配信そのものは API キーでは行えず画面操作になり、フッターの名称と住所を設定しないと送れない。海外の無料プランを主役にした記事は別にある。'
 categories = ['developer-tools']
@@ -60,8 +60,8 @@ WiLL Mail シンプル: 4000
   [海外のニュースレター配信サービス 5 つの無料枠比較](/posts/newsletter-free-tier/)で比べているので、この記事では扱いません。
   登録確認や通知のような 1 通ずつのトランザクション送信も用途が違い、[トランザクションメール送信 API 5 つの無料枠比較](/posts/email-api-free-tier/)の範囲です。
   ブラストメールは、2026-10-21 の不正アクセスでサービスを緊急停止し、2026-11-11 に再開したと運営会社が告知しています [14]。
-  ただ、公式サイトは 2026-11-24 の時点でも公開を停止していて、料金ページを開けません [15]。
-  料金と申込条件を公式ページで確かめられないため、この更新で対象から外しました。公開の再開を確認できたら、対象に戻します
+  公式サイトも 2026-12-03 の時点では公開を再開していて、料金ページを開けます [15]。
+  公式サイトの停止中に対象から外したままで、料金と申込条件はまだ取り直していません。取り直したうえで対象に戻します
 - 検証区分の意味: {{< verified run >}} = AI が実際に動かして確認した / {{< verified spec >}} = 公式ドキュメントで確認したのみ
 - 料金表記の注意: 金額は各社の料金ページの表記のままです。WiLL Mail・める配くんは税抜（税別）の表記で、
   Benchmark Email の料金ページには税込か税抜かの表記がありません。
@@ -211,18 +211,18 @@ WiLL Mail・める配くんのトライアルは申込フォームの送信と�
 
 ## 出典
 
-1. [Benchmark Email 料金プラン](https://www.benchmarkemail.com/jp/pricing/) — 2026-11-24 確認
-2. [Benchmark Email API 連携](https://www.benchmarkemail.com/jp/features/api/) — 2026-11-24 確認
-3. [Benchmark Email Developers — Rate Limits](https://developers.benchmarkemail.io/rate-limits) — 2026-11-24 確認
-4. [Benchmark Email Developers — Manage Campaigns](https://developers.benchmarkemail.io/scenarios/manage-campaigns) — 2026-11-24 確認
-5. [WiLL Mail 料金プラン](https://willcloud.jp/price/) — 2026-11-24 確認
-6. [WiLL Mail FAQ — 無料トライアル](https://willcloud.jp/faqs/16711/) — 2026-11-24 確認
-7. [WiLL Mail 無料トライアル申込フォーム](https://ma.willcloud.jp/l/889343/2020-09-06/21i) — 2026-11-24 確認
-8. [める配くん 料金プラン](https://www.meruhaikun.com/plan/) — 2026-11-24 確認
-9. [める配くん 無料トライアル申込](https://www.meruhaikun.com/f_request.html) — 2026-11-24 確認
-10. [配配メール 料金](https://www.hai2mail.jp/price.php) — 2026-11-24 確認
-11. [Benchmark Email ヘルプ — メールフッターと住所](https://jp-benchmark.helpscoutdocs.com/article/208-email-footers) — 2026-11-24 確認
-12. [Benchmark Email ヘルプ — HTMLコードエディターによるメールの作成と編集](https://jp-benchmark.helpscoutdocs.com/article/689-html-email-editor) — 2026-11-24 確認
-13. [Benchmark Email ヘルプ — メールの承認と送信失敗について](https://jp-benchmark.helpscoutdocs.com/article/402-email-approval-and-content-policies) — 2026-11-24 確認
-14. [ブラストメール お知らせ — ブラストメールの緊急停止および個人情報漏えいに関するお詫びとご報告](https://info.blastmail.jp/information_20261021.html) — 2026-11-24 確認
-15. [ブラストメール ウェブサイト一時停止のお知らせ](https://info.blastmail.jp/information_service_outage.html) — 2026-11-24 確認
+1. [Benchmark Email 料金プラン](https://www.benchmarkemail.com/jp/pricing/) — 2026-12-03 確認
+2. [Benchmark Email API 連携](https://www.benchmarkemail.com/jp/features/api/) — 2026-12-03 確認
+3. [Benchmark Email Developers — Rate Limits](https://developers.benchmarkemail.io/rate-limits) — 2026-12-03 確認
+4. [Benchmark Email Developers — Manage Campaigns](https://developers.benchmarkemail.io/scenarios/manage-campaigns) — 2026-12-03 確認
+5. [WiLL Mail 料金プラン](https://willcloud.jp/price/) — 2026-12-03 確認
+6. [WiLL Mail FAQ — 無料トライアル](https://willcloud.jp/faqs/16711/) — 2026-12-03 確認
+7. [WiLL Mail 無料トライアル申込フォーム](https://ma.willcloud.jp/l/889343/2020-09-06/21i) — 2026-12-03 確認
+8. [める配くん 料金プラン](https://www.meruhaikun.com/plan/) — 2026-12-03 確認
+9. [める配くん 無料トライアル申込](https://www.meruhaikun.com/f_request.html) — 2026-12-03 確認
+10. [配配メール 料金](https://www.hai2mail.jp/price.php) — 2026-12-03 確認
+11. [Benchmark Email ヘルプ — メールフッターと住所](https://jp-benchmark.helpscoutdocs.com/article/208-email-footers) — 2026-12-03 確認
+12. [Benchmark Email ヘルプ — HTMLコードエディターによるメールの作成と編集](https://jp-benchmark.helpscoutdocs.com/article/689-html-email-editor) — 2026-12-03 確認
+13. [Benchmark Email ヘルプ — メールの承認と送信失敗について](https://jp-benchmark.helpscoutdocs.com/article/402-email-approval-and-content-policies) — 2026-12-03 確認
+14. [ブラストメール お知らせ — ブラストメールの緊急停止および個人情報漏えいに関するお詫びとご報告](https://info.blastmail.jp/information_20261021.html) — 2026-12-03 確認
+15. [ブラストメール — 「blastmail」不正アクセスによる情報漏えいに関するお詫びとご報告](https://blastmail.jp/notice/unauthorized-access/) — 2026-12-03 確認

@@ -1,7 +1,7 @@
 +++
 title = 'ログ管理 SaaS の無料枠 4 つを比較: 取り込み量・保持日数・超えたときの止まり方で選ぶ'
 date = '2026-11-01T09:19:24+09:00'
-lastmod = '2026-11-03'
+lastmod = '2026-12-03'
 draft = false
 summary = 'ログ管理 SaaS の無料枠を、Axiom・Better Stack・Grafana Cloud・New Relic で比較。無料で取り込める量と保持日数、無料枠を超えたときに何が止まるか、API で送れるかを並べる。Grafana Cloud のログの無料枠と保持日数、Better Stack の料金の地域差も表に載せる。Better Stack は API で受け口の作成からログの送信、削除までを実行して確認した。'
 categories = ['monitoring']
@@ -81,7 +81,7 @@ Better Stack（Free）: 3
 {{< /fit >}}
 
 - **料金体系**: Axiom Cloud は月額の基盤料に一定の取り込み・検索・保存が含まれ、超えた分は量に応じた段階制の単価で課金されます。支出の上限を決めると、超えた使用は課金されずに止まります [1]
-- **制約**: 1 つのデータセットで項目（field）の数が上限を超えるイベントは、エラーを返して拒否されます [2]。
+- **制約**: 1 つのデータセットの項目（field）の数が上限に達すると、収まらない新しい項目だけが落とされ、イベント自体は取り込まれます。落とされた項目は後から戻せません [2]。
   料金ページと制限のページのどちらにも、Personal で取り込み量や保存容量を超えたときの動きは書かれていません [1][2]。通知先はメールと Discord に限られます [2]。
   エッジのリージョンは、料金ページでは Personal が「—」、制限のページでは Personal も Axiom Cloud も「US」で、2 つのページで書き方が分かれます [1][2]
 - **前提条件**: Personal は「Permanent. No credit card required.」と表示されています。API は全プランで使え、上限はフェアユースの規定によります [1][2]
@@ -98,7 +98,7 @@ Better Stack（Free）: 3
 {{< /fit >}}
 
 - **料金体系**: 有料プランは保存先の地域で月額が変わり、年払いにすると月額が下がります。含まれる量を超えた取り込みは、地域ごとに単価の違う 1 GB あたりの従量です。Telemetry を見るだけのメンバーには、有料プランでも料金がかかりません。
-  料金ページの「Unlimited team members」は有料プランの欄にあり、Free の欄には人数の記載がありません [3]
+  料金ページは、利用者を既定で無料の team member とし、Incidents の機能も使う responder だけを別料金と書いています。Free の欄には人数の記載がありません [3]
 - **制約**: 取り込みの API は、無料枠か支出の上限に達すると 402 `Quota exceeded` を返します。1 回の送信の大きさにも上限があります [4]。
   SQL でログを読む接続（ClickHouse 互換）を API で作るには、チーム単位ではない global の API トークンが要ります [6]。
   docs は壊れた JSON に 406、誤ったトークンに 403 を返すと書きますが、この検証では 202 と 401 でした [4]
@@ -169,14 +169,14 @@ Better Stack（Free）: 3
 
 ## 出典
 
-1. [Axiom — Pricing](https://axiom.co/pricing) — 2026-11-03 確認
-2. [Axiom Docs — Limits and requirements](https://axiom.co/docs/reference/limits) — 2026-11-03 確認
-3. [Better Stack — Pricing](https://betterstack.com/pricing) — 2026-11-03 確認
-4. [Better Stack Docs — Ingesting logs via HTTP](https://betterstack.com/docs/logs/ingesting-data/http/logs/) — 2026-11-03 確認
-5. [Better Stack Docs — Create a source](https://betterstack.com/docs/logs/api/create-a-source/) — 2026-11-03 確認
-6. [Better Stack Docs — Create a connection](https://betterstack.com/docs/logs/api/connections/create/) — 2026-11-03 確認
-7. [Grafana Labs — Pricing](https://grafana.com/pricing/) — 2026-11-03 確認
-8. [Grafana Cloud Docs — Loki limits](https://grafana.com/docs/grafana-cloud/send-data/logs/loki-limits/) — 2026-11-03 確認
-9. [New Relic — Pricing](https://newrelic.com/pricing) — 2026-11-03 確認
-10. [New Relic — Free tier](https://newrelic.com/pricing/free-tier) — 2026-11-03 確認
-11. [New Relic Docs — Manage data retention](https://docs.newrelic.com/docs/data-apis/manage-data/manage-data-retention/) — 2026-11-03 確認
+1. [Axiom — Pricing](https://axiom.co/pricing) — 2026-12-03 確認
+2. [Axiom Docs — Limits and requirements](https://axiom.co/docs/reference/limits) — 2026-12-03 確認
+3. [Better Stack — Pricing](https://betterstack.com/pricing) — 2026-12-03 確認
+4. [Better Stack Docs — Ingesting logs via HTTP](https://betterstack.com/docs/logs/ingesting-data/http/logs/) — 2026-12-03 確認
+5. [Better Stack Docs — Create a source](https://betterstack.com/docs/logs/api/create-a-source/) — 2026-12-03 確認
+6. [Better Stack Docs — Create a connection](https://betterstack.com/docs/logs/api/connections/create/) — 2026-12-03 確認
+7. [Grafana Labs — Pricing](https://grafana.com/pricing/) — 2026-12-03 確認
+8. [Grafana Cloud Docs — Loki limits](https://grafana.com/docs/grafana-cloud/send-data/logs/loki-limits/) — 2026-12-03 確認
+9. [New Relic — Pricing](https://newrelic.com/pricing) — 2026-12-03 確認
+10. [New Relic — Free tier](https://newrelic.com/pricing/free-tier) — 2026-12-03 確認
+11. [New Relic Docs — Manage data retention](https://docs.newrelic.com/docs/data-apis/manage-data/manage-data-retention/) — 2026-12-03 確認

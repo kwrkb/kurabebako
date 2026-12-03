@@ -147,7 +147,7 @@ n8n を、n8n 自身が運用するサーバーで使う形です。
 
 - **料金体系**: タスクに数えられるのは、成功したアクションだけです。トリガーと、フィルターの判定は数えません [10]。
   MCP のツール呼び出しは、2027-01-05 の 12:00（米国東部時間）までタスクを使いません [10][13]。
-  その後の値は公式の 2 ページで食い違っていて、レート表は 1 回 2 タスク、docs の課金のページは 1 回 1 タスクと書いています [9][13]。
+  その後は、成功したツール呼び出し 1 回につき 1 タスクです [9][13]。
   MCP から作る Next Gen Zap は、アプリのアクションと、コードから外部の API を呼ぶ Proxy API の呼び出しごとに 1 タスクです。起動するトリガーと、下書きのテストはタスクを使いません [11][15]
 - **制約**: Free で使えないのは、Webhooks・Filters & Paths・Formatter・プレミアムアプリです [8]。
   Next Gen Zap は全プランで open beta の扱いで、変更や終了がありうると docs に書かれています [12]。
@@ -246,30 +246,30 @@ Webhooks・Filters & Paths・Formatter・プレミアムアプリは Professiona
 ### Zapier MCP を使うと、タスクは減りますか？
 
 2027-01-05 の 12:00（米国東部時間）までは、成功したツール呼び出しもタスクを使いません [10][13]。
-その後の値は、レート表が 1 回 2 タスク、docs の課金のページが 1 回 1 タスクと書いていて、公式の中で一致していません [9][13]。
-失敗した呼び出しは、どちらのページでもタスクに数えられません [10][13]。
+その後は、成功した呼び出し 1 回につき 1 タスクです [9][13]。
+失敗した呼び出しは、タスクに数えられません [10][13]。
 
 ## 出典
 
-1. [n8n Plans and Pricing](https://n8n.io/pricing/) — 2026-12-02 確認
-2. [n8n Docs — Community edition features](https://docs.n8n.io/deploy/host-n8n/community-edition-features) — 2026-12-02 確認
-3. [n8n — LICENSE.md（Sustainable Use License）](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) — 2026-12-02 確認
-4. [n8n Docs — Connect to n8n MCP server](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) — 2026-12-02 確認
-5. [n8n Docs — n8n API reference](https://docs.n8n.io/connect/n8n-api/api-reference) — 2026-12-02 確認
-6. [n8n Docs — n8n API: Workflows](https://docs.n8n.io/connect/n8n-api/build-and-run/workflows) — 2026-12-02 確認
-7. [n8n Docs — Install with npm](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm) — 2026-12-02 確認
+1. [n8n Plans and Pricing](https://n8n.io/pricing/) — 2026-12-03 確認
+2. [n8n Docs — Community edition features](https://docs.n8n.io/deploy/host-n8n/community-edition-features) — 2026-12-03 確認
+3. [n8n — LICENSE.md（Sustainable Use License）](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) — 2026-12-03 確認
+4. [n8n Docs — Connect to n8n MCP server](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) — 2026-12-03 確認
+5. [n8n Docs — n8n API reference](https://docs.n8n.io/connect/n8n-api/api-reference) — 2026-12-03 確認
+6. [n8n Docs — n8n API: Workflows](https://docs.n8n.io/connect/n8n-api/build-and-run/workflows) — 2026-12-03 確認
+7. [n8n Docs — Install with npm](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm) — 2026-12-03 確認
 8. [Zapier Plans & Pricing](https://zapier.com/pricing) — 2026-12-03 確認
-9. [Zapier — Task rates](https://zapier.com/pricing/rates) — 2026-12-02 確認
-10. [Zapier Help — How is task usage measured in Zapier?](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier) — 2026-12-02 確認
-11. [Zapier Docs — Get started with Next Gen Zaps](https://docs.zapier.com/zaps/get-started-with-zaps) — 2026-12-02 確認
-12. [Zapier Docs — Next Gen Zap limitations](https://docs.zapier.com/zaps/zap-limitations) — 2026-12-02 確認
-13. [Zapier Docs — MCP: Usage and billing](https://docs.zapier.com/mcp/overview/usage) — 2026-12-02 確認
-14. [Zapier Docs — How Zapier MCP tools work](https://docs.zapier.com/mcp/overview/how-tools-work) — 2026-12-02 確認
-15. [Zapier Docs — How Next Gen Zaps and the Zapier SDK are billed](https://docs.zapier.com/zaps/how-zaps-and-the-zapier-sdk-are-billed) — 2026-12-02 確認
-16. [Make Pricing](https://www.make.com/en/pricing) — 2026-12-02 確認
-17. [Make Developer Hub — Make MCP Server](https://developers.make.com/mcp-server/make-mcp-server) — 2026-12-02 確認
-18. [Make Help Center — Credits](https://help.make.com/credits) — 2026-12-02 確認
-19. [IFTTT Plans & Pricing](https://ifttt.com/plans) — 2026-12-02 確認
-20. [IFTTT Help Center — What are credits and how do they work?](https://help.ifttt.ai/hc/en-us/articles/57322299076763-What-are-credits-and-how-do-they-work) — 2026-12-02 確認
-21. [IFTTT Help Center — Chapter 3: Creating and exploring Applets with MCP](https://help.ifttt.ai/hc/en-us/articles/59074333522331-Chapter-3-Creating-and-exploring-Applets-with-MCP) — 2026-12-02 確認
-22. [Microsoft Power Automate — Pricing](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing) — 2026-12-02 確認
+9. [Zapier — Task rates](https://zapier.com/pricing/rates) — 2026-12-03 確認
+10. [Zapier Help — How is task usage measured in Zapier?](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier) — 2026-12-03 確認
+11. [Zapier Docs — Get started with Next Gen Zaps](https://docs.zapier.com/zaps/get-started-with-zaps) — 2026-12-03 確認
+12. [Zapier Docs — Next Gen Zap limitations](https://docs.zapier.com/zaps/zap-limitations) — 2026-12-03 確認
+13. [Zapier Docs — MCP: Usage and billing](https://docs.zapier.com/mcp/overview/usage) — 2026-12-03 確認
+14. [Zapier Docs — How Zapier MCP tools work](https://docs.zapier.com/mcp/overview/how-tools-work) — 2026-12-03 確認
+15. [Zapier Docs — How Next Gen Zaps and the Zapier SDK are billed](https://docs.zapier.com/zaps/how-zaps-and-the-zapier-sdk-are-billed) — 2026-12-03 確認
+16. [Make Pricing](https://www.make.com/en/pricing) — 2026-12-03 確認
+17. [Make Developer Hub — Make MCP Server](https://developers.make.com/mcp-server/make-mcp-server) — 2026-12-03 確認
+18. [Make Help Center — Credits](https://help.make.com/credits) — 2026-12-03 確認
+19. [IFTTT Plans & Pricing](https://ifttt.com/plans) — 2026-12-03 確認
+20. [IFTTT Help Center — What are credits and how do they work?](https://help.ifttt.ai/hc/en-us/articles/57322299076763-What-are-credits-and-how-do-they-work) — 2026-12-03 確認
+21. [IFTTT Help Center — Chapter 3: Creating and exploring Applets with MCP](https://help.ifttt.ai/hc/en-us/articles/59074333522331-Chapter-3-Creating-and-exploring-Applets-with-MCP) — 2026-12-03 確認
+22. [Microsoft Power Automate — Pricing](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing) — 2026-12-03 確認

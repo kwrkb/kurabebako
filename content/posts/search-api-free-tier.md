@@ -1,7 +1,7 @@
 +++
 title = '検索 API 6 つの無料枠比較: 毎月戻るか、カードは要るか'
 date = '2026-11-26T22:28:00+09:00'
-lastmod = '2026-11-26'
+lastmod = '2026-12-03'
 draft = false
 summary = 'Tavily・SerpApi・Exa・Brave Search API・SearchApi・Serper を、検索 API の無料枠が毎月戻るか、カード登録なしで動かせるか、1,000 回検索したときの金額で比較。Tavily は検索の深さ、Exa は検索の種類と結果の件数で 1 回の消費が変わり、SerpApi は直後に送った同じ検索を数えないことを実行で確かめた。'
 categories = ['developer-tools']
@@ -209,7 +209,7 @@ Google の検索結果を返す API で、月額プランを持たず、クレ�
 向かない: 少ない回数を月ごとに払いたい（最小の購入単位が大きい）
 {{< /fit >}}
 
-- **料金体系**: 上位の購入単位ほど、クレジットの単価と 1 秒あたりのクエリ数の上限が上がります [10]
+- **料金体系**: 上位の購入単位ほど、クレジットの単価が下がり、1 秒あたりのクエリ数の上限が上がります [10]
 - **制約**: 検索の種類やオプションごとに何クレジットを消費するかは、トップページの料金の節には書かれていません [10]
 - **前提条件**: 無料のクエリには、有効期限の記載も、毎月戻るという記載もありません。有効期限の記載があるのは有料のクレジットだけです [10]
 - **検証した内容**: 公式のトップページ（料金の節と FAQ）を 2026-11-26 に確認しました。アカウントを作っていないため、実行はしていません
@@ -257,18 +257,18 @@ SearchApi と Serper の無料枠には毎月戻るという記載が無いの�
 
 ## 出典
 
-1. [Tavily Docs — Credits & Pricing](https://docs.tavily.com/documentation/api-credits) — 2026-11-26 確認
-2. [Tavily Docs — Rate Limits](https://docs.tavily.com/documentation/rate-limits) — 2026-11-26 確認
-3. [Tavily Docs — API Reference: Search](https://docs.tavily.com/documentation/api-reference/endpoint/search) — 2026-11-26 確認
-4. [Tavily Docs — API Reference: Usage](https://docs.tavily.com/documentation/api-reference/endpoint/usage) — 2026-11-26 確認
-5. [SerpApi Plans and Pricing](https://serpapi.com/pricing) — 2026-11-26 確認
-6. [SerpApi — Account API](https://serpapi.com/account-api) — 2026-11-26 確認
-7. [Exa API Pricing](https://exa.ai/pricing) — 2026-11-26 確認
-8. [Brave Search API](https://brave.com/search/api/) — 2026-11-26 確認
-9. [SearchApi Pricing](https://www.searchapi.io/pricing) — 2026-11-26 確認
-10. [Serper](https://serper.dev/) — 2026-11-26 確認
-11. [SerpApi — Google Search Engine Results API](https://serpapi.com/search-api) — 2026-11-26 確認
-12. [Exa Docs — Billing and Rate Limits](https://exa.ai/docs/admin/billing) — 2026-11-26 確認
-13. [Exa Docs — Search](https://exa.ai/docs/reference/search) — 2026-11-26 確認
-14. [Exa Docs — Error Codes](https://exa.ai/docs/admin/error-codes) — 2026-11-26 確認
-15. [Exa Docs — Get API key usage](https://exa.ai/docs/reference/team-management/get-api-key-usage) — 2026-11-26 確認
+1. [Tavily Docs — Credits & Pricing](https://docs.tavily.com/documentation/api-credits) — 2026-12-03 確認
+2. [Tavily Docs — Rate Limits](https://docs.tavily.com/documentation/rate-limits) — 2026-12-03 確認
+3. [Tavily Docs — API Reference: Search](https://docs.tavily.com/documentation/api-reference/endpoint/search) — 2026-12-03 確認
+4. [Tavily Docs — API Reference: Usage](https://docs.tavily.com/documentation/api-reference/endpoint/usage) — 2026-12-03 確認
+5. [SerpApi Plans and Pricing](https://serpapi.com/pricing) — 2026-12-03 確認
+6. [SerpApi — Account API](https://serpapi.com/account-api) — 2026-12-03 確認
+7. [Exa API Pricing](https://exa.ai/pricing) — 2026-12-03 確認
+8. [Brave Search API](https://brave.com/search/api/) — 2026-12-03 確認
+9. [SearchApi Pricing](https://www.searchapi.io/pricing) — 2026-12-03 確認
+10. [Serper](https://serper.dev/) — 2026-12-03 確認
+11. [SerpApi — Google Search Engine Results API](https://serpapi.com/search-api) — 2026-12-03 確認
+12. [Exa Docs — Billing and Rate Limits](https://exa.ai/docs/admin/billing) — 2026-12-03 確認
+13. [Exa Docs — Search](https://exa.ai/docs/reference/search) — 2026-12-03 確認
+14. [Exa Docs — Error Codes](https://exa.ai/docs/admin/error-codes) — 2026-12-03 確認
+15. [Exa Docs — Get API key usage](https://exa.ai/docs/reference/team-management/get-api-key-usage) — 2026-12-03 確認
