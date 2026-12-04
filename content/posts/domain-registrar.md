@@ -1,9 +1,9 @@
 +++
-title = 'ドメインレジストラ 6 社を比較: 取得費と更新費の差・Whois 代行・API で空き確認と取得ができるかで選ぶ'
+title = 'ドメイン取得サービス 6 社比較: 更新費・Whois 代行・API の有無で選ぶ'
 date = '2026-11-03T13:32:45+09:00'
 lastmod = '2026-12-03'
 draft = false
-summary = 'ドメインを取得する窓口（レジストラ）を、スタードメイン・Cloudflare Registrar・XServer ドメイン・ムームードメイン・お名前.com・Porkbun の 6 社で比較。.com と .jp の取得費と 2 年目以降の更新費、Whois 代行の費用、API や CLI・MCP で空き確認と取得ができるかを並べる。スタードメインは Star8 CLI で保有ドメインの参照を、Cloudflare は API で空き確認と価格の取得を、Porkbun は購入の権限が無い API キーで空き確認から DNS レコードの作成と削除までを、ムームードメインは公式 MCP で空き確認と .com の見積までを実行して確認した。'
+summary = 'ドメイン取得サービス（レジストラ）を、スタードメイン・Cloudflare Registrar・XServer ドメイン・ムームードメイン・お名前.com・Porkbun の 6 社で比較。国内で取得後の DNS や Whois の管理まで CLI に任せるならスタードメイン、.com を原価で買い空き確認から取得まで API で済ませるなら Cloudflare Registrar が条件を満たす。.com と .jp の取得費と 2 年目以降の更新費、Whois 代行の費用、API や CLI・MCP で空き確認と取得ができるかを並べる。スタードメイン・Cloudflare・Porkbun・ムームードメインは、API や CLI、MCP を実際に動かして確認した。'
 categories = ['hosting']
 tags = ['domain', 'star-domain', 'cloudflare', 'xserver', 'muumuu-domain', 'onamae', 'porkbun']
 # OGP 用の画像。本文と一覧には出さない（hidden）。生成は desk の images/draw-domain-registrar.py
@@ -32,6 +32,8 @@ AI にドメインの空き確認から取得、DNS の設定まで任せたい�
 | .com や .net を原価で買い、空き確認から取得まで API だけで済ませたい | [Cloudflare Registrar](#cloudflare-registrar) | 「料金」列（取得と更新が同額）と「前提条件」列（読み取りトークンで空き確認まで） |
 | 初年度の費用を抑えて 1 個目を取り、更新費も先に確かめたい | [XServer ドメイン](#xserver-ドメイン) | 「無料枠」列（はじめての方の取得）と「主な制約」列（検索結果に更新費が並ぶ） |
 | 前払いなしで、AI クライアントから MCP だけで空き確認と見積まで進めたい | [ムームードメイン](#ムームードメイン) | 「前提条件」列（公式 MCP はアカウントのみ） |
+
+{{< cta "star-domain" >}}
 
 ## 比較表
 

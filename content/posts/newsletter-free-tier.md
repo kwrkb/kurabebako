@@ -36,6 +36,8 @@ tags = ['newsletter', 'buttondown', 'kit', 'mailerlite', 'beehiiv', 'brevo']
 国内の事業者を円建て・日本語の画面で、有料プランを主役に比べた記事は[国内のメール配信システム 4 つの比較](/posts/bulk-email-japan/)です。
 会社名や屋号での申込や、日本語のサポートが条件ならそちらを見てください。
 
+{{< cta id="buttondown" text="Buttondown の Free プランに登録する（カード登録なし）" >}}
+
 ## 比較表
 
 2026-10-23 時点の公式情報に基づきます。出典は末尾の番号に対応しています。

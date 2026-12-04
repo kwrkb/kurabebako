@@ -32,6 +32,8 @@ tags = ['uptime-monitoring', 'uptimerobot', 'better-stack', 'checkly', 'cronitor
 | 少数の監視で、通知はメールと Slack で足り、監視の地点を選びたい | [Better Stack](#better-stackuptime) | 「主な制約」列（無料枠の通知先と地点）と「前提条件」列（カード不要） |
 | ごく少数で最小構成にし、CLI と API で操作する | [Cronitor](#cronitor) | 「前提条件」列（公式 CLI と API、カード不要）。件数は「無料枠」列 |
 
+{{< cta id="uptimerobot" text="UptimeRobot の Free プランに登録する（カード登録なし）" >}}
+
 ## 比較表
 
 2026-11-03 時点の公式情報に基づきます。出典は末尾の番号に対応しています。対象名を押すと、その対象の詳細に移ります。

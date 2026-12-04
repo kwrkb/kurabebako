@@ -35,6 +35,8 @@ tags = ['error-tracking', 'better-stack', 'rollbar', 'sentry', 'honeybadger', 'g
 
 アプリの外から URL を叩いて、落ちたら知らせる仕組みを探しているなら、[死活監視の無料枠比較](/posts/uptime-monitoring-free-tier/)が対象です。
 
+{{< cta id="better-stack" text="Better Stack の Free プランに登録する" >}}
+
 ## 比較表
 
 2026-11-03 時点の公式情報に基づきます。出典は末尾の番号に対応しています。
