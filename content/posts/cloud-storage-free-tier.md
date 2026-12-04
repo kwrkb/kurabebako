@@ -2,7 +2,7 @@
 title = 'クラウドストレージ 6 つの無料プラン比較: WebDAV や API で無料のまま動かせるか'
 date = '2026-09-30T06:54:12+09:00'
 # 最終確認日。出典の確認日・実行検証の最終日と揃え、再検証したら更新する（ヘッダーに出る）
-lastmod = '2026-12-03'
+lastmod = '2026-12-04'
 draft = false
 summary = 'Koofr・XServer ドライブ・pCloud・MEGA・Icedrive・Internxt の無料プランを、容量ではなく「WebDAV・API・CLI で無料のまま動かせるか」と「スクリプトに渡す認証が本体のパスワードかどうか」で比較。無料で WebDAV と REST API の両方が使え、アプリ専用パスワードで認証できるのは Koofr で、pCloud は WebDAV と rsync が無料プランでも使えると公式に明記されています。'
 # tags / categories は URL に載るため英語（小文字・ハイフン区切り）で書く
@@ -146,7 +146,10 @@ Internxt: 1
   | フォルダ削除 → 確認 | 204 → 404 |
 
   種別の制限はありませんでした。公式の上限は 1 ファイル 100 MB ですが、WebDAV では 101 MiB のファイルを保存できました。上限がブラウザの画面側で効くのかは確かめていません。
-  認証なしで読める `status.php` は、製品名 `XDRIVE`、バージョン 16.0.4 を返しました。WebDAV の経路（`remote.php/webdav`）は Nextcloud と同じ形式です
+  認証なしで読める `status.php` は、製品名 `XDRIVE`、バージョン 16.0.4 を返しました。WebDAV の経路（`remote.php/webdav`）は Nextcloud と同じ形式です。
+  2026-12-04 に、101 MiB のファイルを除く手順を同じスクリプトで流し直し、結果は表と同じでした。下の動画は、そのときの実行ログの再生です
+
+{{< video src="cloud-storage-free-tier-xserver-drive-webdav.mp4" alt="XServer ドライブのフリープランに WebDAV で接続した実行ログの再生。一覧が 207、フォルダ作成とテキスト・html・zip・exe のアップロードが 201、取得が 200 で sha256 一致、フォルダ削除が 204、削除後の確認が 404 の順に、端末の画面に 1 行ずつ出る" caption="動画: XServer ドライブのフリープランで、WebDAV の一覧・フォルダ作成・アップロード・取得・削除を通した実行ログの再生（2026-12-04。約 36 秒、音声なし）。行はスクリプトが出したログのままで、ID とサーバー名は伏せてあります。行と行の間隔は実際の所要時間です" >}}
 
 {{< cta "xserver-drive" >}}
 

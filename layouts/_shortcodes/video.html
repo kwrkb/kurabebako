@@ -1,0 +1,30 @@
+{{- /* static/videos/ に置いた短い動画（検証の実行ログの再生など）を本文に置く。
+       JS は使わず、ブラウザ標準の <video controls> だけで再生する。
+       preload="none" とポスター画像にしているのは、再生を押すまで動画本体を読み込ませないため（記事を開いただけの読者の通信量を増やさない）。
+       ポスターは動画と同じ名前の .jpg を置く。動画かポスターが無い・alt が無いときはビルドを止める
+       （リンク切れの検査は <source> の src は見るが poster は見ないので、ここで確かめる）。
+       動画は desk の images/render-terminal-log.py で作る（720×540。画面の録画ではなく、伏せ字済みのログの再生）。
+       {{< video src="cloud-storage-free-tier-xserver-drive-webdav.mp4" alt="…" caption="動画: …" >}} */ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" -}}
+{{- if not (strings.HasSuffix $src ".mp4") -}}
+  {{- errorf "video: src は static/videos/ にある .mp4 のファイル名で書いてください（%q）: %s" $src .Position -}}
+{{- end -}}
+{{- $poster := replaceRE `\.mp4$` ".jpg" $src -}}
+{{- if not (fileExists (printf "static/videos/%s" $src)) -}}
+  {{- errorf "video: static/videos/%s が見つかりません: %s" $src .Position -}}
+{{- end -}}
+{{- if not (fileExists (printf "static/videos/%s" $poster)) -}}
+  {{- errorf "video: ポスター画像 static/videos/%s が見つかりません: %s" $poster .Position -}}
+{{- end -}}
+{{- if not $alt -}}
+  {{- errorf "video: alt（動画の内容の説明）を書いてください: %s" .Position -}}
+{{- end -}}
+<figure class="figure-video">
+  <video controls preload="none" playsinline width="{{ .Get "width" | default "720" }}" height="{{ .Get "height" | default "540" }}" poster="/videos/{{ $poster }}" aria-label="{{ $alt }}">
+    <source src="/videos/{{ $src }}" type="video/mp4">
+  </video>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

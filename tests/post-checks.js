@@ -93,6 +93,8 @@ const quick = (target) => `| こういう条件なら | 対象 | 決め手 |\n| 
 // 任意の「よくある質問」節と要点カード（fit）。valid.md には入れず、ここで差し込む
 const FAQ = "## よくある質問\n\n### 無料で使えますか？\n\nサンプル A は無料です。\n\n";
 const fit = (kind, body) => `{{< fit ${kind} >}}\n${body}\n{{< /fit >}}\n\n`;
+const video = (args) => `{{< video ${args} >}}\n\n`;
+const VIDEO_SRC = fs.readdirSync(path.join(root, "static", "videos")).find((f) => f.endsWith(".mp4"));
 const FIT_BODY = "向く: 試すだけの用途\n向かない: 上限を超える用途";
 
 // expect: null = ビルドが通る / 配列 = ビルドが止まり、どの文言もログに出る
@@ -164,6 +166,12 @@ const cases = [
   { name: "fit を正しく使う", make: (s) => swap(s, "- **料金体系**", fit("run", FIT_BODY) + "- **料金体系**"), expect: null },
   { name: "fit の引数が run / spec 以外", make: (s) => swap(s, "- **料金体系**", fit("done", FIT_BODY) + "- **料金体系**"), expect: [E_FIT_KIND] },
   { name: "fit に「向かない:」が無い", make: (s) => swap(s, "- **料金体系**", fit("spec", "向く: 試すだけの用途") + "- **料金体系**"), expect: [E_FIT_ROWS] },
+
+  // 動画 video。static/videos/ の実物（動画と同じ名前のポスター）を引く。テスト用の動画は置かない
+  { name: "video を正しく使う", make: (s) => swap(s, "- **料金体系**", video(`src="${VIDEO_SRC}" alt="実行ログの再生"`) + "- **料金体系**"), expect: null,
+    html: { has: ['class="figure-video"', 'preload="none"', `poster="/videos/${VIDEO_SRC.replace(/\.mp4$/, ".jpg")}"`] } },
+  { name: "video の動画ファイルが無い", make: (s) => swap(s, "- **料金体系**", video('src="no-such-video.mp4" alt="実行ログの再生"') + "- **料金体系**"), expect: ["video: static/videos/no-such-video.mp4 が見つかりません"] },
+  { name: "video に alt が無い", make: (s) => swap(s, "- **料金体系**", video(`src="${VIDEO_SRC}"`) + "- **料金体系**"), expect: ["video: alt（動画の内容の説明）を書いてください"] },
   { name: "早見表の対象がアンカーリンク", make: (s) => swap(s, "## 比較表\n", quick("[サンプル A](#サンプル-a)") + "## 比較表\n"), expect: null },
   { name: "早見表の対象がリンクでない", make: (s) => swap(s, "## 比較表\n", quick("サンプル A") + "## 比較表\n"), expect: [E_QUICK_LINK] },
   {
