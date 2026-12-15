@@ -1,11 +1,17 @@
 +++
 title = 'Wix・STUDIO・Jimdo の無料プラン比較: AI にホームページの作成と更新を任せられるか'
-date = '2026-12-15T00:10:00+09:00'
+date = '2026-12-15T20:04:00+09:00'
 lastmod = '2026-12-15'
-draft = true
+draft = false
 summary = 'コードを書かずにホームページを作れる Wix・STUDIO・Jimdo を、無料のままどこまで公開できるか、AI が API や MCP から作成・更新まで触れるか、何をすると有料になるかで比較。Wix は無料プランで発行した API キーで、サイトの作成・公開・ブログ記事の追加までを実行で確かめた。'
 categories = ['hosting']
 tags = ['website-builder', 'wix', 'studio', 'jimdo']
+# OGP 用の画像。本文と一覧には出さない（hidden）。生成は desk の images/
+[cover]
+  image = '/images/og/homepage-builder-free-tier.jpg'
+  alt = 'ホームページ作成サービスの無料プラン比較'
+  hidden = true
+  hiddenInList = true
 +++
 
 ## 結論
