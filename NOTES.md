@@ -19,9 +19,10 @@
 | アフィリエイト案件の台帳 | `data/affiliates.toml`（id → 表示名・URL） |
 | PR 表記・リンクボタン・ランキング | `layouts/_shortcodes/{pr,cta,ranking}.html`、見た目は `assets/css/extended/affiliate.css` |
 | 棒グラフ・SVG 図 | `layouts/_shortcodes/{bars,svg}.html`、見た目は `assets/css/extended/charts.css`。SVG 本体は `assets/figures/`（比較記事の分岐図は `<slug>-flow.svg`、作例の構成図は `<slug>-arch.svg`） |
-| OGP 画像 | `static/images/og/<slug>.jpg`（記事の `cover.image`、hidden）。生成は desk の `images/gen.sh` |
+| OGP 画像 | `static/images/og/<slug>.jpg`（記事の `cover.image`、hidden）。作り方は 2 通りで、最近の記事は desk の `images/draw-<slug>.py`（Pillow で描画）→ `images/og.py`（1200x630 の JPEG にしてサイト側へ置く）。画像生成を使う `images/gen.sh` も最後に `og.py` を呼ぶ |
 | 作例の本文に載せる画像（受信画面などの証拠） | `static/images/examples/<slug>/`。元のスクリーンショットと切り出しの記録は desk の `research/<slug>/` |
 | 記事の規約違反をビルドで止める仕組み | `layouts/_partials/extend_post_content.html`（本文描画後の検査。作例は同じ partial から `example_checks.html` に分かれる）、`site_checks.html`（トップ描画時のサイト全体の検査）と各 shortcode の `errorf` |
+| 記事が 1 本だけのタグ・カテゴリの noindex | 判定は `layouts/_partials/thin_term.html`。`extend_head.html`（robots の meta）と `layouts/sitemap.xml`（sitemap から外す）の両方が呼ぶ |
 | なぜその構成なのか | `LESSONS.md`、各設定ファイルのコメント |
 
 ## テーマの実体の場所
@@ -58,11 +59,12 @@ shortcode は本文中の出現順に処理され、`.Page.Store` に印を残�
 HTML コメントが残っている記事を `errorf` で止める。
 
 同じ partial で、`content/posts/` の単ページにだけ「記事の型」の検査を掛ける（about / privacy / contact は対象外）。
-見るのは front matter の必須 5 キー（`os.ReadFile` でファイルを読み直す。Hugo が date や summary を補うため
+見るのは front matter の必須 5 キー（`front_matter.html` がファイルを読み直す。Hugo が date や summary を補うため
 `.Params` では「書いてあるか」を判定できない）、slug / tags / categories が英小文字・数字・ハイフンであること、
-H2 が型の 6 節と同じ順で並ぶこと、「比較表」節の最初の表が 7 列で各行に `verified` shortcode があること、
-表に `verified run` が 1 つ以上あること。「出典」節の各行が `— YYYY-MM-DD 確認` で終わり、
-`lastmod` がその最新日より古くないこと（ISO の日付文字列は辞書順で比べられる）。`.RawContent` は CRLF の記事もあるので `\r` を落としてから正規表現を掛ける。
+H2 が型の節と同じ順で並ぶこと（「よくある質問」だけは任意で、用途別の選び方と出典の間に置ける）、「比較表」節の最初の表が 7 列で各行に `verified` shortcode があること、
+表に `verified run` が 1 つ以上あること、結論の早見表の列と「対象」セルのアンカーリンク、体験や主観を示す表現と扱わない領域の語が無いこと。
+「出典」節は `source_checks.html` が見る（連番・URL・`— YYYY-MM-DD 確認`・本文の `[n]` の範囲・`lastmod` が最新の確認日より古くないこと）。
+`front_matter.html` と `source_checks.html` は作例の検査と共用。`.RawContent` は CRLF の記事もあるので `\r` を落としてから正規表現を掛ける。
 
 `content/examples/` の単ページ（作例）には比較記事の検査を掛けず、同じ partial が `example_checks.html` を呼ぶ。
 見出しの構成が別（9 節）で、体験や主観の表現を止めないため。HTML コメントが残っている記事を止めるのは共通で、
