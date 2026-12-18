@@ -58,6 +58,20 @@
   padding-right: 3.5rem;
 }
 
+/* バッジが 2 つ以上のカード（{{< fit run calc >}}）は、右上に重ねると 1 行目の本文を大きく削るので、
+   カードの 1 行目として右寄せで並べ、本文の右の余白は外す */
+.fit-multi .fit-badge {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-bottom: 0.4rem;
+}
+
+.fit-multi .fit-row:first-child dd {
+  padding-right: 0;
+}
+
 /* 狭い画面ではラベルと本文を縦に並べる（6.5rem のラベル列が本文を細くしすぎるため） */
 @media (max-width: 480px) {
   .post-content .fit-row {

@@ -1,5 +1,5 @@
 /* 検証区分バッジ（verified shortcode）。
-   「実行」は塗り、「仕様」は枠線だけにして、色が判別できない環境でも形で区別がつくようにする。
+   「実行」は塗り、「仕様」は実線の枠、「計算」は破線の枠にして、色が判別できない環境でも形で区別がつくようにする。
    色はアクセントカラー（accent.css）に乗せ、ダークモードに追従させる */
 
 .verified {
@@ -21,4 +21,20 @@
 .verified-spec {
   background: transparent;
   color: var(--accent);
+}
+
+.verified-calc {
+  background: transparent;
+  color: var(--accent);
+  border-style: dashed;
+}
+
+/* 1 つの対象に複数の区分が当たるとき（{{< verified spec calc >}}）は横に並べる。
+   バッジは nowrap なので、セルが狭ければバッジの間で折り返す。折り返した行どうしが詰まらないよう下にも少し空ける */
+.verified + .verified {
+  margin-left: 0.25rem;
+}
+
+td .verified {
+  margin-block: 0.1rem;
 }

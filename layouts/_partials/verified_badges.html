@@ -1,0 +1,39 @@
+{{- /* 検証区分のバッジを 1 つ以上まとめて返す。verified と fit の両 shortcode が呼ぶ
+       （区分の辞書を 2 か所に持つと、片方だけ直して食い違うため）。
+       区分は 3 つで、根拠の種類に優劣は付けない（VISION.md の差別化。2026-12-18）。
+         run  → 実行（AI が実際に試した操作と結果）
+         spec → 仕様（公式の一次情報で確認した内容）
+         calc → 計算（公式情報をもとに、仮定を置いて算出した値。単位の換算だけなら spec）
+       1 つの対象に複数の区分が当たるときは、空白区切りで run → spec → calc の順に並べる。
+       未知の区分・重複・順の違いはビルドを止める（同じ組み合わせの書き方を 1 通りにする）。
+       引数: kinds（区分の slice）、caller（エラー文言に出す shortcode 名）、position（同じく位置）。
+       出力に改行を含めない（表のセルの中で使うので、改行が入ると Markdown の表が壊れる） */ -}}
+{{- $labels := dict "run" "実行" "spec" "仕様" "calc" "計算" -}}
+{{- $order := slice "run" "spec" "calc" -}}
+{{- $kinds := .kinds | default slice -}}
+{{- $caller := .caller -}}
+{{- $position := .position -}}
+{{- if not $kinds -}}
+  {{- errorf "%s: 区分がありません。run / spec / calc を 1 つ以上渡してください: %s" $caller $position -}}
+{{- end -}}
+{{- $known := true -}}
+{{- range $kinds -}}
+  {{- if not (index $labels .) -}}
+    {{- $known = false -}}
+    {{- errorf "%s: 区分は run / spec / calc のみ（%q が渡された）: %s" $caller . $position -}}
+  {{- end -}}
+{{- end -}}
+{{- if $known -}}
+  {{- $canon := slice -}}
+  {{- range $order -}}
+    {{- if in $kinds . -}}{{- $canon = $canon | append . -}}{{- end -}}
+  {{- end -}}
+  {{- if ne (delimit $kinds " ") (delimit $canon " ") -}}
+    {{- errorf "%s: 区分は重複させず、run → spec → calc の順に並べてください（%q が渡された）: %s" $caller (delimit $kinds " ") $position -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range $kinds -}}
+  {{- $out = $out | append (printf `<span class="verified verified-%s">%s</span>` . (index $labels . | default .)) -}}
+{{- end -}}
+{{- return (delimit $out "" | safeHTML) -}}

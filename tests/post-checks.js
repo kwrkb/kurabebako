@@ -48,11 +48,22 @@ function swap(src, from, to) {
 const RUN = "{{< verified run >}}";
 const SPEC = "{{< verified spec >}}";
 const noBadge = (s) => swap(s, `| ${SPEC} |`, "| 仕様 |");
+const CALC = "{{< verified calc >}}";
 const noRun = (s) => swap(s, RUN, SPEC);
+// 区分セルを差し替える。valid.md の 1 行目（サンプル A）は run、2 行目（サンプル B）は spec
+const kindA = (s, kinds) => swap(s, `| ${RUN} |`, `| {{< verified ${kinds} >}} |`);
+const kindB = (s, kinds) => swap(s, `| ${SPEC} |`, `| {{< verified ${kinds} >}} |`);
+// 「比較の前提」節に足す項目。計算（calc）と複数区分を使う記事に要る
+const PREMISE = "- 対象に含めたもの: サンプル A と B です。\n";
+const withCalcNote = (s) => swap(s, PREMISE, PREMISE + "- 計算の前提と式: 現行の料金が続くと仮定し、取得料 + 更新料 × 9 年で求めます [1]。\n");
+const withMultiNote = (s) => swap(s, PREMISE, PREMISE + "- 検証区分の内訳: 料金は仕様、10 年の総額は計算です。\n");
 const noTable = (s) => s.split("\n").filter((line) => !line.startsWith("|")).join("\n");
 
 const E_BADGE = "比較表の「検証区分」列に";
-const E_RUN = "の対象が 1 つもありません";
+const E_KIND = "区分は run / spec / calc のみ";
+const E_ORDER = "run → spec → calc の順に並べてください";
+const E_CALC_NOTE = "「- 計算の前提と式:」の項目がありません";
+const E_MULTI_NOTE = "「- 検証区分の内訳:」の項目がありません";
 const E_TABLE = "「比較表」節に表がありません";
 const E_H2 = "H2 の構成が型と違います";
 const E_SEG = "「比較表」節を切り出せません";
@@ -60,7 +71,7 @@ const E_VOICE = "体験や主観を示す表現があります";
 const E_YMYL = "扱わない領域（YMYL）の語があります";
 const E_FAQ_POS = "「## よくある質問」は「## 用途別の選び方」と「## 出典」の間にだけ置けます";
 const E_FAQ_Q = "「？」で終わる質問文にしてください";
-const E_FIT_KIND = "fit: 第 1 引数は run か spec のみ";
+const E_FIT_KIND = "fit: 区分は run / spec / calc のみ";
 const E_FIT_ROWS = "fit には「向く:」と「向かない:」の 2 行が要ります";
 const E_QUICK_LINK = "結論の早見表の「対象」セルは詳細の見出しへのアンカーリンク";
 const E_QUICK_COLS = "結論の早見表の列が型と違います";
@@ -113,10 +124,11 @@ const cases = [
     make: (s) => noBadge(swap(s, "## 比較表\n", "## 比較表 \n")),
     expect: [E_BADGE],
   },
+  // 2026-12-18 に「実行が 1 つも無いと止まる」検査を外した（主役はどの区分でもよい）。以前は E_RUN で止まっていたケース
   {
-    name: "見出し末尾にタブ + 実行区分なし",
+    name: "見出し末尾にタブ + 全行 spec（実行なしでも通る）",
     make: (s) => noRun(swap(s, "## 比較表\n", "## 比較表\t\n")),
-    expect: [E_RUN],
+    expect: null,
   },
   {
     name: "「## 比較の前提」の末尾に半角スペース + 表なし",
@@ -125,7 +137,35 @@ const cases = [
   },
 
   { name: "検証区分の無い行", make: noBadge, expect: [E_BADGE] },
-  { name: "実行区分が存在しない", make: noRun, expect: [E_RUN] },
+  { name: "全行 spec（実行なしでも通る）", make: noRun, expect: null, html: { has: ['class="verified verified-spec"'], not: ["verified-run"] } },
+
+  // 検証区分は run / spec / calc の 3 つ。1 つのセルに複数並べてよい（run → spec → calc の順）。
+  // calc を使う記事は「計算の前提と式」、複数区分を並べる記事は「検証区分の内訳」を「比較の前提」に書く
+  {
+    name: "全行 calc（前提の項目あり）",
+    make: (s) => withCalcNote(kindB(kindA(s, "calc"), "calc")),
+    expect: null,
+    html: { has: ['class="verified verified-calc">計算</span>'], not: ["verified-run", "verified-spec"] },
+  },
+  { name: "calc を使い、計算の前提と式の項目が無い", make: (s) => kindB(s, "calc"), expect: [E_CALC_NOTE] },
+  {
+    name: "run / spec calc の混在（両方の項目あり）",
+    make: (s) => withMultiNote(withCalcNote(kindB(s, "spec calc"))),
+    expect: null,
+    html: { has: ['<span class="verified verified-spec">仕様</span><span class="verified verified-calc">計算</span>', "verified-run"] },
+  },
+  { name: "複数区分を並べ、内訳の項目が無い", make: (s) => kindA(s, "run spec"), expect: [E_MULTI_NOTE] },
+  { name: "複数区分 + calc で、内訳の項目だけ無い", make: (s) => withCalcNote(kindB(s, "spec calc")), expect: [E_MULTI_NOTE] },
+  { name: "3 区分とも並べる（両方の項目あり）", make: (s) => withMultiNote(withCalcNote(kindA(s, "run spec calc"))), expect: null },
+  { name: "未知の区分", make: (s) => kindB(s, "done"), expect: [E_BADGE, `verified: ${E_KIND}`] },
+  { name: "区分の順が違う", make: (s) => withMultiNote(withCalcNote(kindB(s, "calc spec"))), expect: [E_ORDER] },
+  { name: "区分の重複", make: (s) => withMultiNote(kindA(s, "run run")), expect: [E_ORDER] },
+  { name: "区分の引数が無い", make: (s) => swap(s, `| ${SPEC} |`, "| {{< verified >}} |"), expect: [E_BADGE] },
+  {
+    name: "凡例に書いた verified calc は数えない",
+    make: (s) => swap(s, PREMISE, PREMISE + `- 検証区分の意味: ${CALC} = 仮定を置いて算出した値。\n`),
+    expect: null,
+  },
   { name: "比較表が存在しない（節はある）", make: noTable, expect: [E_TABLE] },
   {
     name: "比較表が存在しない（節ごと無い）",
@@ -162,9 +202,25 @@ const cases = [
     make: (s) => swap(s, "## 出典\n", "## よくある質問\n\n### 無料で使えるか\n\nサンプル A は無料です。\n\n## 出典\n"),
     expect: [E_FAQ_Q],
   },
-  // 要点カード fit。引数は run / spec、行は「向く:」「向かない:」の 2 行
+  // 要点カード fit。引数は run / spec / calc（複数可）、行は「向く:」「向かない:」の 2 行
   { name: "fit を正しく使う", make: (s) => swap(s, "- **料金体系**", fit("run", FIT_BODY) + "- **料金体系**"), expect: null },
-  { name: "fit の引数が run / spec 以外", make: (s) => swap(s, "- **料金体系**", fit("done", FIT_BODY) + "- **料金体系**"), expect: [E_FIT_KIND] },
+  { name: "fit の引数が run / spec / calc 以外", make: (s) => swap(s, "- **料金体系**", fit("done", FIT_BODY) + "- **料金体系**"), expect: [E_FIT_KIND] },
+  { name: "fit の引数が無い", make: (s) => swap(s, "- **料金体系**", "{{< fit >}}\n" + FIT_BODY + "\n{{< /fit >}}\n\n- **料金体系**"), expect: ["fit: 区分がありません"] },
+  {
+    name: "fit calc（前提の項目あり）",
+    make: (s) => withCalcNote(swap(s, "- **料金体系**", fit("calc", FIT_BODY) + "- **料金体系**")),
+    expect: null,
+    html: { has: ['<div class="fit">', 'class="verified verified-calc">計算</span>'], not: ["fit-multi"] },
+  },
+  { name: "fit calc で、計算の前提と式の項目が無い", make: (s) => swap(s, "- **料金体系**", fit("calc", FIT_BODY) + "- **料金体系**"), expect: [E_CALC_NOTE] },
+  {
+    name: "fit run calc（両方の項目あり）",
+    make: (s) => withMultiNote(withCalcNote(swap(s, "- **料金体系**", fit("run calc", FIT_BODY) + "- **料金体系**"))),
+    expect: null,
+    html: { has: ['<div class="fit fit-multi">'] },
+  },
+  { name: "fit run spec で、内訳の項目が無い", make: (s) => swap(s, "- **料金体系**", fit("run spec", FIT_BODY) + "- **料金体系**"), expect: [E_MULTI_NOTE] },
+  { name: "fit の区分の順が違う", make: (s) => withMultiNote(swap(s, "- **料金体系**", fit("spec run", FIT_BODY) + "- **料金体系**")), expect: [E_ORDER] },
   { name: "fit に「向かない:」が無い", make: (s) => swap(s, "- **料金体系**", fit("spec", "向く: 試すだけの用途") + "- **料金体系**"), expect: [E_FIT_ROWS] },
 
   // 動画 video。static/videos/ の実物（動画と同じ名前のポスター）を引く。テスト用の動画は置かない
@@ -192,10 +248,11 @@ const cases = [
     make: (s) => swap(swap(s, "draft = false\n", "draft = false\ntype = 'page'\n"), "## 比較表\n", "## Invalid\n"),
     expect: ["front matter の type を上書きしています"],
   },
+  // 区分はセルの中だけで見る（2026-11-06 の監査 F03。以前は行全体・節全体で探していて、表の外に置けば通っていた）
   {
-    name: "全行 spec で、表の外に verified run がある",
-    make: (s) => swap(noRun(s), "2026-09-01 時点の公式情報に基づく。", "2026-09-01 時点の公式情報に基づく。凡例: {{< verified run >}} は実行。"),
-    expect: [E_RUN],
+    name: "区分セルが文字で、表の外に verified がある",
+    make: (s) => swap(noBadge(s), "2026-09-01 時点の公式情報に基づく。", "2026-09-01 時点の公式情報に基づく。凡例: {{< verified spec >}} は仕様。"),
+    expect: [E_BADGE],
   },
   { name: "比較表の行が 7 列でない", make: (s) => swap(s, "| {{< verified run >}} | [1] |", "| {{< verified run >}} | [1] | 備考 |"), expect: ["7 列になっていません"] },
   { name: "検証区分が別の列にある", make: (s) => swap(s, "| アカウント | {{< verified run >}} | [1] |", "| {{< verified run >}} | アカウント | [1] |"), expect: ["「検証区分」列に"] },

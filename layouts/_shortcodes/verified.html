@@ -1,14 +1,10 @@
 {{- /* 比較表の「検証区分」列に置くバッジ。
-       {{< verified run >}}  → 実行（AI が実際に動かして確認した）
-       {{< verified spec >}} → 仕様（公式ドキュメントで確認したのみ）
+       {{< verified run >}}       → 実行（AI が実際に試した操作と結果）
+       {{< verified spec >}}      → 仕様（公式の一次情報で確認した内容）
+       {{< verified calc >}}      → 計算（公式情報をもとに、仮定を置いて算出した値）
+       {{< verified spec calc >}} → 1 つの対象に複数の区分が当たるとき（run → spec → calc の順、空白区切り）
        文字だけだと表の中で埋もれるので、サイトの特徴である区分を一目で分かる形にする。
        表のセル内に書くため、出力は改行を含めない（改行が入ると Markdown の表が壊れる）。
-       run / spec 以外を渡したらビルドを止める（表記ゆれを防ぐ） */ -}}
-{{- $kind := .Get 0 -}}
-{{- $labels := dict "run" "実行" "spec" "仕様" -}}
-{{- $label := index $labels $kind -}}
-{{- if not $label -}}
-  {{- errorf "verified: 引数は run か spec のみ（%q が渡された）: %s" $kind .Position -}}
-{{- end -}}
-<span class="verified verified-{{ $kind }}">{{ $label }}</span>
+       区分の辞書と検証は verified_badges.html に置く（fit と共用。未知の区分・重複・順の違いはビルドが止まる） */ -}}
+{{- partial "verified_badges.html" (dict "kinds" .Params "caller" "verified" "position" .Position) -}}
 {{- /* 末尾の改行を出さない */ -}}

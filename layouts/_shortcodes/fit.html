@@ -5,15 +5,14 @@
        向く: 無料で、API からリストとコンタクトを作って試したい
        向かない: 配信まで API で閉じたい（配信は画面操作）
        {{< /fit >}}
-       第 1 引数は verified と同じ run / spec。行は「向く:」「向かない:」の 2 行だけ。
+       引数は verified と同じ run / spec / calc。複数の区分が当たる対象は {{< fit run calc >}} のように
+       run → spec → calc の順で空白区切りに並べる（辞書と検証は verified_badges.html）。
+       行は「向く:」「向かない:」の 2 行だけ。
        数字は書かない（数字は比較表と bars に任せる規約。ここは条件の文）。
        前後を空行で区切る（続けて書くと段落にまとめられて HTML が入れ子になる） */ -}}
-{{- $kind := .Get 0 -}}
-{{- $labels := dict "run" "実行" "spec" "仕様" -}}
-{{- $label := index $labels $kind -}}
-{{- if not $label -}}
-  {{- errorf "fit: 第 1 引数は run か spec のみ（%q が渡された）: %s" $kind .Position -}}
-{{- end -}}
+{{- $badges := partial "verified_badges.html" (dict "kinds" .Params "caller" "fit" "position" .Position) -}}
+{{- /* バッジが 2 つ以上のカードは、右上に重ねずカードの 1 行目に並べる（fit.css の .fit-multi） */ -}}
+{{- $multi := gt (len (.Params | default slice)) 1 -}}
 {{- $fit := "" -}}
 {{- $unfit := "" -}}
 {{- range split (trim .Inner "\n ") "\n" -}}
@@ -34,8 +33,8 @@
 {{- if or (not $fit) (not $unfit) -}}
   {{- errorf "fit には「向く:」と「向かない:」の 2 行が要ります: %s" .Position -}}
 {{- end -}}
-<div class="fit">
-  <span class="verified verified-{{ $kind }} fit-badge">{{ $label }}</span>
+<div class="fit{{ if $multi }} fit-multi{{ end }}">
+  <span class="fit-badge">{{ $badges }}</span>
   <dl class="fit-list">
     <div class="fit-row"><dt>向く条件</dt><dd>{{ $fit | markdownify }}</dd></div>
     <div class="fit-row"><dt>向かない条件</dt><dd>{{ $unfit | markdownify }}</dd></div>

@@ -101,6 +101,8 @@
 
   {{- /* 4. 比較表の列と、各行の検証区分。「## 比較表」から「## 比較の前提」までを切り出して見る */ -}}
   {{- $header := "| 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |" -}}
+  {{- $hasCalc := false -}}
+  {{- $hasMulti := false -}}
   {{- with findRESubmatch `(?s)\n## 比較表\n(.*?)\n## 比較の前提` $raw -}}
     {{- $seg := index (index . 0) 1 -}}
     {{- $rows := apply (findRE `(?m)^\|.*$` $seg) "strings.TrimSpace" "." -}}
@@ -112,9 +114,9 @@
       {{- end -}}
       {{- /* 検証区分は対象ごとに必ず書く。文字ではなく verified shortcode で（表記ゆれを防ぐ）。
              行を | で割って 7 列（両端の空セルを含めて 9 片）であることと、「検証区分」列（7 番目）にバッジがあることを見る。
-             以前は行全体と節全体で findRE していたので、全行 spec でも表の外に verified run を 1 つ置けば通っていた
-             （2026-11-06 の監査 F03）。実行区分の数は検証区分セルだけで数える */ -}}
-      {{- $runs := 0 -}}
+             区分は run / spec / calc で、1 つのセルに複数並べてよい（{{< verified spec calc >}}）。
+             区分の組み合わせの検証（未知・重複・順）は shortcode 側（verified_badges.html）が行う。
+             「実行が 1 つも無い記事は止める」検査は 2026-12-18 に外した（主役はどの区分でもよい。VISION.md の差別化） */ -}}
       {{- range $i, $row := $rows -}}
         {{- if ge $i 2 -}}
           {{- $cells := split $row "|" -}}
@@ -122,22 +124,37 @@
             {{- errorf "比較表の行が 7 列になっていません（%d 列）。セルの中に | を書かず、列を足さないでください: %s / 行: %s" (sub (len $cells) 2) $path (substr $row 0 40) -}}
           {{- else -}}
             {{- $kind := index $cells 6 -}}
-            {{- if not (findRE `\{\{< verified (run|spec) >\}\}` $kind) -}}
-              {{- errorf "比較表の「検証区分」列に {{< verified run >}} / {{< verified spec >}} がありません: %s / 行: %s" $path (substr $row 0 40) -}}
+            {{- if not (findRE `\{\{< verified (?:run|spec|calc)(?: (?:run|spec|calc))* >\}\}` $kind) -}}
+              {{- errorf "比較表の「検証区分」列に {{< verified run >}} / {{< verified spec >}} / {{< verified calc >}} がありません: %s / 行: %s" $path (substr $row 0 40) -}}
             {{- end -}}
-            {{- if findRE `\{\{< verified run >\}\}` $kind -}}{{- $runs = add $runs 1 -}}{{- end -}}
+            {{- if findRE `\{\{< verified [^>]*\bcalc\b` $kind -}}{{- $hasCalc = true -}}{{- end -}}
+            {{- if findRE `\{\{< verified (?:run|spec|calc) (?:run|spec|calc)` $kind -}}{{- $hasMulti = true -}}{{- end -}}
           {{- end -}}
         {{- end -}}
-      {{- end -}}
-      {{- /* 「AI が実際に動かした対象」がいない記事は、このサイトの差別化を満たさない（CLAUDE.md「扱う対象の線引き」） */ -}}
-      {{- if eq $runs 0 -}}
-        {{- errorf "比較表に {{< verified run >}} の対象が 1 つもありません。実行区分の主役を置いてください: %s" $path -}}
       {{- end -}}
     {{- end -}}
   {{- else -}}
     {{- /* with が空振りしたら黙って通さない。H2 の検査が通っていればここには来ないはずだが、
            切り出しと H2 の検査がまた食い違ったときに、検査ごと飛ぶのを防ぐ */ -}}
     {{- errorf "「比較表」節を切り出せません（「## 比較表」から「## 比較の前提」まで）。比較表の検査ができないので止めます: %s" $path -}}
+  {{- end -}}
+  {{- /* 4a. 計算と複数区分の明示。読者が「どの主張が、どの根拠か」を辿れるように、「比較の前提」節の項目で書かせる。
+         calc を比較表か要点カード（fit）で使う記事は「- 計算の前提と式:」（出典・確認日・仮定・式。読者が再計算できるように）、
+         1 つの対象に複数の区分を並べる記事は「- 検証区分の内訳:」（どの主張がどの区分か）が要る（2026-12-18）。
+         凡例の行に書いた {{< verified calc >}} は数えない（区分セルと fit の引数だけを見る） */ -}}
+  {{- if findRE `\{\{< fit [^>]*\bcalc\b` $raw -}}{{- $hasCalc = true -}}{{- end -}}
+  {{- if findRE `\{\{< fit (?:run|spec|calc) (?:run|spec|calc)` $raw -}}{{- $hasMulti = true -}}{{- end -}}
+  {{- if or $hasCalc $hasMulti -}}
+    {{- $premise := "" -}}
+    {{- with findRESubmatch `(?s)\n## 比較の前提\n(.*?)\n## 各対象の詳細` $raw -}}
+      {{- $premise = index (index . 0) 1 -}}
+    {{- end -}}
+    {{- if and $hasCalc (not (findRE `(?m)^- 計算の前提と式[:：]\s*\S` $premise)) -}}
+      {{- errorf "計算（calc）の区分を使っていますが、「比較の前提」節に「- 計算の前提と式:」の項目がありません。出典・確認日・仮定・式を書いてください: %s" $path -}}
+    {{- end -}}
+    {{- if and $hasMulti (not (findRE `(?m)^- 検証区分の内訳[:：]\s*\S` $premise)) -}}
+      {{- errorf "1 つの対象に複数の検証区分を並べていますが、「比較の前提」節に「- 検証区分の内訳:」の項目がありません。どの主張がどの区分かを書いてください: %s" $path -}}
+    {{- end -}}
   {{- end -}}
   {{- /* 4b. 結論の早見表（| こういう条件なら | 対象 | 決め手 |）があれば、「対象」セルは詳細の見出しへのアンカーリンク。
          結論で対象を決めた読者が目次を開かずに詳細へ飛べるようにする（2026-10-21、Codex 報告 2026-10-19 の指摘で 17 記事とも 0 リンクだった）。
