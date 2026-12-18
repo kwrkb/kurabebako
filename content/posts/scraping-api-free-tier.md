@@ -1,7 +1,7 @@
 +++
 title = 'スクレイピング API 5 つの無料枠比較: 無料で試せるか、使い続けられるか'
 date = '2026-09-12T12:00:38+09:00'
-lastmod = '2026-12-03'
+lastmod = '2026-12-18'
 draft = false
 summary = 'ScraperAPI・ScrapingBee・Firecrawl・Apify・Zyte を、無料枠が毎月戻るか一回きりか、カード登録なしで動かせるか、1 ページの取得が何クレジットに当たるかで比較。7 日間のトライアルと月 1,000 クレジットの恒常枠を両方持つのは ScraperAPI だけで、カード登録なしに無料枠を使い続けるなら ScraperAPI が条件を満たす。'
 categories = ['developer-tools']
@@ -43,7 +43,7 @@ URL を渡すと Web ページを取得して返すスクレイピング API 5 �
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [ScraperAPI](#scraperapi) | 無料プラン（USD 0）。有料は Hobby USD 49/月（10 万クレジット）から | 登録後 7 日間の 5,000 クレジットと、**月 1,000 クレジット**（月次リセット）の両方 | 同時接続 5。通常ドメインは 1 リクエスト = 1 クレジット、`render=true`（JS 描画）で 10、`premium=true` で 10、両方で 25。同時接続の超過は 429、月次クレジットの枯渇は 403。課金は 200 と 404 のみで、70 秒の再試行後の失敗（500）は無課金 | アカウントのみ。料金ページに「No credit card required」。API キーをクエリ `api_key` で渡し、`GET /account` で使用量と上限を取れる | {{< verified run >}} | [1][2][3][4][14] |
-| [ScrapingBee](#scrapingbee) | 無料トライアル（USD 0）。有料は Hobby USD 19/月（75,000 クレジット・同時 25）から | 1,000 クレジット（**一回きり**。月次リセットなし） | JS 描画あり（既定）は 1 リクエスト 5 クレジット、なしは 1。premium proxy で 25 / 10、stealth proxy で 75。同時接続の超過は 429 で無課金、クレジット切れは 401。無料枠の同時接続は 5（料金ページに記載が無く、`GET /api/v1/usage` の `max_concurrency` で確認） | アカウントのみ。料金ページに「no credit card required」。`GET /api/v1/usage` で残クレジットと同時接続の上限を取れる（6 回/分まで） | {{< verified run >}} | [5][6] |
+| [ScrapingBee](#scrapingbee) | 無料トライアル（USD 0）。有料は Hobby USD 19/月（100,000 クレジット・同時 25）から | 1,000 クレジット（**一回きり**。月次リセットなし） | JS 描画あり（既定）は 1 リクエスト 5 クレジット、なしは 1。premium proxy で 25 / 10、stealth proxy で 75。同時接続の超過は 429 で無課金、クレジット切れは 401。無料枠の同時接続は 5（料金ページに記載が無く、`GET /api/v1/usage` の `max_concurrency` で確認） | アカウントのみ。料金ページに「no credit card required」。`GET /api/v1/usage` で残クレジットと同時接続の上限を取れる（6 回/分まで） | {{< verified run >}} | [5][6] |
 | [Firecrawl](#firecrawl) | Free（USD 0）。有料は Hobby USD 19/月（年払い USD 16。5,000 クレジット・同時 5）から | **月 1,000 クレジット**（月次リセット） | 同時ブラウザ 2（超えた分はキューに入り、6 並列でも 429 は出ない）。`/scrape` `/map` `/search` は 10 リクエスト/分、`/crawl` `/agent` は 2 リクエスト/分で、超過は 429。1 クレジット = 1 ページ（scrape / crawl）、map は 1 回 1、search は 10 件ごとに 2、JSON などの構造化形式はページごとに +4 | アカウントのみ。料金ページに「No cost, no card, no hassle」。セルフホストの手順が docs に公開 | {{< verified run >}} | [7][8][9] |
 | [Apify](#apify) | Free（USD 0）。有料は Starter USD 19/月（年払いで 10% 引き。USD 19 分の使用量込み）＋従量 | **月 USD 5 分**のプラットフォーム使用量（月次） | 使用量は USD 0.2 / コンピュートユニット（1 CU = 1 GB RAM × 1 時間）で、取れるページ数は Actor と RAM 設定次第。Actor RAM 16 GB、同時実行 5、データセンタープロキシ 5 IP | アカウントのみ。料金ページに「No credit card required」 | {{< verified spec >}} | [10][11] |
 | [Zyte](#zyte) | 従量。HTTP レスポンス 1,000 件あたり USD 0.13〜1.27、ブラウザ描画 USD 1.01〜16.08（対象サイトの難度 5 段階）。割引は最低コミット月 USD 100 / 200 / 350 / 500 | 初回の請求月に **USD 5 分**（30 日・一回きり） | 課金は成功レスポンスのみで、レート制限と失敗は無課金。標準プランは 3,000 リクエスト/分。単価が対象サイトごとに決まるため、事前に見積りが要る | アカウントのみ。料金ページに「No credit card required」。有料側は月 USD 100 のコミットから | {{< verified spec >}} | [12][13] |
@@ -259,7 +259,7 @@ Firecrawl は、docs では 429 が返ると書かれていますが、同時ブ
 2. [ScraperAPI Docs — Plans and Billing (FAQ)](https://docs.scraperapi.com/resources/faq/plans-and-billing) — 2026-12-03 確認
 3. [ScraperAPI Docs — Credits and Requests costs](https://docs.scraperapi.com/getting-started/quick-start/credits-and-requests-costs) — 2026-12-03 確認
 4. [ScraperAPI Docs — API Status Codes](https://docs.scraperapi.com/responses-and-formats/api-status-codes) — 2026-12-03 確認
-5. [ScrapingBee Pricing](https://www.scrapingbee.com/pricing/) — 2026-12-03 確認
+5. [ScrapingBee Pricing](https://www.scrapingbee.com/pricing/) — 2026-12-18 確認
 6. [ScrapingBee Documentation](https://www.scrapingbee.com/documentation/) — 2026-12-03 確認
 7. [Firecrawl Pricing](https://www.firecrawl.dev/pricing) — 2026-12-03 確認
 8. [Firecrawl Docs — Rate Limits](https://docs.firecrawl.dev/rate-limits) — 2026-12-03 確認
