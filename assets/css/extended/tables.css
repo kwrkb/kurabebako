@@ -55,6 +55,15 @@
     max-width: none;
     margin-left: calc((100% - 1080px) / 2);
   }
+
+  /* 「主な制約」列（4 列目）は 80 字を超えるセルがいちばん多い列で（2026-12 に 24 本で約 60 個のうち 6 割）、
+     自動の幅では 145〜215px になり、200 字のセル（shared の ConoHa WING・ロリポップ!）の行が高くなっていた。
+     料金列と同じ 13rem を下限にする（desk の research/readability/2026-12.md の Y7）。
+     1140px 未満は横スクロールなので、列を広げると右に送る量が増えるだけになる。ここだけに掛ける */
+  .post-content > table:has(> thead > tr > th:nth-child(7)) td:nth-child(4),
+  .post-content > table:has(> thead > tr > th:nth-child(7)) th:nth-child(4) {
+    min-width: 13rem;
+  }
 }
 
 /* 先頭列（対象名）は折り返さない。検証区分と出典の列は短いので最小幅を外す */
@@ -62,6 +71,20 @@
 .post-content > table:has(> thead > tr > th:nth-child(7)) th:first-child {
   white-space: nowrap;
   font-weight: 600;
+}
+
+/* 1140px 以上でも先頭列を折り返し、幅を 10rem に揃える。上の nowrap より後に書いて勝たせる。
+   「主な制約」列に 13rem の下限を足すと（上の 1140px 以上の指定）、対象名が長い記事（static の
+   「Cloudflare Workers Static Assets」、shared の「さくらのレンタルサーバ スタンダード」）では折り返さない
+   先頭列が 240〜280px を取ったまま、表が 1080px を越えて横スクロールが戻った（5 本、最大 57px）。
+   英字の長い名前は 2 行になる（desk の research/readability/2026-12.md の Y7・Z4） */
+@media (min-width: 1140px) {
+  .post-content > table:has(> thead > tr > th:nth-child(7)) td:first-child,
+  .post-content > table:has(> thead > tr > th:nth-child(7)) th:first-child {
+    width: 10rem;
+    min-width: 10rem;
+    white-space: normal;
+  }
 }
 
 .post-content > table:has(> thead > tr > th:nth-child(7)) td:nth-last-child(-n + 2),
