@@ -1,7 +1,7 @@
 +++
 title = 'ComfyUI をローカルとクラウド 3 社で比較: AI に任せられた範囲と、自分でする準備'
 date = '2026-10-07T18:05:00+09:00'
-lastmod = '2026-12-03'
+lastmod = '2026-12-18'
 draft = false
 summary = 'ComfyUI を動かす場所として、手元の PC に入れるローカル版と、ComfyUI を用意したクラウド 3 つ（国内の ConoHa AI Canvas、海外の ThinkDiffusion と RunDiffusion）を、最初に自分ですること、AI に任せられた範囲、起動中の課金と保存が消える条件、外部のツールから接続できるかで比較。ローカル版は GPU 付きの PC で、AI が環境の構築から生成・中断・停止までローカル API で一巡した。クラウド 3 つは公式ページの確認で、ConoHa AI Canvas は申込時に支払い情報が要り外部接続の手順が無く、ThinkDiffusion Hobby は月会費なしの時間課金で放置すると保存が消え、RunDiffusion の API Mode は有料の上位プランだけで稼働分の単価は非公開。'
 categories = ['ai-tools']
@@ -50,9 +50,9 @@ ConoHa AI Canvas は新規申込みの受付を一時停止しています（停
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [ローカル版 ComfyUI](#ローカル版-comfyui) | ソフト利用料 0 円（GPL-3.0）。PC・電力・モデルの費用は別 | サービス側の上限なし（PC の性能が上限） | 動かせるモデルと解像度は GPU の VRAM と RAM 次第。保存・更新・停止は自分で管理。有料の API ノードは起動オプションで切る | GPU 付き PC（実行は NVIDIA の VRAM 8 GB）、Python 環境、モデルの取得と利用条件の確認。AI が同じ PC のコマンドとローカル API を使える権限 | {{< verified run >}} | [1][2][3][4] |
-| [ConoHa AI Canvas](#conoha-ai-canvas) | エントリー 1,100 円 / スタンダード 4,378 円 / アドバンス 9,878 円（月額・税込）。含まれる時間を超えた分は 6.6 円/分 | 無料プラン・トライアルなし。基本料に WebUI の起動時間 10 / 50 / 100 時間/月を含む。ストレージ 30 / 100 / 500 GB | 1 契約で起動できる WebUI は 1 つ。起動〜終了を分単位で課金し、既定 60 分の無操作で自動終了。解約とプラン変更は翌月から。2026-11-14 16:55 から新規申込みの受付を一時停止（再開は未定） | 申込時に支払い情報（クレジットカード・ConoHa チャージ・ConoHa カード）。外部のツールから接続する手順は公式に無い | {{< verified spec >}} | [5][6][7][8][9][11][12][23] |
+| [ConoHa AI Canvas](#conoha-ai-canvas) | エントリー 1,100 円 / スタンダード 4,378 円 / アドバンス 9,878 円（月額・税込）。含まれる時間を超えた分は 6.6 円/分 | 無料プラン・トライアルなし。基本料に WebUI の起動時間 10 / 50 / 100 時間/月を含む。ストレージ 30 / 100 / 500 GB | 1 契約で起動できる WebUI は 1 つ。起動〜終了を分単位で課金し、既定 60 分の無操作で自動終了。解約とプラン変更は翌月から。2026-11-14 16:55 から新規申込みの受付を一時停止（再開は未定）。12-09 16:00 からは契約中の利用者の新規申込みも停止 | 申込時に支払い情報（クレジットカード・ConoHa チャージ・ConoHa カード）。外部のツールから接続する手順は公式に無い | {{< verified spec >}} | [5][6][7][8][9][11][12][23][27] |
 | [ThinkDiffusion Hobby](#thinkdiffusion-hobby) | 月会費なし。マシン稼働 USD 0.99 / 1.75 / 2.50 /時（VRAM 16 / 24 / 48 GB）。税の表記なし | 登録時に 15 分。ストレージ 10 GB | 48 時間操作が無いとファイル・カスタムノード・設定が消える。ファイルの出し入れはマシン起動中だけ | 登録はメールアドレスとパスワード（フォームにカード欄なし）。API の案内は Automatic1111 だけで、ComfyUI は記載なし | {{< verified spec >}} | [14][15][16][17][18] |
-| [RunDiffusion](#rundiffusion) | Free 0 ドル。API Mode は Creators Club + Runnit Pro（月払い USD 49.99、年払い 41.79/月）以上。サーバー稼働分は別で、単価は公開ページに無い | Free は 1 日 100 トークン（サービス内の生成ツール用）とストレージ 10 GB・72 時間保持。ComfyUI の稼働時間の無料枠は記載なし | API は起動中のセッションだけ有効で、URL は起動のたびに変わる。1 ユーザー・1 GPU 向け | Free / Hobby / Pro では API Mode 不可。自分のモデルの持ち込みは Creators Club の保存領域が要る | {{< verified spec >}} | [19][20][21][22] |
+| [RunDiffusion](#rundiffusion) | Free 0 ドル。API Mode は Creators Club + Runnit Pro（月払い USD 49.99、年払い 41.79/月）以上。サーバー稼働分は別で、単価は公開ページに無い | Free は 1 日 100〜600 トークン（サービス内の生成ツール用。600 は Reward Program で増える分を含む上限）とストレージ 10 GB・72 時間保持。ComfyUI の稼働時間の無料枠は記載なし | API は起動中のセッションだけ有効で、URL は起動のたびに変わる。1 ユーザー・1 GPU 向け | Free / Hobby / Pro では API Mode 不可。自分のモデルの持ち込みは Creators Club の保存領域が要る | {{< verified spec >}} | [19][20][21][22] |
 
 {{< bars unit="秒" caption="ローカル版で 1 枚（1024×1024・20 steps）を生成するのにかかった時間。各条件 1 回の実測で、速度の順位付けには使わない" >}}
 初回起動後の生成（モデルの読み込みを含む）: 35.6
@@ -147,6 +147,7 @@ ConoHa AI Canvas は新規申込みの受付を一時停止しています（停
   クレジットカード払いは月末締め・翌月払いです [8]。プランの違いは基本料・含まれる時間・ストレージの 3 つです [10]
 - **制約**: 新規申込みの受付は、2026-10-24 13:40 に止まり、2026-11-13 16:00 に再開した後、2026-11-14 16:55 から緊急メンテナンスのため再び一時停止しています。終了日時は未定です [23][24][25]。
   契約中のサービスへの影響は、11-14 のお知らせに記載がありません [25]。
+  2026-12-09 16:00 からは、すでに ConoHa を利用している人の新規申込みも止まっています [27]。
   WebUI の起動待ちは課金されず、WebUI の画面に移った時点から停止ボタンまでが課金の対象です [8]。
   解約は予約した当月末日で、即時には解約できません [8]。混雑時に「混雑中」と表示されて起動できないことがあります [9]。
   LoRA 学習の Kohya SS はエントリーでは使えません [6]
@@ -193,7 +194,8 @@ ConoHa AI Canvas は新規申込みの受付を一時停止しています（停
   サーバーの大きさは Small・Medium・Large・Max の 4 段ですが、時間単価は公開ページに載っていません [22]
 - **制約**: API は起動中のセッションに結び付き、セッションの終了・再起動・URL の変更で止まります [21]。
   公式は接続 URL を一時的なアクセス手段として扱い、公開の場所に置かないよう求めています [21]
-- **前提条件**: API Mode は起動前の設定画面で有効にします [21]。自分のモデルやファイルを置くには Creators Club の保存領域が要ります [20]
+- **前提条件**: API Mode は起動前の設定画面で有効にします [21]。自分のモデルやファイルを置くには Creators Club の保存領域が要ります [20]。
+  API Mode の対象プランは、2026-12-03 時点の料金表の記載です。2026-12-18 に取り直した料金ページは構成が変わっており、API Mode の行がありません [19]
 - **検証した内容**: 料金ページ（月払い・年払いの両方）・FAQ・API ガイド・Getting Started を 2026-10-07 に確認しました。登録・起動・生成は行っていません。
   検索結果に残る古い無料試用の記述は現行の料金ページに無く、採っていません
 
@@ -256,7 +258,7 @@ RunDiffusion で自分のファイルを置くには Creators Club が要りま�
 16. [ThinkDiffusion Help Docs — Admin & Billing](https://docs.thinkdiffusion.com/thinkdiffusion-walkthrough/admin-and-billing) — 2026-12-03 確認
 17. [ThinkDiffusion Help Docs — How to view and test Automatic1111 API](https://docs.thinkdiffusion.com/ai-art-video-models-and-apps/automatic1111-in-the-cloud/how-to-view-and-test-automatic1111-api) — 2026-12-03 確認
 18. [ThinkDiffusion Sign Up](https://www.thinkdiffusion.com/signup) — 2026-12-03 確認
-19. [RunDiffusion Pricing](https://www.rundiffusion.com/pricing) — 2026-12-03 確認
+19. [RunDiffusion Pricing](https://www.rundiffusion.com/pricing) — 2026-12-18 確認
 20. [RunDiffusion FAQ](https://www.rundiffusion.com/faq) — 2026-12-03 確認
 21. [RunDiffusion Open-Source Application API Guide](https://www.rundiffusion.com/open-source-application-api-guide) — 2026-12-03 確認
 22. [RunDiffusion Getting Started](https://www.rundiffusion.com/getting-started-on-rundiffusion) — 2026-12-03 確認
@@ -264,3 +266,4 @@ RunDiffusion で自分のファイルを置くには Creators Club が要りま�
 24. [ConoHa お知らせ — セキュリティ点検・予防措置の実施と、新規お申し込み受付再開のお知らせ](https://www.conoha.jp/news/?ap=2015055009) — 2026-12-03 確認
 25. [ConoHa お知らせ — 緊急メンテナンスによる新規お申し込み受付の一時停止のお知らせ（2026-11-14）](https://www.conoha.jp/news/?ap=2015055013) — 2026-12-03 確認
 26. [ComfyUI — docs/installation.md（GitHub）](https://github.com/Comfy-Org/ComfyUI/blob/master/docs/installation.md) — 2026-12-03 確認
+27. [ConoHa お知らせ — 緊急メンテナンスによる、ご利用中のお客様の新規お申し込みの一時停止のお知らせ](https://www.conoha.jp/news/?ap=2015055082) — 2026-12-18 確認
