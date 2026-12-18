@@ -55,7 +55,7 @@
     <text x="580" y="46" font-weight="600">GlitchTip（セルフホスト）</text>
     <text x="580" y="68" font-size="12">オープンソース。Sentry SDK をそのまま使える</text>
     <text x="580" y="176" font-weight="600">Better Stack Errors（Free）</text>
-    <text x="580" y="198" font-size="12">無料の件数が桁違い。受信を読む API は無い</text>
+    <text x="580" y="198" font-size="12">無料の件数が桁違い。受信したエラーは API で読める</text>
     <text x="580" y="306" font-weight="600">Rollbar（Free）</text>
     <text x="580" y="328" font-size="12">人数無制限。自社 SDK か REST API で送る</text>
     <text x="580" y="436" font-weight="600">Sentry（Developer）</text>
