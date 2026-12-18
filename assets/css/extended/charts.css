@@ -41,6 +41,14 @@
   background: var(--accent);
 }
 
+/* 最大値の 1〜3% の棒は、375px の枠（約 100px）では 1〜3px で、0 と見分けがつかなかった
+   （uptime の Uptime Kuma 0.3%、error-tracking の GlitchTip 1%、newsletter の Buttondown 1% など 6 本。
+   desk の research/readability/2026-12.md の Y4）。0 より大きい値の棒だけ最小幅 3px にして「値がある」ことを見せる。
+   数値は棒の右に出ているので、長さが比より少し長くなる誤差は値で読める。値 0 の棒は bars.html がクラスを付けず、0 のまま */
+.bars-fill-nonzero {
+  min-width: 3px;
+}
+
 .bars-value {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
