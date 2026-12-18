@@ -3,7 +3,7 @@ title = '静的サイトの無料ホスティング 5 社比較: 広告を載せ
 date = '2026-09-02T19:43:49+09:00'
 lastmod = '2026-12-03'
 draft = false
-summary = 'Hugo などで生成した静的サイトを無料で公開できる5 サービスを、料金・無料枠・上限・商用利用の可否・前提条件で比較。アフィリエイトや広告を載せる予定があるなら Cloudflare Workers Static Assets が条件を満たす。'
+summary = 'Hugo などで生成した静的サイトを無料で公開できる 5 サービスを、料金・無料枠・上限・商用利用の可否・前提条件で比較。アフィリエイトや広告を載せる予定があるなら Cloudflare Workers Static Assets が条件を満たす。'
 categories = ['hosting']
 tags = ['static-site', 'cloudflare', 'github-pages', 'netlify', 'vercel']
 # OGP 用の画像。本文と一覧には出さない（hidden）。生成は desk の images/gen.sh

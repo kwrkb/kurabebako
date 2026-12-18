@@ -34,7 +34,7 @@ tags = ['newsletter', 'buttondown', 'kit', 'mailerlite', 'beehiiv', 'brevo']
 | 購読者数ではなく通数で数え、連絡先を多く持ちたい | [Brevo](#brevomarketing-platform) | 「無料枠」列（日次の通数制）と「主な制約」列（送信前にアカウント承認） |
 
 国内の事業者を円建て・日本語の画面で、有料プランを主役に比べた記事は[国内のメール配信システム 4 つの比較](/posts/bulk-email-japan/)です。
-会社名や屋号での申込や、日本語のサポートが条件ならそちらを見てください。
+会社名や屋号での申込みや、日本語のサポートが条件ならそちらを見てください。
 
 {{< cta id="buttondown" text="Buttondown の Free プランに登録する（カード登録なし）" >}}
 
