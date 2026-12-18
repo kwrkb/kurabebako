@@ -62,7 +62,7 @@ HTML コメントが残っている記事を `errorf` で止める。
 見るのは front matter の必須 5 キー（`front_matter.html` がファイルを読み直す。Hugo が date や summary を補うため
 `.Params` では「書いてあるか」を判定できない）、slug / tags / categories が英小文字・数字・ハイフンであること、
 H2 が型の節と同じ順で並ぶこと（「よくある質問」だけは任意で、用途別の選び方と出典の間に置ける）、「比較表」節の最初の表が 7 列で各行に `verified` shortcode があること、
-表に `verified run` が 1 つ以上あること、結論の早見表の列と「対象」セルのアンカーリンク、体験や主観を示す表現と扱わない領域の語が無いこと。
+区分が run / spec / calc であること（1 つのセルに複数可。辞書と検証は `verified_badges.html` で、`fit` shortcode と共用）、calc を使う記事の「計算の前提と式」と複数区分を並べる記事の「検証区分の内訳」（どちらも「比較の前提」節の項目）、結論の早見表の列と「対象」セルのアンカーリンク、体験や主観を示す表現と扱わない領域の語が無いこと。
 「出典」節は `source_checks.html` が見る（連番・URL・`— YYYY-MM-DD 確認`・本文の `[n]` の範囲・`lastmod` が最新の確認日より古くないこと）。
 `front_matter.html` と `source_checks.html` は作例の検査と共用。`.RawContent` は CRLF の記事もあるので `\r` を落としてから正規表現を掛ける。
 
