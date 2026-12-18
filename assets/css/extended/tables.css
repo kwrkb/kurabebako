@@ -250,3 +250,70 @@
     content: none;
   }
 }
+
+/* 結論の早見表（こういう条件なら / 対象 / 決め手 の 3 列）は、440px 以下では 1 行 = 1 枚のカードにする。
+   3 列のままだと 375px で 1 列 80〜150px（1 行 6〜10 字）になり、「決め手」が縦に細長く伸びていた
+   （2026-12-18 のレビュー、desk の research/readability/2026-12.md の Z1）。カードにすると 1 行 17〜20 字で読める。
+   境目を比較表のカード（600px）に揃えないのは高さのため。24 本の早見表の高さの合計は、375px で 18590 → 18290px と
+   ほぼ同じだが、420px で +9%・480px で +26%・560px で +38% と、幅が広いほどカードの方が長くなる。
+   スマホの幅（〜430px）だけに当てる。
+   見分けは render-table.html が各 td に付けた data-label（先頭の列名「こういう条件なら」は型で固定されている）。
+   条件をカードの見出しにし、対象と決め手は左に短い列名を出す。列名が 2〜3 字なので比較表のカードより左の幅を詰める。
+   :has(... td[data-label=...]) は、テーマの .md-content table:not(...) td（詳細度 0,3,2）の padding と罫線に勝つ条件も兼ねる */
+@media (max-width: 440px) {
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]),
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]) tbody,
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]) tr {
+    display: block;
+    width: auto;
+    overflow: visible;
+  }
+
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]) tbody > tr {
+    margin-bottom: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]) td:nth-child(n) {
+    display: block;
+    position: relative;
+    min-width: 0;
+    padding: 0.35rem 0.7rem 0.35rem 4.1rem;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: none;
+  }
+
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]) td::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 0.4rem;
+    left: 0.7rem;
+    color: var(--secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  /* 先頭のセル（条件）はカードの見出しにする。列名は出さない */
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]) td:first-child {
+    padding-left: 0.7rem;
+    border-top: 0;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--accent) 10%, var(--theme));
+  }
+
+  .post-content > table:has(> tbody > tr > td[data-label="こういう条件なら"]) td:first-child::before {
+    content: none;
+  }
+}
