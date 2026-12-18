@@ -200,7 +200,7 @@ AWS の関数実行サービスで、1 回の実行時間とメモリの上限�
 
 上から順に答えていくと、条件に合う対象にたどり着きます。各分岐の決め手は比較表の列で、数字はそちらを見てください。
 
-{{< svg src="serverless-free-tier-flow.svg" alt="用途別の判断フロー。計算は数ミリ秒で済み、外部 API の応答待ちが中心で回数が多いなら Cloudflare Workers、1 回の呼び出しで秒単位の計算をし応答は 100 秒以内に返せるなら Deno Deploy、15 分までの長い処理や 2 GB を超えるメモリが要りカードを登録してよいなら AWS Lambda、非商用の個人プロジェクトで 1 回 300 秒とメモリ 2 GB が要るなら Vercel Functions の Hobby、すでに Netlify にサイトがあり関数を少し足すだけなら Netlify Functions" caption="図: 用途別の判断フロー" >}}
+{{< svg src="serverless-free-tier-flow.svg" alt="用途別の判断フロー。計算は数ミリ秒で済み、外部 API の応答待ちが中心で回数が多いなら Cloudflare Workers、1 回の呼び出しで秒単位の計算をし応答は 100 秒以内に返せるなら Deno Deploy（サービス終了の告知あり）、30 分までの長い処理や 2 GB を超えるメモリが要りカードを登録してよいなら AWS Lambda、非商用の個人プロジェクトで 1 回 300 秒とメモリ 2 GB が要るなら Vercel Functions の Hobby、すでに Netlify にサイトがあり関数を少し足すだけなら Netlify Functions" caption="図: 用途別の判断フロー" >}}
 
 - 計算は短く、外部 API や LLM の応答を待つ時間が長い。回数は多い → Cloudflare Workers。決め手は「主な制約」列です。
   待ち時間は CPU 時間に数えられず、広告を載せるサイトでも使えます

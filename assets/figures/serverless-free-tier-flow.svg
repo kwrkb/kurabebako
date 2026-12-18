@@ -38,7 +38,7 @@
     <text x="170" y="68">応答待ちが中心。回数は多い</text>
     <text x="170" y="176">1 回の呼び出しで秒単位の計算を</text>
     <text x="170" y="198">する。応答は 100 秒以内に返せる</text>
-    <text x="170" y="306">15 分までの長い処理や 2 GB 超の</text>
+    <text x="170" y="306">30 分までの長い処理や 2 GB 超の</text>
     <text x="170" y="328">メモリが要る。AWS アカウントを作ってよい</text>
     <text x="170" y="436">非商用の個人プロジェクトで、</text>
     <text x="170" y="458">1 回 300 秒・メモリ 2 GB が要る</text>
@@ -46,7 +46,7 @@
   <g text-anchor="middle">
     <text x="580" y="46" font-weight="600">Cloudflare Workers</text>
     <text x="580" y="68" font-size="12">1 日 10 万リクエスト。CPU 10 ms、待ち時間は上限なし</text>
-    <text x="580" y="176" font-weight="600">Deno Deploy</text>
+    <text x="580" y="176" font-weight="600">Deno Deploy（終了の告知あり）</text>
     <text x="580" y="198" font-size="12">月 100 万リクエスト・Active CPU 10 時間</text>
     <text x="580" y="306" font-weight="600">AWS Lambda</text>
     <text x="580" y="328" font-size="12">月 100 万リクエスト・40 万 GB 秒。無料プランは 6 か月で閉鎖</text>
