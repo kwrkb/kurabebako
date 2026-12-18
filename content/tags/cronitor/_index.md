@@ -1,3 +1,3 @@
 +++
-title = 'Cronitor'
+title = 'Monitor.io（旧 Cronitor）'
 +++

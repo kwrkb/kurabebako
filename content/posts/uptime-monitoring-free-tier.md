@@ -1,9 +1,9 @@
 +++
 title = '死活監視の無料枠 5 つを比較: 最短間隔と API で選ぶ'
 date = '2026-09-03T14:59:52+09:00'
-lastmod = '2026-12-13'
+lastmod = '2026-12-18'
 draft = false
-summary = 'UptimeRobot・Better Stack・Checkly・Cronitor・Uptime Kuma の無料枠を、モニター数・最短間隔・通知手段・公式の自動化手段（API / CLI / Terraform）で比較。無料で 50 件まで API から作成・削除できる UptimeRobot、監視をコードで持つなら Checkly。UptimeRobot・Checkly・Uptime Kuma は実際に監視を作成して確認した結果を載せる。'
+summary = 'UptimeRobot・Better Stack・Checkly・Monitor.io（旧 Cronitor）・Uptime Kuma の無料枠を、モニター数・最短間隔・通知手段・公式の自動化手段（API / CLI / Terraform）で比較。無料で 50 件まで API から作成・削除できる UptimeRobot、監視をコードで持つなら Checkly。UptimeRobot・Checkly・Uptime Kuma は実際に監視を作成して確認した結果を載せる。'
 categories = ['monitoring']
 tags = ['uptime-monitoring', 'uptimerobot', 'better-stack', 'checkly', 'cronitor', 'uptime-kuma']
 # OGP 用の画像。本文と一覧には出さない（hidden）。生成は desk の images/gen.sh
@@ -30,7 +30,7 @@ tags = ['uptime-monitoring', 'uptimerobot', 'better-stack', 'checkly', 'cronitor
 | 監視の定義をコードで持ち、CLI や CI から配備する | [Checkly](#checkly) | 「前提条件」列（定義ファイルを公式 CLI で配備できる）と「無料枠」列（SaaS 4 つで最短間隔が最も短い） |
 | 自前のサーバーで、件数と間隔の上限なしに監視する | [Uptime Kuma](#uptime-kumaoss) | 「無料枠」列（無制限）。公式の管理 API が無い点は「主な制約」列 |
 | 少数の監視で、通知はメールと Slack で足り、監視の地点を選びたい | [Better Stack](#better-stackuptime) | 「主な制約」列（無料枠の通知先と地点）と「前提条件」列（カード不要） |
-| ごく少数で最小構成にし、CLI と API で操作する | [Cronitor](#cronitor) | 「前提条件」列（公式 CLI と API、カード不要）。件数は「無料枠」列 |
+| ごく少数で最小構成にし、CLI と API で操作する | [Monitor.io（旧 Cronitor）](#monitorio旧-cronitor) | 「前提条件」列（公式 CLI と API、カード不要）。件数は「無料枠」列 |
 
 {{< cta id="uptimerobot" text="UptimeRobot の Free プランに登録する（カード登録なし）" >}}
 
@@ -43,7 +43,7 @@ tags = ['uptime-monitoring', 'uptimerobot', 'better-stack', 'checkly', 'cronitor
 | [UptimeRobot](#uptimerobot) | Free は USD 0。Solo は USD 9/月（年払い。月払いは USD 10）で 60 秒間隔・10 件・保持 12 か月 | 50 モニター、5 分間隔、データ保持 3 か月。ステータスページ 1（独自ドメイン不可） | 通知はメール・Google Chat・Discord・Pushover など。Slack・Teams・Telegram は Solo 以上、Webhook・PagerDuty は Team 以上。API は 10 req/分。5 分より短い間隔は API でも拒否される | アカウントのみ。クレジットカード不要、商用利用可。API v3 と公式 Terraform provider が全プランで使える。公式 CLI も無料アカウントで使える | {{< verified run >}} | [1][2][3][4][5][6][33] |
 | [Better Stack（Uptime）](#better-stackuptime) | Free は USD 0。追加 50 モニターで USD 25/月（年払い USD 21/月）、30 秒間隔 | 10 モニター + 10 ハートビート、3 分間隔。ステータスページ 1 | 通知はメールと Slack。電話・SMS は有料プランの記載のみ。リージョンは us / eu / as / au | アカウントのみ（カード不要。登録の入力はメールアドレスだけ）。REST API と公式の Terraform provider・CLI あり（CLI が無料プランで使えるかは記載なし） | {{< verified spec >}} | [7][8][9][10][11][12][32][34] |
 | [Checkly](#checkly) | Hobby は USD 0。Starter は USD 24/月（年払い。月払いは USD 29）で 50 モニター・1 分間隔・3 ユーザー | アップタイムモニター 10、2 分間隔、地点 6 か所。ブラウザチェック 1,000 回/月、API チェック 10,000 回/月（ハードキャップ）。保持は生データ 7 日 | 通知はメール・Slack・Webhook。SMS は Starter 以上、電話は Team 以上。1 ユーザーのみ、プライベートロケーション不可 | アカウントのみ。クレジットカード不要。公式 CLI（`checkly test` / `deploy`）と Terraform provider が Hobby でも使える | {{< verified run >}} | [13][14][15][16][28][29] |
-| [Cronitor](#cronitor) | Hacker は USD 0。Business は USD 2/月/モニター（ユーザー数は無制限、基本料なし、14 日トライアル） | 5 モニター、5 分間隔。ステータスページ 1（基本） | 通知はメール・Slack・Discord・Teams・Webhook。SMS とオンコール連携（PagerDuty など）は有料のみ。地点数と保持期間は無料枠の記載なし。ダッシュボードユーザー 1 | アカウントのみ。クレジットカード不要（トライアルは必要）。Monitor API と公式 CLI あり。Terraform は community 版のみ | {{< verified spec >}} | [17][18][19][20][21] |
+| [Monitor.io（旧 Cronitor）](#monitorio旧-cronitor) | Hacker は USD 0。Business は USD 2/月/モニター（ユーザー数は無制限、基本料なし、14 日トライアル） | 5 モニター、5 分間隔。ステータスページ 1（基本） | 通知はメール・Slack・Discord・Teams・Webhook。SMS とオンコール連携（PagerDuty など）は有料のみ。地点数と保持期間は無料枠の記載なし。ダッシュボードユーザー 1 | アカウントのみ。クレジットカード不要（トライアルは必要）。Monitor API と公式 CLI あり。Terraform は community 版のみ | {{< verified spec >}} | [17][18][19][20][21] |
 | [Uptime Kuma（OSS）](#uptime-kumaoss) | USD 0（サーバー代は別） | 無制限（自前サーバー）。最小間隔はコード上 1 秒（UI は 20 秒未満で警告） | セルフホストが要る。公式の管理 API がなく、Socket.IO の内部 API は wiki で「サードパーティ向けに非サポート」とされていた（ページは削除済み）。SQLite は NFS 不可 | Node.js 20.4 以上または Docker。MIT ライセンス。通知は 90 種以上、ステータスページは複数可 | {{< verified run >}} | [22][23][24][25][26][27][30] |
 
 無料枠で登録できるモニターの数と、無料枠で選べる最短のチェック間隔を並べると、次のようになります。
@@ -53,12 +53,12 @@ Uptime Kuma は自前サーバーで件数に上限がないため、件数の�
 UptimeRobot: 50
 Better Stack: 10
 Checkly: 10
-Cronitor: 5
+Monitor.io: 5
 {{< /bars >}}
 
 {{< bars unit="秒" caption="無料枠で選べる最短のチェック間隔（短いほど検知が早い。出典は比較表と同じ）" >}}
 UptimeRobot: 300
-Cronitor: 300
+Monitor.io: 300
 Better Stack: 180
 Checkly: 120
 Uptime Kuma（自前サーバー）: 1
@@ -168,9 +168,9 @@ API での監視の作成から削除までの一巡は未実施のため、こ�
   `checkly test` はモニターの `locations` とは別の地点で実行される点に注意してください。配備したモニターは残し、このサイトの運用に使っています。
   上の結果は 2026-09-03 の記録で、2026-12-13 時点の料金ページが Hobby の地点として挙げる 6 か所に東京は含まれません [13]
 
-### Cronitor
+### Monitor.io（旧 Cronitor）
 
-無料枠の件数は最も小さいですが、公式の CLI と API で作成・削除ができます。
+Cronitor から名前が変わったサービスで、無料枠の件数は最も小さいですが、公式の CLI と API で作成・削除ができます。
 少数の監視を軽く持ちたい場合の候補です。
 
 {{< fit spec >}}
@@ -179,10 +179,11 @@ API での監視の作成から削除までの一巡は未実施のため、こ�
 {{< /fit >}}
 
 - **料金体系**: Business に基本料と最低額はありません。14 日のトライアルはクレジットカードが要ります [17][31]
-- **制約**: 地点は全体で 14 リージョンですが、無料枠で使える地点数は記載がありません [17][18]
+- **制約**: 地点は全体で 14 リージョンですが、無料枠で使える地点数は記載がありません [17][18]。
+  公式サイトは改称後も運営と基盤が同じだと案内しており、`cronitor.io` の URL は `monitor.io` に転送されます [17]
 - **前提条件**: Monitor API（`POST/PUT/DELETE /api/monitors`、Basic 認証）と
-  公式 CLI `cronitor`（monitors の create / update / delete）があります。Terraform は公式 provider がなく、community 版のみです [19][20][21]
-- **検証した内容**: 仕様区分です。上記の公式ページ [17]〜[21]・[31] を 2026-12-13 に確認しました。
+  公式 CLI `monicli`（旧 `cronitor` CLI の後継。monitors の create / update / delete）があります。Terraform は公式 provider がなく、community 版のみです [19][20][21]
+- **検証した内容**: 仕様区分です。上記の公式ページ [17]〜[21]・[31] を 2026-12-18 に確認しました。
   次回の更新で CLI による作成・削除を流して実行区分に置き換える予定です
 
 ### Uptime Kuma（OSS）
@@ -222,7 +223,7 @@ API での監視の作成から削除までの一巡は未実施のため、こ�
 
 上から順に答えていくと、条件に合う対象にたどり着きます。各分岐の決め手は比較表の列で、数字はそちらを見てください。
 
-{{< svg src="uptime-monitoring-free-tier-flow.svg" alt="用途別の判断フロー。コードで配備したいなら Checkly、10 件より多いか API で作成・削除したいなら UptimeRobot、自前サーバーがあるなら Uptime Kuma、10 件以内で 3 分間隔なら Better Stack、5 件以内なら Cronitor" caption="図: 用途別の判断フロー" >}}
+{{< svg src="uptime-monitoring-free-tier-flow.svg" alt="用途別の判断フロー。コードで配備したいなら Checkly、10 件より多いか API で作成・削除したいなら UptimeRobot、自前サーバーがあるなら Uptime Kuma、10 件以内で 3 分間隔なら Better Stack、5 件以内なら Monitor.io（旧 Cronitor）" caption="図: 用途別の判断フロー" >}}
 
 - 監視の定義をコードで持ち、CLI や CI から配備したい → Checkly。決め手は「前提条件」列（定義ファイルを公式 CLI で配備できる）です。無料枠の最短間隔も SaaS 4 つの中で最も短いです
 - 無料で件数を最も多く持ちたい、または API で作成・削除したい → UptimeRobot。決め手は「無料枠」列と「前提条件」列です。
@@ -230,9 +231,9 @@ API での監視の作成から削除までの一巡は未実施のため、こ�
 - 自前のサーバーがあり、秒単位の間隔と件数無制限がほしい → Uptime Kuma。決め手は「無料枠」列です。
   公式の管理 API がないため、作成・削除を自動化する用途には向きません。手で登録して運用する前提なら最も自由度が高い選択です
 - 少数の監視で、通知はメールと Slack で足りる → Better Stack。決め手は「主な制約」列（無料枠の通知先）です。電話・SMS が要るなら有料プランになります
-- ごく少数で最小構成にしたい → Cronitor。決め手は「前提条件」列（公式 CLI と API、カード不要）です。Terraform の公式 provider はありません
+- ごく少数で最小構成にしたい → Monitor.io。決め手は「前提条件」列（公式 CLI と API、カード不要）です。Terraform の公式 provider はありません
 
-提携のある 2 つを、比較表の結果の順に並べます。Checkly・Cronitor・Uptime Kuma は提携が無いためここには載せていません。
+提携のある 2 つを、比較表の結果の順に並べます。Checkly・Monitor.io・Uptime Kuma は提携が無いためここには載せていません。
 
 {{< ranking >}}
 uptimerobot: 無料枠の件数が最も多く、API v3・公式 CLI・公式の Terraform provider を無料のまま使えます。カード登録も要りません
@@ -248,23 +249,23 @@ UptimeRobot の登録を API だけで済ませ、実際に一度止めてメー
 
 ### 無料で監視できる件数が最も多いのはどれですか？
 
-UptimeRobot で、無料枠は 50 モニター・5 分間隔です [1]。Better Stack と Checkly は 10 件、Cronitor は 5 件です [7][13][17]。
+UptimeRobot で、無料枠は 50 モニター・5 分間隔です [1]。Better Stack と Checkly は 10 件、Monitor.io は 5 件です [7][13][17]。
 自前のサーバーに立てる Uptime Kuma には件数の上限がありません [22]。
 
 ### 無料枠で Slack に通知できますか？
 
-Better Stack・Checkly・Cronitor は無料枠で Slack 通知が使えます [7][13][18]。
+Better Stack・Checkly・Monitor.io は無料枠で Slack 通知が使えます [7][13][18]。
 UptimeRobot は Slack・Teams・Telegram が Solo 以上で、無料枠の通知先はメール・Google Chat・Discord・Pushover などです [1][2][3]。
 Uptime Kuma の通知先は 90 種以上で、Slack を含みます [25]。
 
 ### 無料枠で選べる最短のチェック間隔はどれくらいですか？
 
-Checkly が 2 分、Better Stack が 3 分、UptimeRobot と Cronitor が 5 分です [1][9][13][17]。
+Checkly が 2 分、Better Stack が 3 分、UptimeRobot と Monitor.io が 5 分です [1][9][13][17]。
 UptimeRobot は API から 5 分より短い間隔を指定しても 403 で拒否されます。Uptime Kuma は自前サーバーで、最小間隔はコード上 1 秒です [30]。
 
 ### クレジットカードなしで始められますか？
 
-UptimeRobot・Checkly・Cronitor・Better Stack の無料枠はクレジットカード不要です [1][13][31][32]。
+UptimeRobot・Checkly・Monitor.io・Better Stack の無料枠はクレジットカード不要です [1][13][31][32]。
 Better Stack は料金ページに要否の記載が無く、サインアップページの入力欄がメールアドレスだけである点で判断しています [7][32]。
 Uptime Kuma は OSS で、かかるのはサーバー代だけです [22]。
 
@@ -286,11 +287,11 @@ Uptime Kuma は OSS で、かかるのはサーバー代だけです [22]。
 14. [Checkly Docs — CLI](https://www.checklyhq.com/docs/cli/overview/) — 2026-12-13 確認
 15. [Checkly Docs — Terraform provider](https://www.checklyhq.com/docs/integrations/iac/terraform/overview/) — 2026-12-13 確認
 16. [GitHub — checkly/terraform-provider-checkly resources](https://github.com/checkly/terraform-provider-checkly/tree/main/docs/resources) — 2026-12-13 確認
-17. [Cronitor Pricing](https://cronitor.io/pricing) — 2026-12-13 確認
-18. [Cronitor Docs — Uptime monitoring](https://cronitor.io/docs/uptime-monitoring) — 2026-12-13 確認
-19. [Cronitor Docs — Monitors API](https://cronitor.io/docs/monitors-api) — 2026-12-13 確認
-20. [Cronitor Docs — Using Cronitor CLI](https://cronitor.io/docs/using-cronitor-cli) — 2026-12-13 確認
-21. [GitHub — cronitorio/terraform-provider-cronitor（404。公式 provider が存在しないことの確認）](https://github.com/cronitorio/terraform-provider-cronitor) — 2026-12-13 確認
+17. [Monitor.io Pricing](https://monitor.io/pricing) — 2026-12-18 確認
+18. [Monitor.io Docs — Website & API Monitoring](https://monitor.io/docs/uptime-monitoring) — 2026-12-18 確認
+19. [Monitor.io Docs — Monitor API](https://monitor.io/docs/monitors-api) — 2026-12-18 確認
+20. [Monitor.io Docs — Using Monicli (CLI)](https://monitor.io/docs/using-cronitor-cli) — 2026-12-18 確認
+21. [GitHub — cronitorio/terraform-provider-cronitor（404。公式 provider が存在しないことの確認）](https://github.com/cronitorio/terraform-provider-cronitor) — 2026-12-18 確認
 22. [GitHub — louislam/uptime-kuma](https://github.com/louislam/uptime-kuma) — 2026-12-13 確認
 23. [Uptime Kuma Wiki — How to Install](https://github.com/louislam/uptime-kuma/wiki/%F0%9F%94%A7-How-to-Install) — 2026-12-13 確認
 24. [Uptime Kuma Wiki — Internal API（2026-11-16 に削除。削除前の版）](https://github.com/louislam/uptime-kuma-wiki/blob/6f150dae/Internal-API.md) — 2026-12-13 確認
@@ -300,7 +301,7 @@ Uptime Kuma は OSS で、かかるのはサーバー代だけです [22]。
 28. [Checkly Docs — UrlMonitor construct](https://www.checklyhq.com/docs/constructs/url-monitor/) — 2026-12-13 確認
 29. [Checkly Docs — CLI authentication](https://www.checklyhq.com/docs/cli/authentication/) — 2026-12-13 確認
 30. [GitHub — louislam/uptime-kuma 2.5.3 src/util.js（MIN_INTERVAL_SECOND）](https://github.com/louislam/uptime-kuma/blob/2.5.3/src/util.js) — 2026-12-13 確認
-31. [Cronitor — Sign up](https://cronitor.io/sign-up) — 2026-12-13 確認
+31. [Monitor.io — Sign Up](https://monitor.io/sign-up) — 2026-12-18 確認
 32. [Better Stack — Sign up](https://betterstack.com/users/sign-up) — 2026-12-13 確認
 33. [UptimeRobot CLI](https://uptimerobot.com/cli/) — 2026-12-13 確認
 34. [Better Stack Docs — CLI](https://betterstack.com/docs/cli/) — 2026-12-13 確認
