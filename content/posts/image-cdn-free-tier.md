@@ -36,7 +36,7 @@ tags = ['image-cdn', 'cloudinary', 'imagekit', 'cloudflare', 'bunny-net', 'imgix
 
 ## 比較表
 
-2026-11-03 時点の公式情報に基づきます。出典は末尾の番号に対応しています。
+2026-12-03 時点の公式情報に基づきます。出典は末尾の番号に対応しています。
 料金は月払いの月額（USD）です。Cloudflare Images は最低料金のない従量で、Cloudinary と ImageKit は個人が申し込める最小の有料プランを載せています。
 対象名を押すと、その対象の詳細に移ります。
 
