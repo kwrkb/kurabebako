@@ -1,7 +1,7 @@
 +++
 title = '画像配信 CDN の無料枠比較: 画像 CDN は何の単位で数え、超えたらどうなるか'
 date = '2026-10-10T15:10:00+09:00'
-lastmod = '2026-12-03'
+lastmod = '2026-12-26'
 draft = false
 summary = '画像 CDN の無料枠を、Cloudflare Images・Cloudinary・ImageKit・bunny.net Optimizer・imgix で比較。Cloudinary の無料枠（月 25 クレジット）は変換・保存・帯域を合算し、ImageKit は帯域、Cloudflare Images は変換数で数える。超えたときも、止まる・課金なしで放置するとアカウント停止、と分かれる。3 社は API で一巡を実行して確認した。'
 categories = ['hosting']
@@ -36,13 +36,13 @@ tags = ['image-cdn', 'cloudinary', 'imagekit', 'cloudflare', 'bunny-net', 'imgix
 
 ## 比較表
 
-2026-12-03 時点の公式情報に基づきます。出典は末尾の番号に対応しています。
+2026-12-03 時点の公式情報に基づきます（Cloudflare Images の料金ページは 2026-12-26 に取り直しました）。出典は末尾の番号に対応しています。
 料金は月払いの月額（USD）です。Cloudflare Images は最低料金のない従量で、Cloudinary と ImageKit は個人が申し込める最小の有料プランを載せています。
 対象名を押すと、その対象の詳細に移ります。
 
 | 対象 | 料金 | 無料枠 | 主な制約 | 前提条件 | 検証区分 | 出典 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Cloudflare Images](#cloudflare-images) | Free は USD 0（変換のみ）。Paid は変換 USD 0.50/1,000、保存 USD 5/10 万枚、配信 USD 1/10 万枚 | **月 5,000 ユニーク変換**。アップロードと保存は Paid のみ | 超えた後の新しい変換はエラーで止まり、課金なし。binding の入力は 20 MB まで | Cloudflare アカウント。Worker 経由の変換ならゾーンの有効化は不要 | {{< verified run >}} | [1][2][3][4] |
+| [Cloudflare Images](#cloudflare-images) | Free は USD 0（変換のみ）。Paid は変換 USD 0.50/1,000、保存 USD 5/10 万枚、配信 USD 1/10 万枚 | **月 5,000 ユニーク変換**。アップロードと保存は Paid のみ | 超えた後の新しい変換はエラーで止まり、課金なし。binding の入力は 20 MB まで | Cloudflare アカウント。Worker 経由の変換ならゾーンの有効化は不要 | {{< verified run calc >}} | [1][2][3][4] |
 | [Cloudinary](#cloudinary) | Free は USD 0。Plus USD 99/月（年払い 89）、Advanced USD 249/月（年払い 224） | **月 25 クレジット**（変換 1,000 回・保存 1 GB・帯域 1 GB のどれでも 1 クレジット） | 超えても課金なし。警告を放置するとアカウントが自動で無効化。変換と帯域は直近 30 日の移動窓。画像は 10 MB まで | アカウントのみ。Free はカード不要で、API も使える | {{< verified run >}} | [5][6][7] |
 | [ImageKit](#imagekit) | Free は USD 0。Lite USD 9/月＋従量、Pro USD 89/月＋従量 | **帯域 20 GB/月**、保存（DAM）3 GB | 全項目が上限で止まる（帯域は配信停止、保存はアップロード不可）。暦月でリセット。画像は 25 MB まで | アカウントのみ。カード不要（公式ページの記載）。カスタムドメインは Pro から | {{< verified run >}} | [8][9] |
 | [bunny.net Optimizer](#bunnynet-optimizer) | USD 9.50/サイト/月の定額（変換は無制限） | 恒常の無料枠なし。**14 日トライアル** | 配信の帯域は含まれず、CDN の料金（USD 0.002/GB から）が別に要る | アカウント。トライアルはカード不要。20 サイト超は問い合わせ | {{< verified spec >}} | [10][12] |
@@ -54,11 +54,25 @@ Cloudflare Images（binding の入力）: 20
 ImageKit: 25
 {{< /bars >}}
 
+Cloudflare Images の Free に手元の画像の枚数を当てはめる計算例は、「比較の前提」の「計算の前提と式」にあります。
+
 ## 比較の前提
 
 - 対象に含めたもの: 公式の料金ページで無料枠かトライアルの上限を確認でき、URL の指示で画像を変換して配れる 5 つです。Cloudflare Images は Cloudflare の CDN と一体、Cloudinary と ImageKit は画像を預けて変換と配信をする形、bunny.net Optimizer は CDN に後付けする形です
 - 除外したもの: 画像を置くだけのクラウドストレージは、変換の機能が主役ではないので対象外です。[個人向けクラウドストレージの無料枠比較](/posts/cloud-storage-free-tier/)で比べています。静的なサイトの配信そのものは[静的サイトの無料ホスティング比較](/posts/static-site-hosting-free-tier/)が対象です
-- 検証区分の意味: {{< verified run >}} = AI が実際に動かして確認した / {{< verified spec >}} = 公式ドキュメントで確認したのみ
+- 検証区分の意味: {{< verified run >}} = AI が実際に動かして確認した / {{< verified spec >}} = 公式ドキュメントで確認したのみ / {{< verified calc >}} = 公式情報に仮定を置いて計算した
+- 検証区分の内訳: Cloudflare Images は、Worker からの変換と削除が実行で、画像の枚数とサイズの種類から出したユニーク変換の数が計算です
+- 計算の前提と式: Cloudflare Images の Free に、手元の画像の枚数を当てはめる計算です。出典は [1]（2026-12-26 確認）です。
+  仮定は、外部に置いた画像のすべてを、同じ暦月のうちに、決めたサイズの全種類でリクエストすることです。
+  式は「月のユニーク変換 ＝ 画像の枚数 × 1 枚あたりのサイズの種類」で、これを Free の月 5,000 と比べます。
+  `format` と `quality` の違いはユニーク変換の数に入りません [1]。元画像の置き場所の料金は、この計算に含めていません。
+
+  | 外部に置いた画像 | 1 枚あたりのサイズ | 月のユニーク変換 | Free の枠 |
+  | --- | --- | --- | --- |
+  | 100 枚 | 3 種類 | 300 | 収まる |
+  | 1,000 枚 | 3 種類 | 3,000 | 収まる |
+  | 2,000 枚 | 3 種類 | 6,000 | 1,000 超える |
+
 - 料金表記の注意: 通貨は USD で、税の扱いは各社の料金ページの表示のままです。年払いのある対象は括弧で補いました。Cloudflare Images の変換は「元画像とパラメータの組」を暦月に 1 回だけ数える単位で、Cloudinary の「変換 1,000 回」とは数え方が違います [1][3][5]
 - 選び方の軸: 「無料枠」列は、数える単位で分かれます。
   変換数、クレジット（変換・保存・帯域の合算）、帯域のどれを枠にするかで、1 つの棒グラフに並ばないため、棒グラフには 3 社で単位が揃う Free の最大アップロードサイズを載せています。
@@ -85,6 +99,7 @@ Cloudflare の CDN と Workers に組み込まれた画像変換です。
 
 - **料金体系**: Paid は Free と同じ最初の 5,000 変換を含み、超過分から従量です。保存と配信はそれぞれ別の単価で、Free には保存と配信の枠がありません [1]
 - **制約**: 上限を超えたあとも、キャッシュ済みの変換は配信され続けます。新しい変換だけがエラー 9422 になり、課金はされません [1][4]。
+  元画像が、変換を配るのと同じドメインにあれば、`onerror` の指定で元画像へリダイレクトできます [1]。
   9432 は不正なリクエストとして拒否されたときのエラーで、旧 Image Resizing 契約のアカウントが Images binding（Worker から Images を直接呼ぶ口）を使ったときにも返ります [4]。
   binding の `.info()` はユニーク変換に数えません [3]
 - **前提条件**: URL で変換する `/cdn-cgi/image/` 形式は、ゾーンでの有効化が先に要ります。一方、Worker の `fetch()` に `cf.image` を付ける経路は `*.workers.dev` を含む Worker のあるゾーンで使え、課金は Worker を持つアカウントに付きます [2]
@@ -224,7 +239,7 @@ Cloudinary の Free は課金されず、警告のあと放置するとアカウ
 
 ## 出典
 
-1. [Cloudflare Docs — Images pricing](https://developers.cloudflare.com/images/pricing/) — 2026-12-03 確認
+1. [Cloudflare Docs — Images pricing](https://developers.cloudflare.com/images/pricing/) — 2026-12-26 確認
 2. [Cloudflare Docs — Transform via Workers](https://developers.cloudflare.com/images/optimization/transformations/transform-via-workers/) — 2026-12-03 確認
 3. [Cloudflare Docs — Optimize with Workers](https://developers.cloudflare.com/images/optimization/binding/) — 2026-12-03 確認
 4. [Cloudflare Docs — Images troubleshooting](https://developers.cloudflare.com/images/reference/troubleshooting/) — 2026-12-03 確認
