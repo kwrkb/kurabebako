@@ -22,6 +22,8 @@ ShowBreadCrumbs = false
 
 変更日: 2026-12-26（「アフィリエイトプログラム」の一覧に Make を追加しました）
 
+変更日: 2026-12-26（「アフィリエイトプログラム」の一覧に SearchApi を追加しました）
+
 ## 運営者
 
 kwrkb（[kwrkb.com](https://kwrkb.com/)）。連絡先は [お問い合わせ](/contact/) に記載しています。
@@ -66,7 +68,7 @@ Cookie はブラウザの設定で無効にできますが、その場合も当�
 当サイトは、次のアフィリエイトプログラムに参加しています（2026-12-26 時点）。
 
 - アフィリエイト・サービス・プロバイダ（ASP）が提供するプログラム: A8.net
-- 各サービスが自社で、または計測基盤（FirstPromoter・Dub Partners・Reditus）を通じて提供するプログラム: ScraperAPI、Firecrawl、UptimeRobot、Buttondown、Better Stack、pCloud、beehiiv、Icedrive、ラッコキーワード、Make
+- 各サービスが自社で、または計測基盤（FirstPromoter・Dub Partners・Reditus・Rewardful）を通じて提供するプログラム: ScraperAPI、Firecrawl、UptimeRobot、Buttondown、Better Stack、pCloud、beehiiv、Icedrive、ラッコキーワード、Make、SearchApi
 
 参加するプログラムを追加・終了したときは、この一覧を更新します。
 アフィリエイトリンクを含む記事には本文の先頭に **PR** と表示し、リンクには `rel="sponsored"` を付けています。
