@@ -169,6 +169,14 @@ name = 'Better Stack'
 url = 'https://betterstack.com/?ref=b-jgtc'
 program = 'Better Stack アフィリエイト（自社。2026-10-12 取得）'
 
+# ---- Make（2026-12-26 登録。自社のアフィリエイト。アカウント内の Affiliate program で発行）----
+# リンクは登録ページ行きの 1 種だけが配られる。文言は自由、pixel なし
+
+[make]
+name = 'Make'
+url = 'https://www.make.com/en/register?pc=kurabebako'
+program = 'Make アフィリエイト（自社。2026-12-26 登録）'
+
 # ---- pCloud（2026-10-12 登録。自社パートナープログラム partner.pcloud.com）----
 # リンクの飛び先は発行時に「pCloud home」を選んだ（無料登録の入口。Pricing は有料・買い切りへの誘導なので無料枠比較には合わない）。
 # 文言は自由、pixel なし
