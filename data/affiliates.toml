@@ -224,6 +224,13 @@ text = '【Proton VPN】'
 # kurabebako（websiteId=003）を選んだ状態で発行した。記事 domain-registrar（調査中）から参照する予定で、
 # 参照する記事が出るまでは表示に出ない
 
+[meruhaikun]
+name = 'める配くん'
+url = 'https://px.a8.net/svt/ejp?a8mat=4BIZX6+EAEKZM+IZW+62MDE'
+pixel = 'https://www11.a8.net/0.gif?a8mat=4BIZX6+EAEKZM+IZW+62MDE'
+text = 'める配くん'
+program = 'A8.net s00000002462001（素材 020 テキスト。文言固定。2026-12-26 提携）'
+
 [star-domain]
 name = 'スタードメイン'
 url = 'https://px.a8.net/svt/ejp?a8mat=4BGAV1+GHL8G2+1WTI+C0B9U'
